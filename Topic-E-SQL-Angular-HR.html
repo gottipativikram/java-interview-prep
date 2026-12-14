@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f4e79"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Java Prep"><script>(function(){if(location.hostname.endsWith('.vercel.app'))return;var ok=false;try{ok=sessionStorage.getItem('jip-auth')==='884a939db9c616d1a60737c9a287d150d1a5b42a45fa6d614afd6280ff09cf9e'}catch(e){}if(!ok){document.documentElement.style.visibility='hidden';location.replace('login.html?next='+encodeURIComponent(location.pathname.split('/').pop()||'index.html'));}})();</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f4e79"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Java Prep"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SQL, Angular & HR Interview Prep</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e07b1f'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EJ%3C/text%3E%3C/svg%3E">
 <style>:root{
@@ -30,12 +30,12 @@ code{font-family:var(--f-mono);font-size:.88em;background:var(--surface-2);paddi
 .muted{color:var(--muted)} .small{font-size:13px}
 
 /* Top bar */
-.top{position:sticky;top:var(--sat);z-index:30;height:var(--top);display:flex;align-items:center;gap:14px;padding:0 18px;background:var(--surface);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:var(--sat);z-index:30;height:var(--top);display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--surface);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand b{display:block;font-size:15px;white-space:nowrap}
 .brand small{color:var(--muted);font-size:12px}
 .logo{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
-.search{flex:1;max-width:560px;margin-left:auto;position:relative}
+.search{flex:1;min-width:140px;max-width:480px;margin-left:auto;position:relative}
 .search input{width:100%;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:0 84px 0 14px;font:inherit}
 .search input:focus{outline:2px solid var(--brand);outline-offset:1px;background:var(--surface)}
 #hits{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted)}
@@ -253,15 +253,15 @@ dialog#player::backdrop{background:rgba(5,12,20,.72)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <button class="btn icon menu" id="menuBtn" type="button" aria-label="Toggle navigation">☰</button>
-  <div class="brand"><span class="logo">J</span><div><b>SQL, Angular &amp; HR · Interview Prep</b><small>27 questions · 5 diagrams  · 1 video</small></div></div>
+  <div class="brand"><span class="logo">J</span><div><b>SQL, Angular &amp; HR · Interview Prep</b><small>29 questions · 5 diagrams  · 1 video</small></div></div>
   <div class="search"><input id="q" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions"><span id="hits"></span></div>
   <button class="btn icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
 </header>
 <div class="layout">
   <nav class="side" id="side" aria-label="Sections">
-    <div class="progress-card"><div class="pc-top"><b>Your progress</b><span id="pTotal">0 / 27</span></div><div class="pbar"><i id="pBar"></i></div></div>
+    <div class="progress-card"><div class="pc-top"><b>Your progress</b><span id="pTotal">0 / 29</span></div><div class="pbar"><i id="pBar"></i></div></div>
     <div class="nav-label">Sections</div>
-    <a class="nav-sec" href="#sec-E" data-sec="E"><span class="sec-letter sm">E</span><span class="nav-t">SQL, Angular &amp; HR</span><span class="nav-n" data-count="E">0/27</span><span class="nav-bar"><i data-bar="E"></i></span></a>
+    <a class="nav-sec" href="#sec-E" data-sec="E"><span class="sec-letter sm">E</span><span class="nav-t">SQL, Angular &amp; HR</span><span class="nav-n" data-count="E">0/29</span><span class="nav-bar"><i data-bar="E"></i></span></a>
     <div class="nav-label">More</div>
     <a class="nav-sec" href="#videos"><span class="sec-letter sm alt">▶</span><span class="nav-t">Topic video</span></a><a class="nav-sec" href="Interview-Prep.html"><span class="sec-letter sm alt">↗</span><span class="nav-t">All topics</span></a>
     <a class="nav-sec" href="#companies"><span class="sec-letter sm alt">#</span><span class="nav-t">Company index</span></a>
@@ -270,14 +270,14 @@ dialog#player::backdrop{background:rgba(5,12,20,.72)}
   <main id="main">
     <div class="toolbar">
       <div class="seg" id="globalMode"><button type="button" class="on" data-m="c">Concise</button><button type="button" data-m="d">In-depth</button></div>
-      <div class="chips" id="coChips"><button type="button" class="chip on" data-co="">All companies</button><button type="button" class="chip" data-co="Company 2">Company 2</button><button type="button" class="chip" data-co="Hexaware">Hexaware</button><button type="button" class="chip" data-co="G2Healthcare">G2Healthcare</button><button type="button" class="chip" data-co="Other rounds (Question List)">Other rounds (Question List)</button></div>
+      <div class="chips" id="coChips"><button type="button" class="chip on" data-co="">All companies</button><button type="button" class="chip" data-co="Company 2">Company 2</button><button type="button" class="chip" data-co="Hexaware">Hexaware</button><button type="button" class="chip" data-co="G2Healthcare">G2Healthcare</button><button type="button" class="chip" data-co="Zen &amp; Art">Zen &amp; Art</button><button type="button" class="chip" data-co="Other rounds (Question List)">Other rounds (Question List)</button></div>
       <select id="statusSel" aria-label="Filter by status"><option value="all">All questions</option><option value="todo">Not revised</option><option value="done">Revised</option></select>
       <button class="btn ghost" id="expandAll" type="button">Expand all</button>
       <button class="btn ghost" id="collapseAll" type="button">Collapse all</button>
     </div>
     <section class="hero">
       <h1>SQL, Angular/JavaScript, Project &amp; HR</h1>
-      <p>27 questions in this topic, each with a <b>concise</b> answer to say out loud and an <b>in-depth</b> answer with internals and follow-ups. Click a question to open it.</p>
+      <p>29 questions in this topic, each with a <b>concise</b> answer to say out loud and an <b>in-depth</b> answer with internals and follow-ups. Click a question to open it.</p>
       <div class="vgrid" id="videos"><div class="vcard" data-video="05-SQL-Angular-Interview-Delivery.mp4">
   <div class="vthumb"><span class="sec-letter">E</span><span class="vplay">▶</span><span class="vdur">7:26</span></div>
   <div class="vmeta"><b>SQL, Angular &amp; Interview Delivery</b><span>Queries · Window functions · Angular · JavaScript · HR</span></div></div></div>
@@ -4448,6 +4448,58 @@ List&lt;Map.Entry&lt;String, Long&gt;&gt; ranked = freq.entrySet().stream()
 </div>
     </div>
   </article>
+
+  <article class="q" id="q-E28" data-id="E28" data-co="Zen &amp; Art" data-search="E28 Write a SQL query to find employees whose salary is greater than their manager's salary. use a self-join on the employee table matching e.manager_id = m.id with e.salary &gt; m.salary . copy select e.id, e.name as employee_name, e.salary as emp_salary, m.name as manager_name, m.salary as mgr_salary from employee e join employee m on e.manager_id = m.id where e.salary &gt; m.salary; ensure an index exists on employee(manager_id) for fast self-joins on large tables. employees with manager_id is null (ceo) are naturally excluded by the inner join .">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">E28</span>
+      <span class="qt">Write a SQL query to find employees whose salary is greater than their manager's salary.</span>
+      <span class="badges"><span class="badge">Zen &amp; Art</span></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li>Use a <strong>self-join</strong> on the <code>Employee</code> table matching <code>e.manager_id = m.id</code> with <code>e.salary &gt; m.salary</code>.</li>
+</ul>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs">SELECT e.id, e.name AS employee_name, e.salary AS emp_salary,
+       m.name AS manager_name, m.salary AS mgr_salary
+FROM employee e
+JOIN employee m ON e.manager_id = m.id
+WHERE e.salary &gt; m.salary;</code></pre></div></div>
+      <div class="ans ans-d" hidden><ul>
+<li>Ensure an index exists on <code>employee(manager_id)</code> for fast self-joins on large tables.</li>
+<li>Employees with <code>manager_id IS NULL</code> (CEO) are naturally excluded by the <code>INNER JOIN</code>.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-E29" data-id="E29" data-co="" data-search="E29 Difference between DELETE, TRUNCATE, and DROP, and how to improve SQL / DB query performance. delete (dml): deletes rows matching where , logs each row for rollback, fires triggers, keeps table structure and auto-increment counter. truncate (ddl): removes all rows instantaneously by deallocating data pages, resets identity counter, usually cannot be rolled back cleanly or filtered with where . drop (ddl): permanently removes the entire table, data, indexes, and schema. improve db performance: add selective b-tree/composite indexes, inspect explain analyze for full table scans, avoid select * and n+1 queries, paginate with keyset/cursor instead of large offset , and use connection pooling + read replicas/caching. watch out for non-sargable predicates like where lower(email) = ... or where year(created_at) = 2026 —they bypass indexes! rewrite as range queries or functional indexes.">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">E29</span>
+      <span class="qt">Difference between DELETE, TRUNCATE, and DROP, and how to improve SQL / DB query performance.</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><strong>DELETE (DML):</strong> Deletes rows matching <code>WHERE</code>, logs each row for rollback, fires triggers, keeps table structure and auto-increment counter.</li>
+<li><strong>TRUNCATE (DDL):</strong> Removes <em>all</em> rows instantaneously by deallocating data pages, resets identity counter, usually cannot be rolled back cleanly or filtered with <code>WHERE</code>.</li>
+<li><strong>DROP (DDL):</strong> Permanently removes the entire table, data, indexes, and schema.</li>
+<li><strong>Improve DB performance:</strong> Add selective B-Tree/composite indexes, inspect <code>EXPLAIN ANALYZE</code> for full table scans, avoid <code>SELECT *</code> and N+1 queries, paginate with keyset/cursor instead of large <code>OFFSET</code>, and use connection pooling + read replicas/caching.</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li>Watch out for non-sargable predicates like <code>WHERE LOWER(email) = ...</code> or <code>WHERE YEAR(created_at) = 2026</code>—they bypass indexes! Rewrite as range queries or functional indexes.</li>
+</ul></div>
+    </div>
+  </article>
 </section>
     <section class="sec" id="companies"><header class="sec-h"><div><span class="sec-letter alt">#</span><h2>Company question index</h2></div></header>
       <p class="muted">Every question asked in each company round, mapped to its answer.</p><details class="co"><summary><b>Company 2</b><span>5 questions</span></summary>
@@ -4462,6 +4514,9 @@ List&lt;Map.Entry&lt;String, Long&gt;&gt; ranked = freq.entrySet().stream()
   </tbody></table></div></details><details class="co"><summary><b>Other rounds (Question List)</b><span>2 questions</span></summary>
   <div class="tbl"><table><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>
   <tr><td>—</td><td>Puzzle: 12 balls in 3 weighings</td><td><a href="#q-E26" class="qlink">E26</a></td></tr><tr><td>—</td><td>Puzzle: remove half the water from a glass</td><td><a href="#q-E27" class="qlink">E27</a></td></tr>
+  </tbody></table></div></details><details class="co"><summary><b>Zen &amp; Art</b><span>1 question</span></summary>
+  <div class="tbl"><table><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>
+  <tr><td>1</td><td>Write a SQL query to find employees whose salary is greater than their manager's salary.</td><td><a href="#q-E28" class="qlink">E28</a></td></tr>
   </tbody></table></div></details></section>
     <section class="sec" id="tips"><header class="sec-h"><div><span class="sec-letter alt">!</span><h2>Before the interview</h2></div></header>
       <ul class="tips">
@@ -4908,21 +4963,204 @@ List&lt;Map.Entry&lt;String, Long&gt;&gt; ranked = freq.entrySet().stream()
 </script>
 <script>
 (function(){
-  var V = location.hostname.endsWith('.vercel.app');
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function(){});
   function logout(){
-    try { sessionStorage.removeItem('jip-auth'); } catch(e) {}
-    var done = function(){ location.href = V ? '/api/logout' : 'login.html'; };
+    var done = function(){ location.href = '/api/logout'; };
     if (window.caches) caches.keys().then(function(k){ return Promise.all(k.map(function(n){ return caches.delete(n); })); }).then(done, done); else done();
+  }
+  var restrictedApplied = false;
+  function applyUserRestrictions(user){
+    if (restrictedApplied) return;
+    restrictedApplied = true;
+    if (!user.allowDownloads) {
+      document.querySelectorAll('a[href$=".pdf"], a[href$=".apk"], footer.foot').forEach(function(el){
+        if (el.tagName === 'FOOTER') { el.style.display = 'none'; }
+        else { el.removeAttribute('href'); el.style.opacity = '.45'; el.style.pointerEvents = 'none'; el.title = 'Downloads are disabled for your account'; }
+      });
+    }
+    document.querySelectorAll('video').forEach(function(v){
+      v.setAttribute('controlsList', 'nodownload noplaybackrate');
+      v.setAttribute('disablePictureInPicture', '');
+      v.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    });
+    var st = document.createElement('style');
+    st.id = 'jipProtectStyle';
+    st.textContent = 'body{-webkit-user-select:none;user-select:none}input,textarea,select{-webkit-user-select:text;user-select:text}@media print{body{display:none!important}}.jip-blur{filter:blur(18px)!important}.jip-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font:600 13px sans-serif;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.35)}';
+    document.head.appendChild(st);
+    function warnToast(msg){
+      var old = document.querySelector('.jip-toast'); if (old) old.remove();
+      var el = document.createElement('div'); el.className = 'jip-toast'; el.textContent = msg;
+      document.body.appendChild(el); setTimeout(function(){ el.remove(); }, 2200);
+    }
+    ['contextmenu', 'copy', 'cut', 'dragstart'].forEach(function(ev){
+      document.addEventListener(ev, function(e){
+        if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName) && ev === 'contextmenu') return;
+        e.preventDefault();
+        if (ev === 'copy' || ev === 'cut') warnToast('Copying and screenshots are restricted for user accounts.');
+      });
+    });
+    function triggerBlur(){
+      document.body.classList.add('jip-blur');
+      warnToast('Screenshots and downloads are restricted for user accounts.');
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('').catch(function(){});
+      setTimeout(function(){ document.body.classList.remove('jip-blur'); }, 1600);
+    }
+    document.addEventListener('keyup', function(e){ if ((e.key || '').toLowerCase() === 'printscreen') triggerBlur(); });
+    document.addEventListener('keydown', function(e){
+      var k = (e.key || '').toLowerCase();
+      if (k === 'printscreen') { e.preventDefault(); triggerBlur(); return; }
+      if (k === 'f12') { e.preventDefault(); return; }
+      if ((e.ctrlKey || e.metaKey) && ['s', 'p', 'u'].indexOf(k) !== -1) { e.preventDefault(); warnToast('Saving and printing are restricted for user accounts.'); return; }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c', 's'].indexOf(k) !== -1) { e.preventDefault(); triggerBlur(); return; }
+      if ((e.ctrlKey || e.metaKey) && k === 'c' && !(document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) {
+        e.preventDefault(); warnToast('Copying is restricted for user accounts.');
+      }
+    });
+    var wiped = false;
+    function blankPage(){
+      if (wiped) return;
+      wiped = true;
+      obs.disconnect();
+      clearInterval(dtTimer);
+      document.title = '';
+      document.documentElement.innerHTML = '';
+    }
+    function isTamperMutation(m){
+      var el = m.target && m.target.nodeType === 1 ? m.target : (m.target && m.target.parentElement);
+      if (!el) return false;
+      if (el.id === 'jipProtectStyle') return true;
+      if (m.type === 'childList') {
+        for (var i = 0; i < m.removedNodes.length; i++) {
+          var rn = m.removedNodes[i];
+          if (rn.nodeType === 1 && (rn.id === 'jipProtectStyle' || rn.id === 'main' || rn.classList.contains('q') || rn.classList.contains('ans') || rn.classList.contains('sec'))) return true;
+        }
+        if (el.closest && el.closest('.ans') && !el.closest('.viz')) return true;
+        return false;
+      }
+      if (m.type === 'characterData') {
+        if (el.id === 'jipProtectStyle') return true;
+        if (el.closest && el.closest('.ans, .code') && !el.closest('.viz')) return true;
+        return false;
+      }
+      if (m.type === 'attributes') {
+        if (el.tagName === 'FOOTER' && el.classList.contains('foot') && !user.allowDownloads) return true;
+        if (el.tagName === 'A' && m.attributeName === 'href' && !user.allowDownloads && /\.(pdf|apk)$/i.test(el.getAttribute('href') || '')) return true;
+      }
+      return false;
+    }
+    var obs = new MutationObserver(function(list){
+      for (var i = 0; i < list.length; i++) {
+        if (isTamperMutation(list[i])) { blankPage(); return; }
+      }
+    });
+    obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, characterData: true });
+    var dtHits = 0;
+    function checkDevTools(){
+      if (document.hidden) return;
+      var t0 = performance.now();
+      Function('debugger')();
+      if (performance.now() - t0 > 250) {
+        dtHits++;
+        if (dtHits >= 2) blankPage();
+      } else {
+        dtHits = 0;
+      }
+    }
+    var dtTimer = setInterval(checkDevTools, 1500);
   }
   var deferred = null;
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; var b = document.getElementById('installBtn'); if (b) b.hidden = false; });
   document.addEventListener('DOMContentLoaded', function(){
-    var t = document.querySelector('.top'); if (!t) return;
-    var inst = document.createElement('button'); inst.type = 'button'; inst.id = 'installBtn'; inst.className = 'btn'; inst.textContent = 'Install app'; inst.style.flex = 'none'; inst.hidden = !deferred;
-    inst.onclick = function(){ if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function(){ deferred = null; inst.hidden = true; }); };
-    var out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Log out'; out.style.flex = 'none'; out.onclick = logout;
-    t.appendChild(inst); t.appendChild(out);
+    var t = document.querySelector('.top');
+    if (t) {
+      var inst = document.createElement('button'); inst.type = 'button'; inst.id = 'installBtn'; inst.className = 'btn'; inst.textContent = 'Install app'; inst.style.flex = 'none'; inst.hidden = !deferred;
+      inst.onclick = function(){ if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function(){ deferred = null; inst.hidden = true; }); };
+      var mods = document.createElement('a'); mods.href = '/modules.html'; mods.className = 'btn'; mods.textContent = 'Modules'; mods.style.cssText = 'flex:none;text-decoration:none';
+      var adm = document.createElement('a'); adm.href = '/admin.html'; adm.className = 'btn'; adm.textContent = 'Admin'; adm.style.cssText = 'flex:none;text-decoration:none'; adm.hidden = true;
+      var profWrap = document.createElement('div'); profWrap.style.cssText = 'position:relative;flex:none';
+      var profBtn = document.createElement('button'); profBtn.type = 'button'; profBtn.id = 'userProfileBtn'; profBtn.className = 'btn'; profBtn.style.cssText = 'display:inline-flex;align-items:center;gap:8px;padding:5px 11px 5px 6px'; profBtn.hidden = true;
+      var profMenu = document.createElement('div'); profMenu.id = 'userProfileMenu'; profMenu.hidden = true;
+      profMenu.style.cssText = 'position:absolute;right:0;top:calc(100% + 8px);width:265px;background:var(--surface,#fff);color:var(--ink,#1d2733);border:1px solid var(--line,#dfe5ec);border-radius:12px;padding:14px;box-shadow:0 14px 36px rgba(0,0,0,.22);z-index:9999;font-size:13px;line-height:1.5';
+      profWrap.appendChild(profBtn); profWrap.appendChild(profMenu);
+      profBtn.onclick = function(e){ e.stopPropagation(); profMenu.hidden = !profMenu.hidden; };
+      document.addEventListener('click', function(e){ if (!profWrap.contains(e.target)) profMenu.hidden = true; });
+      var out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Log out'; out.style.flex = 'none'; out.onclick = logout;
+      t.appendChild(inst); t.appendChild(mods); t.appendChild(adm); t.appendChild(profWrap); t.appendChild(out);
+      var profTimerId = null;
+      function escU(s){ return String(s || '').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+      function renderProfile(u, modsList, expSec){
+        var photo = u.lastLoginPhoto || u.facePhoto;
+        var ch = escU((u.username || 'U')[0].toUpperCase());
+        var fallbackSm = '<span style="width:24px;height:24px;border-radius:6px;background:var(--brand,#1f4e79);color:#fff;display:inline-grid;place-items:center;font-weight:700;font-size:12px;flex:none">' + ch + '</span>';
+        var fallbackLg = '<span style="width:44px;height:44px;border-radius:10px;background:var(--brand,#1f4e79);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;flex:none">' + ch + '</span>';
+        var avSmall = photo
+          ? '<img src="' + escU(photo) + '" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:cover;flex:none;border:1px solid var(--line,#dfe5ec)" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline-grid\'">' + fallbackSm.replace('inline-grid', 'none')
+          : fallbackSm;
+        profBtn.innerHTML = avSmall + '<span style="white-space:nowrap">' + escU(u.username) + '</span>';
+        profBtn.hidden = false;
+        var avBig = photo
+          ? '<img src="' + escU(photo) + '" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;border:1px solid var(--line,#dfe5ec)" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">' + fallbackLg.replace('display:grid', 'display:none')
+          : fallbackLg;
+        var unlocked = (u.allowedModules || []).length;
+        var totalMods = (modsList || []).length || unlocked;
+        profMenu.innerHTML =
+          '<div style="display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line,#dfe5ec);margin-bottom:10px">' +
+            avBig +
+            '<div><div style="font-weight:700;font-size:14px">' + escU(u.username) + '</div>' +
+            '<div style="font-size:12px;opacity:.75">' + escU(u.role) + ' · ' + escU(u.status) + '</div></div>' +
+          '</div>' +
+          '<div style="display:grid;gap:4px;font-size:12.5px">' +
+            '<div>Modules: <b>' + unlocked + ' / ' + totalMods + '</b></div>' +
+            '<div>Active sessions: <b>' + (u.activeSessionsCount || 1) + ' / ' + (u.sessionLimit || 1) + '</b></div>' +
+            '<div>Face lock: <b>' + (u.faceEnrolled ? 'Verified' : (u.faceRequired ? 'Required' : 'Optional')) + '</b></div>' +
+            '<div>Downloads: <b>' + (u.role === 'admin' || u.allowDownloads ? 'Allowed' : 'Restricted') + '</b></div>' +
+            '<div>Session left: <b id="userProfileTimer">—</b></div>' +
+          '</div>' +
+          '<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line,#dfe5ec);display:flex;gap:8px">' +
+            '<a href="/modules.html" class="btn" style="flex:1;justify-content:center;text-decoration:none">My Modules</a>' +
+          '</div>';
+        if (expSec) {
+          if (profTimerId) clearInterval(profTimerId);
+          var tick = function(){
+            var left = Math.max(0, Math.floor(expSec - Date.now() / 1000));
+            var el = document.getElementById('userProfileTimer');
+            if (el) el.textContent = Math.floor(left / 60) + 'm ' + String(left % 60).padStart(2, '0') + 's';
+          };
+          tick();
+          profTimerId = setInterval(tick, 1000);
+        }
+      }
+      function verifySession(){
+        fetch('/api/me', { credentials: 'same-origin' }).then(function(r){
+          if (r.status === 401 || r.status === 403) {
+            return r.json().catch(function(){ return {}; }).then(function(err){
+              var reason = err && err.code === 'SESSION_EXPIRED' ? '&reason=session_expired' : '';
+              location.replace('/login.html?next=' + encodeURIComponent(location.pathname) + reason);
+              return null;
+            });
+          }
+          return r.ok ? r.json() : null;
+        }).then(function(d){
+          if (!d || !d.user) return;
+          renderProfile(d.user, d.modules, d.sessionExpiresAt);
+          if (d.sessionExpiresAt) {
+            var ms = d.sessionExpiresAt * 1000 - Date.now();
+            if (ms <= 0) { location.replace('/login.html?next=' + encodeURIComponent(location.pathname) + '&reason=session_expired'); return; }
+            setTimeout(verifySession, Math.min(ms + 1000, 2147483647));
+          }
+          if (d.user.role === 'admin') { adm.hidden = false; return; }
+          applyUserRestrictions(d.user);
+          var allowed = d.user.allowedModules || [];
+          var cur = (d.modules || []).find(function(m){ return m.page === location.pathname; });
+          var isFullPage = location.pathname === '/' || location.pathname === '/index.html' || location.pathname === '/Interview-Prep.html';
+          if ((isFullPage && allowed.indexOf('FULL') === -1) || (cur && allowed.indexOf(cur.id) === -1)) {
+            location.replace('/modules.html');
+          }
+        }).catch(function(){});
+      }
+      verifySession();
+      document.addEventListener('visibilitychange', function(){ if (!document.hidden) verifySession(); });
+    }
   });
 })();
 </script></body></html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f4e79"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Java Prep"><script>(function(){if(location.hostname.endsWith('.vercel.app'))return;var ok=false;try{ok=sessionStorage.getItem('jip-auth')==='884a939db9c616d1a60737c9a287d150d1a5b42a45fa6d614afd6280ff09cf9e'}catch(e){}if(!ok){document.documentElement.style.visibility='hidden';location.replace('login.html?next='+encodeURIComponent(location.pathname.split('/').pop()||'index.html'));}})();</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f4e79"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Java Prep"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Practice Programs Interview Prep</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e07b1f'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EJ%3C/text%3E%3C/svg%3E">
 <style>:root{
@@ -30,12 +30,12 @@ code{font-family:var(--f-mono);font-size:.88em;background:var(--surface-2);paddi
 .muted{color:var(--muted)} .small{font-size:13px}
 
 /* Top bar */
-.top{position:sticky;top:var(--sat);z-index:30;height:var(--top);display:flex;align-items:center;gap:14px;padding:0 18px;background:var(--surface);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:var(--sat);z-index:30;height:var(--top);display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--surface);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand b{display:block;font-size:15px;white-space:nowrap}
 .brand small{color:var(--muted);font-size:12px}
 .logo{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
-.search{flex:1;max-width:560px;margin-left:auto;position:relative}
+.search{flex:1;min-width:140px;max-width:480px;margin-left:auto;position:relative}
 .search input{width:100%;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:0 84px 0 14px;font:inherit}
 .search input:focus{outline:2px solid var(--brand);outline-offset:1px;background:var(--surface)}
 #hits{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted)}
@@ -253,15 +253,15 @@ dialog#player::backdrop{background:rgba(5,12,20,.72)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <button class="btn icon menu" id="menuBtn" type="button" aria-label="Toggle navigation">☰</button>
-  <div class="brand"><span class="logo">J</span><div><b>Practice Programs · Interview Prep</b><small>49 questions · 0 diagrams  · 1 video</small></div></div>
+  <div class="brand"><span class="logo">J</span><div><b>Practice Programs · Interview Prep</b><small>67 questions · 0 diagrams  · 1 video</small></div></div>
   <div class="search"><input id="q" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions"><span id="hits"></span></div>
   <button class="btn icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
 </header>
 <div class="layout">
   <nav class="side" id="side" aria-label="Sections">
-    <div class="progress-card"><div class="pc-top"><b>Your progress</b><span id="pTotal">0 / 49</span></div><div class="pbar"><i id="pBar"></i></div></div>
+    <div class="progress-card"><div class="pc-top"><b>Your progress</b><span id="pTotal">0 / 67</span></div><div class="pbar"><i id="pBar"></i></div></div>
     <div class="nav-label">Sections</div>
-    <a class="nav-sec" href="#sec-G" data-sec="G"><span class="sec-letter sm">G</span><span class="nav-t">Practice Programs</span><span class="nav-n" data-count="G">0/49</span><span class="nav-bar"><i data-bar="G"></i></span></a>
+    <a class="nav-sec" href="#sec-G" data-sec="G"><span class="sec-letter sm">G</span><span class="nav-t">Practice Programs</span><span class="nav-n" data-count="G">0/67</span><span class="nav-bar"><i data-bar="G"></i></span></a>
     <div class="nav-label">More</div>
     <a class="nav-sec" href="#videos"><span class="sec-letter sm alt">▶</span><span class="nav-t">Topic video</span></a><a class="nav-sec" href="Interview-Prep.html"><span class="sec-letter sm alt">↗</span><span class="nav-t">All topics</span></a>
     <a class="nav-sec" href="#companies"><span class="sec-letter sm alt">#</span><span class="nav-t">Company index</span></a>
@@ -277,7 +277,7 @@ dialog#player::backdrop{background:rgba(5,12,20,.72)}
     </div>
     <section class="hero">
       <h1>Java Practice Programs</h1>
-      <p>49 questions in this topic, each with a <b>concise</b> answer to say out loud and an <b>in-depth</b> answer with internals and follow-ups. Click a question to open it.</p>
+      <p>67 questions in this topic, each with a <b>concise</b> answer to say out loud and an <b>in-depth</b> answer with internals and follow-ups. Click a question to open it.</p>
       <div class="vgrid" id="videos"><div class="vcard" data-video="07-Practice-Programs.mp4">
   <div class="vthumb"><span class="sec-letter">G</span><span class="vplay">▶</span><span class="vdur">7:39</span></div>
   <div class="vmeta"><b>Java Practice Programs</b><span>Beginner · Intermediate · Advanced</span></div></div></div>
@@ -7447,9 +7447,647 @@ Extra vs simple  : 197.12
 </div>
     </div>
   </article>
+
+  <article class="q" id="q-G50" data-id="G50" data-co="Oracle" data-search="G50 Generate all permutations of a string (e.g. GOD → GOD, GDO, ODG, OGD, DOG, DGO / ABC). use backtracking by swapping characters at index idx with each index i &gt;= idx (or building a string with a used[] array). copy public class g50 { static void permute(char[] a, int idx) { if (idx == a.length) { system.out.println(new string(a)); return; } for (int i = idx; i &lt; a.length; i++) { swap(a, idx, i); permute(a, idx + 1); swap(a, idx, i); // backtrack } } static void swap(char[] a, int i, int j) { char t = a[i]; a[i] = a[j]; a[j] = t; } public static void main(string[] args) { permute(&quot;god&quot;.tochararray(), 0); } } complexity: time o(n · n!) (there are n! permutations, each taking o(n) to print), space o(n) recursion stack. if input may contain duplicate characters (like aab ), skip duplicate choices at the same recursion depth using a set&lt;character&gt; per level.">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">G50</span>
+      <span class="qt">Generate all permutations of a string (e.g. GOD → GOD, GDO, ODG, OGD, DOG, DGO / ABC).</span>
+      <span class="badges"><span class="badge">Oracle</span></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><p>Use backtracking by swapping characters at index <code>idx</code> with each index <code>i &gt;= idx</code> (or building a string with a <code>used[]</code> array).</p>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs">public class G50 {
+    static void permute(char[] a, int idx) {
+        if (idx == a.length) {
+            System.out.println(new String(a));
+            return;
+        }
+        for (int i = idx; i &lt; a.length; i++) {
+            swap(a, idx, i);
+            permute(a, idx + 1);
+            swap(a, idx, i); // backtrack
+        }
+    }
+    static void swap(char[] a, int i, int j) {
+        char t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    public static void main(String[] args) {
+        permute("GOD".toCharArray(), 0);
+    }
+}</code></pre></div></div>
+      <div class="ans ans-d" hidden><ul>
+<li><strong>Complexity:</strong> Time <code>O(n · n!)</code> (there are <code>n!</code> permutations, each taking <code>O(n)</code> to print), Space <code>O(n)</code> recursion stack.</li>
+<li>If input may contain duplicate characters (like <code>AAB</code>), skip duplicate choices at the same recursion depth using a <code>Set&lt;Character&gt;</code> per level.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-G51" data-id="G51" data-co="" data-search="G51 Search an element in an unsorted array using Binary Search. binary search requires sorted order. either sort first (if only existence is needed) or pair each element with its original index, sort by value, then binary search. copy import java.util.*; public class g51 { static int searchunsorted(int[] arr, int target) { int[][] pairs = new int[arr.length][2]; for (int i = 0; i &lt; arr.length; i++) { pairs[i][0] = arr[i]; pairs[i][1] = i; } arrays.sort(pairs, comparator.comparingint(p -&gt; p[0])); int lo = 0, hi = pairs.length - 1; while (lo &lt;= hi) { int mid = lo + (hi - lo) / 2; if (pairs[mid][0] == target) return pairs[mid][1]; if (pairs[mid][0] &lt; target) lo = mid + 1; else hi = mid - 1; } return -1; } public static void main(string[] args) { system.out.println(searchunsorted(new int[]{40, 10, 30, 20}, 30)); // 2 } } interview note: sorting an unsorted array takes o(n log n) , whereas a single linear scan is o(n) . binary search pays off when you perform many queries on the same static dataset (sort once o(n log n) , then o(log n) per lookup).">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">G51</span>
+      <span class="qt">Search an element in an unsorted array using Binary Search.</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><p>Binary search requires sorted order. Either sort first (if only existence is needed) or pair each element with its original index, sort by value, then binary search.</p>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs">import java.util.*;
+public class G51 {
+    static int searchUnsorted(int[] arr, int target) {
+        int[][] pairs = new int[arr.length][2];
+        for (int i = 0; i &lt; arr.length; i++) { pairs[i][0] = arr[i]; pairs[i][1] = i; }
+        Arrays.sort(pairs, Comparator.comparingInt(p -&gt; p[0]));
+        int lo = 0, hi = pairs.length - 1;
+        while (lo &lt;= hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (pairs[mid][0] == target) return pairs[mid][1];
+            if (pairs[mid][0] &lt; target) lo = mid + 1;
+            else hi = mid - 1;
+        }
+        return -1;
+    }
+    public static void main(String[] args) {
+        System.out.println(searchUnsorted(new int[]{40, 10, 30, 20}, 30)); // 2
+    }
+}</code></pre></div></div>
+      <div class="ans ans-d" hidden><ul>
+<li><em>Interview note:</em> Sorting an unsorted array takes <code>O(n log n)</code>, whereas a single linear scan is <code>O(n)</code>. Binary search pays off when you perform <strong>many</strong> queries on the same static dataset (sort once <code>O(n log n)</code>, then <code>O(log n)</code> per lookup).</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-G52" data-id="G52" data-co="" data-search="G52 Call System.gc() every 5 minutes in Java. use scheduledexecutorservice.scheduleatfixedrate with timeunit.minutes (avoid raw thread.sleep loops or legacy timer ). copy import java.util.concurrent.*; public class g52 { public static void main(string[] args) { scheduledexecutorservice scheduler = executors.newsinglethreadscheduledexecutor(); scheduler.scheduleatfixedrate(() -&gt; { system.out.println(&quot;requesting gc at &quot; + java.time.instant.now()); system.gc(); }, 5, 5, timeunit.minutes); } } important caveat: system.gc() is only a hint to the jvm, not a forced guarantee—and calling it manually in production can trigger unnecessary stop-the-world full gcs (many prod setups even disable it with -xx:+disableexplicitgc ).">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">G52</span>
+      <span class="qt">Call System.gc() every 5 minutes in Java.</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><p>Use <code>ScheduledExecutorService.scheduleAtFixedRate</code> with <code>TimeUnit.MINUTES</code> (avoid raw <code>Thread.sleep</code> loops or legacy <code>Timer</code>).</p>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs">import java.util.concurrent.*;
+public class G52 {
+    public static void main(String[] args) {
+        ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+        scheduler.scheduleAtFixedRate(() -&gt; {
+            System.out.println("Requesting GC at " + java.time.Instant.now());
+            System.gc();
+        }, 5, 5, TimeUnit.MINUTES);
+    }
+}</code></pre></div></div>
+      <div class="ans ans-d" hidden><ul>
+<li><em>Important caveat:</em> <code>System.gc()</code> is only a <strong>hint</strong> to the JVM, not a forced guarantee—and calling it manually in production can trigger unnecessary Stop-The-World Full GCs (many prod setups even disable it with <code>-XX:+DisableExplicitGC</code>).</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-G53" data-id="G53" data-co="Attra" data-search="G53 Implement a custom Linked List from scratch (add elements without using Java Collections API). maintain a node inner class with data and next pointers, plus head and tail references for o(1) append. copy public class g53 { static class node { int data; node next; node(int d) { data = d; } } private node head, tail; public void add(int val) { node n = new node(val); if (head == null) head = tail = n; else { tail.next = n; tail = n; } } public void print() { for (node cur = head; cur != null; cur = cur.next) system.out.print(cur.data + (cur.next != null ? &quot; -&gt; &quot; : &quot; &quot;)); } public static void main(string[] args) { g53 list = new g53(); list.add(10); list.add(20); list.add(30); list.print(); // 10 -&gt; 20 -&gt; 30 } } complexity: add() is o(1) using tail ; traversal/search is o(n) . for dynamic array-style lists without arraylist , see g33 .">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">G53</span>
+      <span class="qt">Implement a custom Linked List from scratch (add elements without using Java Collections API).</span>
+      <span class="badges"><span class="badge">Attra</span></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><p>Maintain a <code>Node</code> inner class with <code>data</code> and <code>next</code> pointers, plus <code>head</code> and <code>tail</code> references for <code>O(1)</code> append.</p>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs">public class G53 {
+    static class Node {
+        int data; Node next;
+        Node(int d) { data = d; }
+    }
+    private Node head, tail;
+    public void add(int val) {
+        Node n = new Node(val);
+        if (head == null) head = tail = n;
+        else { tail.next = n; tail = n; }
+    }
+    public void print() {
+        for (Node cur = head; cur != null; cur = cur.next)
+            System.out.print(cur.data + (cur.next != null ? " -&gt; " : "
+"));
+    }
+    public static void main(String[] args) {
+        G53 list = new G53();
+        list.add(10); list.add(20); list.add(30);
+        list.print(); // 10 -&gt; 20 -&gt; 30
+    }
+}</code></pre></div></div>
+      <div class="ans ans-d" hidden><ul>
+<li><strong>Complexity:</strong> <code>add()</code> is <code>O(1)</code> using <code>tail</code>; traversal/search is <code>O(n)</code>.</li>
+<li>For dynamic array-style lists without <code>ArrayList</code>, see <a href="#q-G33" class="qlink">G33</a>.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-G54" data-id="G54" data-co="" data-search="G54 Parse simple XML tags without using any built-in XML parser API. scan the xml string for &lt;tag&gt;...&lt;/tag&gt; pairs using index scanning or regex/stack tracking without importing javax.xml . copy public class g54 { public static void main(string[] args) { string xml = &quot;&lt;user&gt;&lt;id&gt;101&lt;/id&gt;&lt;name&gt;vicky&lt;/name&gt;&lt;/user&gt;&quot;; int i = 0; while ((i = xml.indexof('&lt;', i)) != -1) { int close = xml.indexof('&gt;', i); if (close == -1) break; string tag = xml.substring(i + 1, close); if (!tag.startswith(&quot;/&quot;)) { string endtag = &quot;&lt;/&quot; + tag + &quot;&gt;&quot;; int endidx = xml.indexof(endtag, close + 1); if (endidx != -1) { string inner = xml.substring(close + 1, endidx); if (!inner.contains(&quot;&lt;&quot;)) system.out.println(tag + &quot; = &quot; + inner); } } i = close + 1; } } } for nested tags of arbitrary depth or attributes, maintain a manual char[] /custom stack of open tag names while scanning character by character.">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">G54</span>
+      <span class="qt">Parse simple XML tags without using any built-in XML parser API.</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><p>Scan the XML string for <code>&lt;tag&gt;...&lt;/tag&gt;</code> pairs using index scanning or regex/stack tracking without importing <code>javax.xml</code>.</p>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs">public class G54 {
+    public static void main(String[] args) {
+        String xml = "&lt;user&gt;&lt;id&gt;101&lt;/id&gt;&lt;name&gt;Vicky&lt;/name&gt;&lt;/user&gt;";
+        int i = 0;
+        while ((i = xml.indexOf('&lt;', i)) != -1) {
+            int close = xml.indexOf('&gt;', i);
+            if (close == -1) break;
+            String tag = xml.substring(i + 1, close);
+            if (!tag.startsWith("/")) {
+                String endTag = "&lt;/" + tag + "&gt;";
+                int endIdx = xml.indexOf(endTag, close + 1);
+                if (endIdx != -1) {
+                    String inner = xml.substring(close + 1, endIdx);
+                    if (!inner.contains("&lt;")) System.out.println(tag + " = " + inner);
+                }
+            }
+            i = close + 1;
+        }
+    }
+}</code></pre></div></div>
+      <div class="ans ans-d" hidden><ul>
+<li>For nested tags of arbitrary depth or attributes, maintain a manual <code>char[]</code>/custom stack of open tag names while scanning character by character.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-G55" data-id="G55" data-co="Oracle" data-search="G55 Print all integer sum combinations (partitions) of N (e.g. 4 → 1+3, 2+2, 1+1+1+1, 4). use backtracking starting from candidate start (so combinations aren't repeated in different orders like 1+3 and 3+1 ). copy import java.util.*; public class g55 { static void partition(int rem, int start, list&lt;integer&gt; cur) { if (rem == 0) { system.out.println(string.join(&quot;+&quot;, cur.stream().map(string::valueof).toarray(string[]::new))); return; } for (int i = start; i &lt;= rem; i++) { cur.add(i); partition(rem - i, i, cur); cur.remove(cur.size() - 1); // backtrack } } public static void main(string[] args) { partition(4, 1, new arraylist&lt;&gt;()); // 1+1+1+1, 1+1+2, 1+3, 2+2, 4 } } why pass start = i ? restricting the next pick to &gt;= i generates unique non-decreasing partitions (avoiding duplicates like 1+3 and 3+1 ).">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">G55</span>
+      <span class="qt">Print all integer sum combinations (partitions) of N (e.g. 4 → 1+3, 2+2, 1+1+1+1, 4).</span>
+      <span class="badges"><span class="badge">Oracle</span></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><p>Use backtracking starting from candidate <code>start</code> (so combinations aren't repeated in different orders like <code>1+3</code> and <code>3+1</code>).</p>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs">import java.util.*;
+public class G55 {
+    static void partition(int rem, int start, List&lt;Integer&gt; cur) {
+        if (rem == 0) {
+            System.out.println(String.join("+", cur.stream().map(String::valueOf).toArray(String[]::new)));
+            return;
+        }
+        for (int i = start; i &lt;= rem; i++) {
+            cur.add(i);
+            partition(rem - i, i, cur);
+            cur.remove(cur.size() - 1); // backtrack
+        }
+    }
+    public static void main(String[] args) {
+        partition(4, 1, new ArrayList&lt;&gt;());
+        // 1+1+1+1, 1+1+2, 1+3, 2+2, 4
+    }
+}</code></pre></div></div>
+      <div class="ans ans-d" hidden><ul>
+<li><strong>Why pass <code>start = i</code>?</strong> Restricting the next pick to <code>&gt;= i</code> generates unique non-decreasing partitions (avoiding duplicates like <code>1+3</code> and <code>3+1</code>).</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-G56" data-id="G56" data-co="Oracle" data-search="G56 Detect a cycle in a linked list, and check whether two linked lists are equal. cycle detection: floyd's slow/fast pointers ( slow = slow.next , fast = fast.next.next ) meet if a cycle exists. equality: traverse both lists together comparing values node-by-node and ensure both reach null together. copy static boolean hascycle(node head) { node slow = head, fast = head; while (fast != null &amp;&amp; fast.next != null) { slow = slow.next; fast = fast.next.next; if (slow == fast) return true; } return false; } static boolean areequal(node a, node b) { while (a != null &amp;&amp; b != null) { if (a.data != b.data) return false; a = a.next; b = b.next; } return a == null &amp;&amp; b == null; } both algorithms run in o(n) time and o(1) extra space (unlike a hashset approach which uses o(n) space).">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">G56</span>
+      <span class="qt">Detect a cycle in a linked list, and check whether two linked lists are equal.</span>
+      <span class="badges"><span class="badge">Oracle</span></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><p><strong>Cycle detection:</strong> Floyd's slow/fast pointers (<code>slow = slow.next</code>, <code>fast = fast.next.next</code>) meet if a cycle exists. <strong>Equality:</strong> Traverse both lists together comparing values node-by-node and ensure both reach <code>null</code> together.</p>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs">static boolean hasCycle(Node head) {
+    Node slow = head, fast = head;
+    while (fast != null &amp;&amp; fast.next != null) {
+        slow = slow.next;
+        fast = fast.next.next;
+        if (slow == fast) return true;
+    }
+    return false;
+}
+static boolean areEqual(Node a, Node b) {
+    while (a != null &amp;&amp; b != null) {
+        if (a.data != b.data) return false;
+        a = a.next; b = b.next;
+    }
+    return a == null &amp;&amp; b == null;
+}</code></pre></div></div>
+      <div class="ans ans-d" hidden><ul>
+<li>Both algorithms run in <strong><code>O(n)</code> time</strong> and <strong><code>O(1)</code> extra space</strong> (unlike a <code>HashSet</code> approach which uses <code>O(n)</code> space).</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-G57" data-id="G57" data-co="Attra" data-search="G57 Find the intersection node of two singly linked lists. use two pointers pa and pb ; when one reaches null , redirect it to the other list's head. both travel lena + lenb steps and meet at the intersection (or null ). copy static node getintersectionnode(node heada, node headb) { node a = heada, b = headb; while (a != b) { a = (a == null) ? headb : a.next; b = (b == null) ? heada : b.next; } return a; } complexity: time o(m + n) , space o(1) . switching heads automatically cancels out any length difference between the two lists.">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">G57</span>
+      <span class="qt">Find the intersection node of two singly linked lists.</span>
+      <span class="badges"><span class="badge">Attra</span></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><p>Use two pointers <code>pA</code> and <code>pB</code>; when one reaches <code>null</code>, redirect it to the other list's head. Both travel <code>lenA + lenB</code> steps and meet at the intersection (or <code>null</code>).</p>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs">static Node getIntersectionNode(Node headA, Node headB) {
+    Node a = headA, b = headB;
+    while (a != b) {
+        a = (a == null) ? headB : a.next;
+        b = (b == null) ? headA : b.next;
+    }
+    return a;
+}</code></pre></div></div>
+      <div class="ans ans-d" hidden><ul>
+<li><strong>Complexity:</strong> Time <code>O(m + n)</code>, Space <code>O(1)</code>. Switching heads automatically cancels out any length difference between the two lists.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-G58" data-id="G58" data-co="Attra" data-search="G58 Max sum of k consecutive elements (Sliding Window) and Max Subarray Sum with +/- numbers (Kadane). fixed k window: slide window sum by adding arr[i] and subtracting arr[i - k] ( o(n) ). variable window (+/- numbers): kadane's algorithm tracks cur = math.max(x, cur + x) and global max. copy static int maxsumk(string[] s, int k) { int sum = 0; for (int i = 0; i &lt; k; i++) sum += integer.parseint(s[i]); int best = sum; for (int i = k; i &lt; s.length; i++) { sum += integer.parseint(s[i]) - integer.parseint(s[i - k]); best = math.max(best, sum); } return best; // {&quot;100&quot;,&quot;200&quot;,&quot;300&quot;,&quot;400&quot;}, k=2 -&gt; 700 } static int maxsubarraykadane(int[] a) { int cur = a[0], best = a[0]; for (int i = 1; i &lt; a.length; i++) { cur = math.max(a[i], cur + a[i]); best = math.max(best, cur); } return best; } both run in single-pass o(n) time and o(1) space. kadane handles all-negative arrays cleanly because cur starts at a[0] rather than 0 .">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">G58</span>
+      <span class="qt">Max sum of k consecutive elements (Sliding Window) and Max Subarray Sum with +/- numbers (Kadane).</span>
+      <span class="badges"><span class="badge">Attra</span></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><p><strong>Fixed k window:</strong> Slide window sum by adding <code>arr[i]</code> and subtracting <code>arr[i - k]</code> (<code>O(n)</code>). <strong>Variable window (+/- numbers):</strong> Kadane's algorithm tracks <code>cur = Math.max(x, cur + x)</code> and global max.</p>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs">static int maxSumK(String[] s, int k) {
+    int sum = 0;
+    for (int i = 0; i &lt; k; i++) sum += Integer.parseInt(s[i]);
+    int best = sum;
+    for (int i = k; i &lt; s.length; i++) {
+        sum += Integer.parseInt(s[i]) - Integer.parseInt(s[i - k]);
+        best = Math.max(best, sum);
+    }
+    return best; // {"100","200","300","400"}, k=2 -&gt; 700
+}
+static int maxSubarrayKadane(int[] a) {
+    int cur = a[0], best = a[0];
+    for (int i = 1; i &lt; a.length; i++) {
+        cur = Math.max(a[i], cur + a[i]);
+        best = Math.max(best, cur);
+    }
+    return best;
+}</code></pre></div></div>
+      <div class="ans ans-d" hidden><ul>
+<li>Both run in single-pass <code>O(n)</code> time and <code>O(1)</code> space. Kadane handles all-negative arrays cleanly because <code>cur</code> starts at <code>a[0]</code> rather than <code>0</code>.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-G59" data-id="G59" data-co="Attra" data-search="G59 Remove duplicates from an array and shift duplicate elements to the end ({3,1,2,3,5,8,9} → 1,2,3,5,8,9,3). track unique elements in a linkedhashset (or sorted order) and duplicate extras in a list, then write unique elements first followed by duplicates. copy import java.util.*; public class g59 { public static void main(string[] args) { int[] a = {3, 1, 2, 3, 5, 8, 9}; arrays.sort(a); // omit sort if preserving first-seen order instead set&lt;integer&gt; seen = new linkedhashset&lt;&gt;(); list&lt;integer&gt; dups = new arraylist&lt;&gt;(); for (int x : a) if (!seen.add(x)) dups.add(x); int idx = 0; for (int x : seen) a[idx++] = x; for (int x : dups) a[idx++] = x; system.out.println(arrays.tostring(a)); // [1, 2, 3, 5, 8, 9, 3] } } in-place on already sorted array: use a write pointer w = 1 to compact uniques forward in o(1) extra space if duplicates don't need to be preserved verbatim, or linkedhashset + list in o(n) when preserving every duplicate value at the end.">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">G59</span>
+      <span class="qt">Remove duplicates from an array and shift duplicate elements to the end ({3,1,2,3,5,8,9} → 1,2,3,5,8,9,3).</span>
+      <span class="badges"><span class="badge">Attra</span></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><p>Track unique elements in a <code>LinkedHashSet</code> (or sorted order) and duplicate extras in a list, then write unique elements first followed by duplicates.</p>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs">import java.util.*;
+public class G59 {
+    public static void main(String[] args) {
+        int[] a = {3, 1, 2, 3, 5, 8, 9};
+        Arrays.sort(a); // omit sort if preserving first-seen order instead
+        Set&lt;Integer&gt; seen = new LinkedHashSet&lt;&gt;();
+        List&lt;Integer&gt; dups = new ArrayList&lt;&gt;();
+        for (int x : a) if (!seen.add(x)) dups.add(x);
+        int idx = 0;
+        for (int x : seen) a[idx++] = x;
+        for (int x : dups) a[idx++] = x;
+        System.out.println(Arrays.toString(a)); // [1, 2, 3, 5, 8, 9, 3]
+    }
+}</code></pre></div></div>
+      <div class="ans ans-d" hidden><ul>
+<li><em>In-place on already sorted array:</em> Use a write pointer <code>w = 1</code> to compact uniques forward in <code>O(1)</code> extra space if duplicates don't need to be preserved verbatim, or <code>LinkedHashSet</code> + list in <code>O(n)</code> when preserving every duplicate value at the end.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-G60" data-id="G60" data-co="Attra" data-search="G60 Daily stock prices: find max profit with multiple buy/sell transactions (80,70,90,110,80,100,120,110,100,110). whenever today's price is higher than yesterday's ( p[i] &gt; p[i - 1] ), add p[i] - p[i - 1] to total profit (capturing every upward slope). copy public class g60 { static int maxprofit(int[] prices) { int profit = 0; for (int i = 1; i &lt; prices.length; i++) { if (prices[i] &gt; prices[i - 1]) profit += prices[i] - prices[i - 1]; } return profit; } public static void main(string[] args) { int[] p = {80, 70, 90, 110, 80, 100, 120, 110, 100, 110}; system.out.println(maxprofit(p)); // (110-70) + (120-80) + (110-100) = 90 } } why does greedy work? buying at 70 and selling at 110 gives (90-70) + (110-90) = 40 —identical to summing consecutive upward steps! time o(n) , space o(1) .">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">G60</span>
+      <span class="qt">Daily stock prices: find max profit with multiple buy/sell transactions (80,70,90,110,80,100,120,110,100,110).</span>
+      <span class="badges"><span class="badge">Attra</span></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><p>Whenever today's price is higher than yesterday's (<code>p[i] &gt; p[i - 1]</code>), add <code>p[i] - p[i - 1]</code> to total profit (capturing every upward slope).</p>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs">public class G60 {
+    static int maxProfit(int[] prices) {
+        int profit = 0;
+        for (int i = 1; i &lt; prices.length; i++) {
+            if (prices[i] &gt; prices[i - 1]) profit += prices[i] - prices[i - 1];
+        }
+        return profit;
+    }
+    public static void main(String[] args) {
+        int[] p = {80, 70, 90, 110, 80, 100, 120, 110, 100, 110};
+        System.out.println(maxProfit(p)); // (110-70) + (120-80) + (110-100) = 90
+    }
+}</code></pre></div></div>
+      <div class="ans ans-d" hidden><ul>
+<li><strong>Why does greedy work?</strong> Buying at 70 and selling at 110 gives <code>(90-70) + (110-90) = 40</code>—identical to summing consecutive upward steps! Time <code>O(n)</code>, Space <code>O(1)</code>.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-G61" data-id="G61" data-co="Attra" data-search="G61 Check if a string's characters can be rearranged to form a palindrome (e.g. bbccddssrrtte). a string can form a palindrome iff at most one character has an odd frequency. copy public class g61 { static boolean canformpalindrome(string s) { int[] freq = new int[256]; for (char c : s.tochararray()) freq[c]++; int odd = 0; for (int count : freq) if (count % 2 != 0 &amp;&amp; ++odd &gt; 1) return false; return true; } public static void main(string[] args) { system.out.println(canformpalindrome(&quot;bbccddssrrtte&quot;)); // true (only 'e' is odd) } } complexity: time o(n) , space o(1) (fixed 256-entry array or hashset&lt;character&gt; toggling add/remove).">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">G61</span>
+      <span class="qt">Check if a string's characters can be rearranged to form a palindrome (e.g. bbccddssrrtte).</span>
+      <span class="badges"><span class="badge">Attra</span></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><p>A string can form a palindrome iff <strong>at most one character</strong> has an odd frequency.</p>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs">public class G61 {
+    static boolean canFormPalindrome(String s) {
+        int[] freq = new int[256];
+        for (char c : s.toCharArray()) freq[c]++;
+        int odd = 0;
+        for (int count : freq) if (count % 2 != 0 &amp;&amp; ++odd &gt; 1) return false;
+        return true;
+    }
+    public static void main(String[] args) {
+        System.out.println(canFormPalindrome("bbccddssrrtte")); // true (only 'e' is odd)
+    }
+}</code></pre></div></div>
+      <div class="ans ans-d" hidden><ul>
+<li><strong>Complexity:</strong> Time <code>O(n)</code>, Space <code>O(1)</code> (fixed 256-entry array or <code>HashSet&lt;Character&gt;</code> toggling add/remove).</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-G62" data-id="G62" data-co="Attra" data-search="G62 Shift all even numbers to the right (or shift all 0s left and 1s right) in O(n) time and O(1) space. use two pointers left = 0 and right = n - 1 : advance left when valid on left, retreat right when valid on right, otherwise swap. copy static void moveevensright(int[] a) { int l = 0, r = a.length - 1; while (l &lt; r) { while (l &lt; r &amp;&amp; a[l] % 2 != 0) l++; while (l &lt; r &amp;&amp; a[r] % 2 == 0) r--; if (l &lt; r) { int t = a[l]; a[l++] = a[r]; a[r--] = t; } } } static void sortbinary(int[] a) { int l = 0, r = a.length - 1; while (l &lt; r) { while (l &lt; r &amp;&amp; a[l] == 0) l++; while (l &lt; r &amp;&amp; a[r] == 1) r--; if (l &lt; r) { a[l++] = 0; a[r--] = 1; } } } note: two-pointer swapping runs in single-pass o(n) time and o(1) space. if preserving relative order among odds/evens is required, use a separate write pass with an auxiliary array ( o(n) space).">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">G62</span>
+      <span class="qt">Shift all even numbers to the right (or shift all 0s left and 1s right) in O(n) time and O(1) space.</span>
+      <span class="badges"><span class="badge">Attra</span></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><p>Use two pointers <code>left = 0</code> and <code>right = n - 1</code>: advance <code>left</code> when valid on left, retreat <code>right</code> when valid on right, otherwise swap.</p>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs">static void moveEvensRight(int[] a) {
+    int l = 0, r = a.length - 1;
+    while (l &lt; r) {
+        while (l &lt; r &amp;&amp; a[l] % 2 != 0) l++;
+        while (l &lt; r &amp;&amp; a[r] % 2 == 0) r--;
+        if (l &lt; r) { int t = a[l]; a[l++] = a[r]; a[r--] = t; }
+    }
+}
+static void sortBinary(int[] a) {
+    int l = 0, r = a.length - 1;
+    while (l &lt; r) {
+        while (l &lt; r &amp;&amp; a[l] == 0) l++;
+        while (l &lt; r &amp;&amp; a[r] == 1) r--;
+        if (l &lt; r) { a[l++] = 0; a[r--] = 1; }
+    }
+}</code></pre></div></div>
+      <div class="ans ans-d" hidden><ul>
+<li>Note: Two-pointer swapping runs in single-pass <code>O(n)</code> time and <code>O(1)</code> space. If preserving relative order among odds/evens is required, use a separate write pass with an auxiliary array (<code>O(n)</code> space).</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-G63" data-id="G63" data-co="Attra" data-search="G63 Find the Super Digit of n repeated k times (n = &quot;148&quot;, k = 3 → 3). compute the digit sum of n once, multiply by k , then recursively reduce until a single digit remains (no need to build the huge repeated string). copy public class g63 { static int superdigit(string n, int k) { long sum = 0; for (char c : n.tochararray()) sum += c - '0'; return reduce(sum * k); } static int reduce(long num) { if (num &lt; 10) return (int) num; long next = 0; while (num &gt; 0) { next += num % 10; num /= 10; } return reduce(next); } public static void main(string[] args) { system.out.println(superdigit(&quot;148&quot;, 3)); // 3 } } o(1) math trick (digital root): sum == 0 ? 0 : (int)((sum * k - 1) % 9 + 1) gives the exact same result in constant time!">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">G63</span>
+      <span class="qt">Find the Super Digit of n repeated k times (n = &quot;148&quot;, k = 3 → 3).</span>
+      <span class="badges"><span class="badge">Attra</span></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><p>Compute the digit sum of <code>n</code> once, multiply by <code>k</code>, then recursively reduce until a single digit remains (no need to build the huge repeated string).</p>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs">public class G63 {
+    static int superDigit(String n, int k) {
+        long sum = 0;
+        for (char c : n.toCharArray()) sum += c - '0';
+        return reduce(sum * k);
+    }
+    static int reduce(long num) {
+        if (num &lt; 10) return (int) num;
+        long next = 0;
+        while (num &gt; 0) { next += num % 10; num /= 10; }
+        return reduce(next);
+    }
+    public static void main(String[] args) {
+        System.out.println(superDigit("148", 3)); // 3
+    }
+}</code></pre></div></div>
+      <div class="ans ans-d" hidden><ul>
+<li><em>O(1) math trick (digital root):</em> <code>sum == 0 ? 0 : (int)((sum * k - 1) % 9 + 1)</code> gives the exact same result in constant time!</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-G64" data-id="G64" data-co="Attra" data-search="G64 Convert a Roman numeral string to an integer. scan left to right: if the current symbol value is less than the next symbol's value (e.g. iv , ix , cm ), subtract it; otherwise add it. copy public class g64 { static int val(char c) { return switch (c) { case 'i' -&gt; 1; case 'v' -&gt; 5; case 'x' -&gt; 10; case 'l' -&gt; 50; case 'c' -&gt; 100; case 'd' -&gt; 500; case 'm' -&gt; 1000; default -&gt; 0; }; } static int romantoint(string s) { int total = 0; for (int i = 0; i &lt; s.length(); i++) { int cur = val(s.charat(i)); if (i + 1 &lt; s.length() &amp;&amp; cur &lt; val(s.charat(i + 1))) total -= cur; else total += cur; } return total; } public static void main(string[] args) { system.out.println(romantoint(&quot;mcmxciv&quot;)); // 1994 } } complexity: time o(n) , space o(1) .">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">G64</span>
+      <span class="qt">Convert a Roman numeral string to an integer.</span>
+      <span class="badges"><span class="badge">Attra</span></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><p>Scan left to right: if the current symbol value is less than the next symbol's value (e.g. <code>IV</code>, <code>IX</code>, <code>CM</code>), subtract it; otherwise add it.</p>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs">public class G64 {
+    static int val(char c) {
+        return switch (c) {
+            case 'I' -&gt; 1; case 'V' -&gt; 5; case 'X' -&gt; 10; case 'L' -&gt; 50;
+            case 'C' -&gt; 100; case 'D' -&gt; 500; case 'M' -&gt; 1000; default -&gt; 0;
+        };
+    }
+    static int romanToInt(String s) {
+        int total = 0;
+        for (int i = 0; i &lt; s.length(); i++) {
+            int cur = val(s.charAt(i));
+            if (i + 1 &lt; s.length() &amp;&amp; cur &lt; val(s.charAt(i + 1))) total -= cur;
+            else total += cur;
+        }
+        return total;
+    }
+    public static void main(String[] args) {
+        System.out.println(romanToInt("MCMXCIV")); // 1994
+    }
+}</code></pre></div></div>
+      <div class="ans ans-d" hidden><ul>
+<li><strong>Complexity:</strong> Time <code>O(n)</code>, Space <code>O(1)</code>.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-G65" data-id="G65" data-co="Attra" data-search="G65 In a binary matrix, if any cell is 1, set its entire row and column to 1 (O(1) extra space). use the first row and first column as marker arrays (plus two booleans for whether row 0 / col 0 originally held a 1 ). copy static void setones(int[][] m) { int r = m.length, c = m[0].length; boolean row0 = false, col0 = false; for (int c = 0; c &lt; c; c++) if (m[0][c] == 1) row0 = true; for (int r = 0; r &lt; r; r++) if (m[r][0] == 1) col0 = true; for (int r = 1; r &lt; r; r++) for (int c = 1; c &lt; c; c++) if (m[r][c] == 1) { m[r][0] = 1; m[0][c] = 1; } for (int r = 1; r &lt; r; r++) for (int c = 1; c &lt; c; c++) if (m[r][0] == 1 || m[0][c] == 1) m[r][c] = 1; if (row0) for (int c = 0; c &lt; c; c++) m[0][c] = 1; if (col0) for (int r = 0; r &lt; r; r++) m[r][0] = 1; } complexity: time o(r · c) , space o(1) (avoiding modifying cells prematurely during scan so newly set 1 s don't cascade across the matrix).">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">G65</span>
+      <span class="qt">In a binary matrix, if any cell is 1, set its entire row and column to 1 (O(1) extra space).</span>
+      <span class="badges"><span class="badge">Attra</span></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><p>Use the first row and first column as marker arrays (plus two booleans for whether row 0 / col 0 originally held a <code>1</code>).</p>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs">static void setOnes(int[][] m) {
+    int R = m.length, C = m[0].length;
+    boolean row0 = false, col0 = false;
+    for (int c = 0; c &lt; C; c++) if (m[0][c] == 1) row0 = true;
+    for (int r = 0; r &lt; R; r++) if (m[r][0] == 1) col0 = true;
+    for (int r = 1; r &lt; R; r++)
+        for (int c = 1; c &lt; C; c++)
+            if (m[r][c] == 1) { m[r][0] = 1; m[0][c] = 1; }
+    for (int r = 1; r &lt; R; r++)
+        for (int c = 1; c &lt; C; c++)
+            if (m[r][0] == 1 || m[0][c] == 1) m[r][c] = 1;
+    if (row0) for (int c = 0; c &lt; C; c++) m[0][c] = 1;
+    if (col0) for (int r = 0; r &lt; R; r++) m[r][0] = 1;
+}</code></pre></div></div>
+      <div class="ans ans-d" hidden><ul>
+<li><strong>Complexity:</strong> Time <code>O(R · C)</code>, Space <code>O(1)</code> (avoiding modifying cells prematurely during scan so newly set <code>1</code>s don't cascade across the matrix).</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-G66" data-id="G66" data-co="Attra" data-search="G66 Implement a Queue using Stack data structure. use two stacks ( in and out ): push to in in o(1) ; on poll() / peek() , if out is empty pour all elements from in to out (reversing order into fifo). copy import java.util.*; public class g66 { private final deque&lt;integer&gt; in = new arraydeque&lt;&gt;(); private final deque&lt;integer&gt; out = new arraydeque&lt;&gt;(); public void offer(int x) { in.push(x); } public int poll() { shift(); return out.pop(); } public int peek() { shift(); return out.peek(); } private void shift() { if (out.isempty()) while (!in.isempty()) out.push(in.pop()); } public static void main(string[] args) { g66 q = new g66(); q.offer(1); q.offer(2); q.offer(3); system.out.println(q.poll() + &quot;, &quot; + q.peek()); // 1, 2 } } amortized complexity: o(1) for offer , poll , and peek because each element is pushed to in once, moved to out once, and popped once.">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">G66</span>
+      <span class="qt">Implement a Queue using Stack data structure.</span>
+      <span class="badges"><span class="badge">Attra</span></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><p>Use two stacks (<code>in</code> and <code>out</code>): push to <code>in</code> in <code>O(1)</code>; on <code>poll()</code>/<code>peek()</code>, if <code>out</code> is empty pour all elements from <code>in</code> to <code>out</code> (reversing order into FIFO).</p>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs">import java.util.*;
+public class G66 {
+    private final Deque&lt;Integer&gt; in = new ArrayDeque&lt;&gt;();
+    private final Deque&lt;Integer&gt; out = new ArrayDeque&lt;&gt;();
+    public void offer(int x) { in.push(x); }
+    public int poll() { shift(); return out.pop(); }
+    public int peek() { shift(); return out.peek(); }
+    private void shift() {
+        if (out.isEmpty()) while (!in.isEmpty()) out.push(in.pop());
+    }
+    public static void main(String[] args) {
+        G66 q = new G66();
+        q.offer(1); q.offer(2); q.offer(3);
+        System.out.println(q.poll() + ", " + q.peek()); // 1, 2
+    }
+}</code></pre></div></div>
+      <div class="ans ans-d" hidden><ul>
+<li><strong>Amortized Complexity:</strong> <code>O(1)</code> for <code>offer</code>, <code>poll</code>, and <code>peek</code> because each element is pushed to <code>in</code> once, moved to <code>out</code> once, and popped once.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-G67" data-id="G67" data-co="" data-search="G67 Find / compare the maximum product of two numbers in an array (handling negative numbers). track both the two largest numbers and the two smallest (most negative) numbers in one pass, then return math.max(max1 * max2, min1 * min2) . copy public class g67 { static long maxproduct(int[] a) { long max1 = long.min_value, max2 = long.min_value; long min1 = long.max_value, min2 = long.max_value; for (int x : a) { if (x &gt; max1) { max2 = max1; max1 = x; } else if (x &gt; max2) { max2 = x; } if (x &lt; min1) { min2 = min1; min1 = x; } else if (x &lt; min2) { min2 = x; } } return math.max(max1 * max2, min1 * min2); } public static void main(string[] args) { system.out.println(maxproduct(new int[]{-10, -8, 2, 5, 7})); // 80 } } why track minimums? two large negative numbers (e.g., -10 × -8 = 80 ) can beat the product of the two largest positive numbers ( 5 × 7 = 35 ). time o(n) , space o(1) .">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">G67</span>
+      <span class="qt">Find / compare the maximum product of two numbers in an array (handling negative numbers).</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><p>Track both the <strong>two largest</strong> numbers and the <strong>two smallest (most negative)</strong> numbers in one pass, then return <code>Math.max(max1 * max2, min1 * min2)</code>.</p>
+<div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs">public class G67 {
+    static long maxProduct(int[] a) {
+        long max1 = Long.MIN_VALUE, max2 = Long.MIN_VALUE;
+        long min1 = Long.MAX_VALUE, min2 = Long.MAX_VALUE;
+        for (int x : a) {
+            if (x &gt; max1) { max2 = max1; max1 = x; }
+            else if (x &gt; max2) { max2 = x; }
+            if (x &lt; min1) { min2 = min1; min1 = x; }
+            else if (x &lt; min2) { min2 = x; }
+        }
+        return Math.max(max1 * max2, min1 * min2);
+    }
+    public static void main(String[] args) {
+        System.out.println(maxProduct(new int[]{-10, -8, 2, 5, 7})); // 80
+    }
+}</code></pre></div></div>
+      <div class="ans ans-d" hidden><ul>
+<li><strong>Why track minimums?</strong> Two large negative numbers (e.g., <code>-10 × -8 = 80</code>) can beat the product of the two largest positive numbers (<code>5 × 7 = 35</code>). Time <code>O(n)</code>, Space <code>O(1)</code>.</li>
+</ul></div>
+    </div>
+  </article>
 </section>
     <section class="sec" id="companies"><header class="sec-h"><div><span class="sec-letter alt">#</span><h2>Company question index</h2></div></header>
-      <p class="muted">Every question asked in each company round, mapped to its answer.</p></section>
+      <p class="muted">Every question asked in each company round, mapped to its answer.</p><details class="co"><summary><b>Attra</b><span>11 questions</span></summary>
+  <div class="tbl"><table><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>
+  <tr><td>1</td><td>Implement a custom Linked List from scratch (add elements without using Java Collections API).</td><td><a href="#q-G53" class="qlink">G53</a></td></tr><tr><td>2</td><td>Find the intersection node of two singly linked lists.</td><td><a href="#q-G57" class="qlink">G57</a></td></tr><tr><td>3</td><td>Max sum of k consecutive elements (Sliding Window) and Max Subarray Sum with +/- numbers (Kadane).</td><td><a href="#q-G58" class="qlink">G58</a></td></tr><tr><td>4</td><td>Remove duplicates from an array and shift duplicate elements to the end ({3,1,2,3,5,8,9} → 1,2,3,5,8,9,3).</td><td><a href="#q-G59" class="qlink">G59</a></td></tr><tr><td>5</td><td>Daily stock prices: find max profit with multiple buy/sell transactions (80,70,90,110,80,100,120,110,100,110).</td><td><a href="#q-G60" class="qlink">G60</a></td></tr><tr><td>6</td><td>Check if a string's characters can be rearranged to form a palindrome (e.g. bbccddssrrtte).</td><td><a href="#q-G61" class="qlink">G61</a></td></tr><tr><td>7</td><td>Shift all even numbers to the right (or shift all 0s left and 1s right) in O(n) time and O(1) space.</td><td><a href="#q-G62" class="qlink">G62</a></td></tr><tr><td>8</td><td>Find the Super Digit of n repeated k times (n = &quot;148&quot;, k = 3 → 3).</td><td><a href="#q-G63" class="qlink">G63</a></td></tr><tr><td>9</td><td>Convert a Roman numeral string to an integer.</td><td><a href="#q-G64" class="qlink">G64</a></td></tr><tr><td>10</td><td>In a binary matrix, if any cell is 1, set its entire row and column to 1 (O(1) extra space).</td><td><a href="#q-G65" class="qlink">G65</a></td></tr><tr><td>11</td><td>Implement a Queue using Stack data structure.</td><td><a href="#q-G66" class="qlink">G66</a></td></tr>
+  </tbody></table></div></details><details class="co"><summary><b>Oracle</b><span>3 questions</span></summary>
+  <div class="tbl"><table><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>
+  <tr><td>1</td><td>Generate all permutations of a string (e.g. GOD → GOD, GDO, ODG, OGD, DOG, DGO / ABC).</td><td><a href="#q-G50" class="qlink">G50</a></td></tr><tr><td>2</td><td>Print all integer sum combinations (partitions) of N (e.g. 4 → 1+3, 2+2, 1+1+1+1, 4).</td><td><a href="#q-G55" class="qlink">G55</a></td></tr><tr><td>3</td><td>Detect a cycle in a linked list, and check whether two linked lists are equal.</td><td><a href="#q-G56" class="qlink">G56</a></td></tr>
+  </tbody></table></div></details></section>
     <section class="sec" id="tips"><header class="sec-h"><div><span class="sec-letter alt">!</span><h2>Before the interview</h2></div></header>
       <ul class="tips">
         <li><b>Personalise the templates.</b> Project and HR answers (<a href="Topic-E-SQL-Angular-HR.html#q-E15" class="qlink">E15</a>–<a href="Topic-E-SQL-Angular-HR.html#q-E24" class="qlink">E24</a>, <a href="Topic-D-Security-Microservices.html#q-D6" class="qlink">D6</a>, <a href="Topic-D-Security-Microservices.html#q-D9" class="qlink">D9</a>, <a href="Topic-D-Security-Microservices.html#q-D18" class="qlink">D18</a>) contain <code>[placeholders]</code>. Replace them with your real work.</li>
@@ -7895,21 +8533,204 @@ Extra vs simple  : 197.12
 </script>
 <script>
 (function(){
-  var V = location.hostname.endsWith('.vercel.app');
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function(){});
   function logout(){
-    try { sessionStorage.removeItem('jip-auth'); } catch(e) {}
-    var done = function(){ location.href = V ? '/api/logout' : 'login.html'; };
+    var done = function(){ location.href = '/api/logout'; };
     if (window.caches) caches.keys().then(function(k){ return Promise.all(k.map(function(n){ return caches.delete(n); })); }).then(done, done); else done();
+  }
+  var restrictedApplied = false;
+  function applyUserRestrictions(user){
+    if (restrictedApplied) return;
+    restrictedApplied = true;
+    if (!user.allowDownloads) {
+      document.querySelectorAll('a[href$=".pdf"], a[href$=".apk"], footer.foot').forEach(function(el){
+        if (el.tagName === 'FOOTER') { el.style.display = 'none'; }
+        else { el.removeAttribute('href'); el.style.opacity = '.45'; el.style.pointerEvents = 'none'; el.title = 'Downloads are disabled for your account'; }
+      });
+    }
+    document.querySelectorAll('video').forEach(function(v){
+      v.setAttribute('controlsList', 'nodownload noplaybackrate');
+      v.setAttribute('disablePictureInPicture', '');
+      v.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    });
+    var st = document.createElement('style');
+    st.id = 'jipProtectStyle';
+    st.textContent = 'body{-webkit-user-select:none;user-select:none}input,textarea,select{-webkit-user-select:text;user-select:text}@media print{body{display:none!important}}.jip-blur{filter:blur(18px)!important}.jip-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font:600 13px sans-serif;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.35)}';
+    document.head.appendChild(st);
+    function warnToast(msg){
+      var old = document.querySelector('.jip-toast'); if (old) old.remove();
+      var el = document.createElement('div'); el.className = 'jip-toast'; el.textContent = msg;
+      document.body.appendChild(el); setTimeout(function(){ el.remove(); }, 2200);
+    }
+    ['contextmenu', 'copy', 'cut', 'dragstart'].forEach(function(ev){
+      document.addEventListener(ev, function(e){
+        if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName) && ev === 'contextmenu') return;
+        e.preventDefault();
+        if (ev === 'copy' || ev === 'cut') warnToast('Copying and screenshots are restricted for user accounts.');
+      });
+    });
+    function triggerBlur(){
+      document.body.classList.add('jip-blur');
+      warnToast('Screenshots and downloads are restricted for user accounts.');
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('').catch(function(){});
+      setTimeout(function(){ document.body.classList.remove('jip-blur'); }, 1600);
+    }
+    document.addEventListener('keyup', function(e){ if ((e.key || '').toLowerCase() === 'printscreen') triggerBlur(); });
+    document.addEventListener('keydown', function(e){
+      var k = (e.key || '').toLowerCase();
+      if (k === 'printscreen') { e.preventDefault(); triggerBlur(); return; }
+      if (k === 'f12') { e.preventDefault(); return; }
+      if ((e.ctrlKey || e.metaKey) && ['s', 'p', 'u'].indexOf(k) !== -1) { e.preventDefault(); warnToast('Saving and printing are restricted for user accounts.'); return; }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c', 's'].indexOf(k) !== -1) { e.preventDefault(); triggerBlur(); return; }
+      if ((e.ctrlKey || e.metaKey) && k === 'c' && !(document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) {
+        e.preventDefault(); warnToast('Copying is restricted for user accounts.');
+      }
+    });
+    var wiped = false;
+    function blankPage(){
+      if (wiped) return;
+      wiped = true;
+      obs.disconnect();
+      clearInterval(dtTimer);
+      document.title = '';
+      document.documentElement.innerHTML = '';
+    }
+    function isTamperMutation(m){
+      var el = m.target && m.target.nodeType === 1 ? m.target : (m.target && m.target.parentElement);
+      if (!el) return false;
+      if (el.id === 'jipProtectStyle') return true;
+      if (m.type === 'childList') {
+        for (var i = 0; i < m.removedNodes.length; i++) {
+          var rn = m.removedNodes[i];
+          if (rn.nodeType === 1 && (rn.id === 'jipProtectStyle' || rn.id === 'main' || rn.classList.contains('q') || rn.classList.contains('ans') || rn.classList.contains('sec'))) return true;
+        }
+        if (el.closest && el.closest('.ans') && !el.closest('.viz')) return true;
+        return false;
+      }
+      if (m.type === 'characterData') {
+        if (el.id === 'jipProtectStyle') return true;
+        if (el.closest && el.closest('.ans, .code') && !el.closest('.viz')) return true;
+        return false;
+      }
+      if (m.type === 'attributes') {
+        if (el.tagName === 'FOOTER' && el.classList.contains('foot') && !user.allowDownloads) return true;
+        if (el.tagName === 'A' && m.attributeName === 'href' && !user.allowDownloads && /\.(pdf|apk)$/i.test(el.getAttribute('href') || '')) return true;
+      }
+      return false;
+    }
+    var obs = new MutationObserver(function(list){
+      for (var i = 0; i < list.length; i++) {
+        if (isTamperMutation(list[i])) { blankPage(); return; }
+      }
+    });
+    obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, characterData: true });
+    var dtHits = 0;
+    function checkDevTools(){
+      if (document.hidden) return;
+      var t0 = performance.now();
+      Function('debugger')();
+      if (performance.now() - t0 > 250) {
+        dtHits++;
+        if (dtHits >= 2) blankPage();
+      } else {
+        dtHits = 0;
+      }
+    }
+    var dtTimer = setInterval(checkDevTools, 1500);
   }
   var deferred = null;
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; var b = document.getElementById('installBtn'); if (b) b.hidden = false; });
   document.addEventListener('DOMContentLoaded', function(){
-    var t = document.querySelector('.top'); if (!t) return;
-    var inst = document.createElement('button'); inst.type = 'button'; inst.id = 'installBtn'; inst.className = 'btn'; inst.textContent = 'Install app'; inst.style.flex = 'none'; inst.hidden = !deferred;
-    inst.onclick = function(){ if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function(){ deferred = null; inst.hidden = true; }); };
-    var out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Log out'; out.style.flex = 'none'; out.onclick = logout;
-    t.appendChild(inst); t.appendChild(out);
+    var t = document.querySelector('.top');
+    if (t) {
+      var inst = document.createElement('button'); inst.type = 'button'; inst.id = 'installBtn'; inst.className = 'btn'; inst.textContent = 'Install app'; inst.style.flex = 'none'; inst.hidden = !deferred;
+      inst.onclick = function(){ if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function(){ deferred = null; inst.hidden = true; }); };
+      var mods = document.createElement('a'); mods.href = '/modules.html'; mods.className = 'btn'; mods.textContent = 'Modules'; mods.style.cssText = 'flex:none;text-decoration:none';
+      var adm = document.createElement('a'); adm.href = '/admin.html'; adm.className = 'btn'; adm.textContent = 'Admin'; adm.style.cssText = 'flex:none;text-decoration:none'; adm.hidden = true;
+      var profWrap = document.createElement('div'); profWrap.style.cssText = 'position:relative;flex:none';
+      var profBtn = document.createElement('button'); profBtn.type = 'button'; profBtn.id = 'userProfileBtn'; profBtn.className = 'btn'; profBtn.style.cssText = 'display:inline-flex;align-items:center;gap:8px;padding:5px 11px 5px 6px'; profBtn.hidden = true;
+      var profMenu = document.createElement('div'); profMenu.id = 'userProfileMenu'; profMenu.hidden = true;
+      profMenu.style.cssText = 'position:absolute;right:0;top:calc(100% + 8px);width:265px;background:var(--surface,#fff);color:var(--ink,#1d2733);border:1px solid var(--line,#dfe5ec);border-radius:12px;padding:14px;box-shadow:0 14px 36px rgba(0,0,0,.22);z-index:9999;font-size:13px;line-height:1.5';
+      profWrap.appendChild(profBtn); profWrap.appendChild(profMenu);
+      profBtn.onclick = function(e){ e.stopPropagation(); profMenu.hidden = !profMenu.hidden; };
+      document.addEventListener('click', function(e){ if (!profWrap.contains(e.target)) profMenu.hidden = true; });
+      var out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Log out'; out.style.flex = 'none'; out.onclick = logout;
+      t.appendChild(inst); t.appendChild(mods); t.appendChild(adm); t.appendChild(profWrap); t.appendChild(out);
+      var profTimerId = null;
+      function escU(s){ return String(s || '').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+      function renderProfile(u, modsList, expSec){
+        var photo = u.lastLoginPhoto || u.facePhoto;
+        var ch = escU((u.username || 'U')[0].toUpperCase());
+        var fallbackSm = '<span style="width:24px;height:24px;border-radius:6px;background:var(--brand,#1f4e79);color:#fff;display:inline-grid;place-items:center;font-weight:700;font-size:12px;flex:none">' + ch + '</span>';
+        var fallbackLg = '<span style="width:44px;height:44px;border-radius:10px;background:var(--brand,#1f4e79);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;flex:none">' + ch + '</span>';
+        var avSmall = photo
+          ? '<img src="' + escU(photo) + '" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:cover;flex:none;border:1px solid var(--line,#dfe5ec)" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline-grid\'">' + fallbackSm.replace('inline-grid', 'none')
+          : fallbackSm;
+        profBtn.innerHTML = avSmall + '<span style="white-space:nowrap">' + escU(u.username) + '</span>';
+        profBtn.hidden = false;
+        var avBig = photo
+          ? '<img src="' + escU(photo) + '" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;border:1px solid var(--line,#dfe5ec)" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">' + fallbackLg.replace('display:grid', 'display:none')
+          : fallbackLg;
+        var unlocked = (u.allowedModules || []).length;
+        var totalMods = (modsList || []).length || unlocked;
+        profMenu.innerHTML =
+          '<div style="display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line,#dfe5ec);margin-bottom:10px">' +
+            avBig +
+            '<div><div style="font-weight:700;font-size:14px">' + escU(u.username) + '</div>' +
+            '<div style="font-size:12px;opacity:.75">' + escU(u.role) + ' · ' + escU(u.status) + '</div></div>' +
+          '</div>' +
+          '<div style="display:grid;gap:4px;font-size:12.5px">' +
+            '<div>Modules: <b>' + unlocked + ' / ' + totalMods + '</b></div>' +
+            '<div>Active sessions: <b>' + (u.activeSessionsCount || 1) + ' / ' + (u.sessionLimit || 1) + '</b></div>' +
+            '<div>Face lock: <b>' + (u.faceEnrolled ? 'Verified' : (u.faceRequired ? 'Required' : 'Optional')) + '</b></div>' +
+            '<div>Downloads: <b>' + (u.role === 'admin' || u.allowDownloads ? 'Allowed' : 'Restricted') + '</b></div>' +
+            '<div>Session left: <b id="userProfileTimer">—</b></div>' +
+          '</div>' +
+          '<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line,#dfe5ec);display:flex;gap:8px">' +
+            '<a href="/modules.html" class="btn" style="flex:1;justify-content:center;text-decoration:none">My Modules</a>' +
+          '</div>';
+        if (expSec) {
+          if (profTimerId) clearInterval(profTimerId);
+          var tick = function(){
+            var left = Math.max(0, Math.floor(expSec - Date.now() / 1000));
+            var el = document.getElementById('userProfileTimer');
+            if (el) el.textContent = Math.floor(left / 60) + 'm ' + String(left % 60).padStart(2, '0') + 's';
+          };
+          tick();
+          profTimerId = setInterval(tick, 1000);
+        }
+      }
+      function verifySession(){
+        fetch('/api/me', { credentials: 'same-origin' }).then(function(r){
+          if (r.status === 401 || r.status === 403) {
+            return r.json().catch(function(){ return {}; }).then(function(err){
+              var reason = err && err.code === 'SESSION_EXPIRED' ? '&reason=session_expired' : '';
+              location.replace('/login.html?next=' + encodeURIComponent(location.pathname) + reason);
+              return null;
+            });
+          }
+          return r.ok ? r.json() : null;
+        }).then(function(d){
+          if (!d || !d.user) return;
+          renderProfile(d.user, d.modules, d.sessionExpiresAt);
+          if (d.sessionExpiresAt) {
+            var ms = d.sessionExpiresAt * 1000 - Date.now();
+            if (ms <= 0) { location.replace('/login.html?next=' + encodeURIComponent(location.pathname) + '&reason=session_expired'); return; }
+            setTimeout(verifySession, Math.min(ms + 1000, 2147483647));
+          }
+          if (d.user.role === 'admin') { adm.hidden = false; return; }
+          applyUserRestrictions(d.user);
+          var allowed = d.user.allowedModules || [];
+          var cur = (d.modules || []).find(function(m){ return m.page === location.pathname; });
+          var isFullPage = location.pathname === '/' || location.pathname === '/index.html' || location.pathname === '/Interview-Prep.html';
+          if ((isFullPage && allowed.indexOf('FULL') === -1) || (cur && allowed.indexOf(cur.id) === -1)) {
+            location.replace('/modules.html');
+          }
+        }).catch(function(){});
+      }
+      verifySession();
+      document.addEventListener('visibilitychange', function(){ if (!document.hidden) verifySession(); });
+    }
   });
 })();
 </script></body></html>

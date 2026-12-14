@@ -1,0 +1,12 @@
+{
+  "name": "java-interview-prep",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Java Full-Stack Interview Prep with role-based access control",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

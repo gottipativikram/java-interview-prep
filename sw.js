@@ -33,7 +33,7 @@ self.addEventListener('fetch', e => {
     }
     return;
   }
-  if (/\.(mp4|pdf)$/i.test(url.pathname) || url.pathname.includes('/api/')) return; // network only
+  if (/\.(mp4|pdf)$/i.test(url.pathname) || url.pathname.includes('/api/') || url.pathname.endsWith('/admin.html') || url.pathname.endsWith('/modules.html')) return; // network only
 
   e.respondWith(fetch(req).then(res => {
     if (res.ok && !res.redirected && res.type === 'basic') {

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Modules · Java Interview Prep</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+  :root {
+    --bg: #f5f7fa; --surface: #ffffff; --ink: #1d2733; --muted: #5b6876; --line: #dfe5ec;
+    --brand: #1f4e79; --accent: #e07b1f; --danger: #c62828; --danger-soft: #fbe3e3;
+    --ok: #1b6e35; --ok-soft: #e3f5e9;
+    --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #0e141b; --surface: #151d27; --ink: #e3e9f0; --muted: #97a3b1; --line: #283444;
+    --brand: #7fb2e5; --accent: #f0954a; --danger: #ff8a80; --danger-soft: #3a1c1c;
+    --ok: #7ee09b; --ok-soft: #173321;
+    color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --bg: #0e141b; --surface: #151d27; --ink: #e3e9f0; --muted: #97a3b1; --line: #283444;
+    --brand: #7fb2e5; --accent: #f0954a; --danger: #ff8a80; --danger-soft: #3a1c1c;
+    --ok: #7ee09b; --ok-soft: #173321;
+    color-scheme: dark;
+  }
+  :root[data-theme="dark"] .btn.primary,
+  :root[data-theme="dark"] .avatar,
+  :root[data-theme="dark"] .pill.role { color: #0e141b; }
+  * { box-sizing: border-box }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--f-body); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 60px; }
+  header.top {
+    position: sticky; top: 0; z-index: 30; min-height: 64px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    padding: 8px 14px; background: var(--surface); border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand b { display: block; font-size: 15px; white-space: nowrap; }
+  .brand small { display: block; color: var(--muted); font-size: 12px; }
+  .logo { width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: #fff;
+          display: grid; place-items: center; font: 800 17px var(--f-display); flex: none; }
+  .sub { font-size: 13px; color: var(--muted); }
+  .nav { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 9px;
+         border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none;
+         font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; }
+  .btn:hover { border-color: var(--brand); }
+  .btn.icon { width: 40px; height: 40px; padding: 0; font-size: 17px; justify-content: center; flex: none; }
+  .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 600; font-size: 13px; }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #0e141b; } }
+  .banner { padding: 11px 14px; border-radius: 10px; margin-bottom: 18px; font-size: 14px;
+            background: var(--danger-soft); color: var(--danger); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+          display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+  .card.locked { opacity: .55; }
+  .tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+  .tag.open { background: var(--ok-soft); color: var(--ok); }
+  .tag.locked { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+  .card h2 { font: 700 17px/1.3 var(--f-display); margin: 0 0 6px; }
+  .card p { margin: 0; font-size: 13px; color: var(--muted); }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .profile-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px 18px; margin-bottom: 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .profile-left { display: flex; align-items: center; gap: 14px; }
+  .avatar {
+    width: 52px; height: 52px; border-radius: 14px; object-fit: cover;
+    border: 2px solid var(--brand); background: var(--brand); color: #fff;
+    display: grid; place-items: center; font: 700 20px var(--f-display); flex: none;
+  }
+  @media (prefers-color-scheme: dark) { .avatar { color: #0e141b; } }
+  .profile-name { font: 700 18px/1.2 var(--f-display); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+  .pill.role { background: var(--brand); color: #fff; }
+  @media (prefers-color-scheme: dark) { .pill.role { color: #0e141b; } }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  .pill.warn { background: var(--danger-soft); color: var(--danger); }
+  .profile-meta { display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 13px; color: var(--muted); }
+  .profile-meta strong { color: var(--ink); }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">J</span>
+    <div>
+      <b>Study Modules · Interview Prep</b>
+      <small id="meta">Loading access…</small>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="btn icon" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle dark/light mode">◐</button>
+    <a class="btn" id="guideBtn" href="/index.html" hidden>Study Guide</a>
+    <a class="btn" id="adminBtn" href="/admin.html" hidden>Admin</a>
+    <div id="profWrap" style="position:relative;flex:none">
+      <button class="btn" id="userProfileBtn" type="button" style="display:inline-flex;align-items:center;gap:8px;padding:5px 11px 5px 6px" hidden></button>
+      <div id="userProfileMenu" style="position:absolute;right:0;top:calc(100% + 8px);width:265px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 14px 36px rgba(0,0,0,.22);z-index:9999;font-size:13px;line-height:1.5" hidden></div>
+    </div>
+    <a class="btn" href="/api/logout">Log out</a>
+  </div>
+</header>
+<div class="wrap">
+
+  <div id="deniedBanner" class="banner" hidden></div>
+  <section id="profileCard" class="profile-card" hidden></section>
+  <section id="grid" class="grid"></section>
+</div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  try {
+    const saved = localStorage.getItem('jip:theme');
+    if (saved) root.dataset.theme = JSON.parse(saved);
+  } catch {}
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('jip:theme', JSON.stringify(root.dataset.theme)); } catch {}
+  });
+
+  const denied = new URLSearchParams(location.search).get('denied');
+  const deniedBanner = document.getElementById('deniedBanner');
+  if (denied) {
+    deniedBanner.textContent = `Access to module "${denied}" is restricted for your account. Ask an admin to grant access.`;
+    deniedBanner.hidden = false;
+  }
+
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  fetch('/api/me', { credentials: 'same-origin' })
+    .then(r => {
+      if (r.status === 401 || r.status === 403) {
+        location.replace('/login.html');
+        return null;
+      }
+      return r.json();
+    })
+    .then(data => {
+      if (!data || !data.user) return;
+      const { user, modules } = data;
+      const allowed = new Set(user.allowedModules || []);
+      const unlockedCount = (modules || []).filter(m => allowed.has(m.id)).length;
+
+      document.getElementById('meta').textContent =
+        `Signed in as ${user.username} · ${unlockedCount} of ${(modules || []).length} modules unlocked · Active sessions: ${user.activeSessionsCount}/${user.sessionLimit}`;
+
+      const photo = user.lastLoginPhoto || user.facePhoto;
+      const initial = esc((user.username || 'U')[0].toUpperCase());
+
+      const profWrap = document.getElementById('profWrap');
+      const profBtn = document.getElementById('userProfileBtn');
+      const profMenu = document.getElementById('userProfileMenu');
+      const fbSm = `<span style="width:24px;height:24px;border-radius:6px;background:var(--brand);color:#fff;display:inline-grid;place-items:center;font-weight:700;font-size:12px;flex:none">${initial}</span>`;
+      const fbLg = `<span style="width:44px;height:44px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;flex:none">${initial}</span>`;
+      const hdrAvatar = photo
+        ? `<img src="${esc(photo)}" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:cover;flex:none;border:1px solid var(--line)" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-grid'">${fbSm.replace('inline-grid', 'none')}`
+        : fbSm;
+      const menuAvatar = photo
+        ? `<img src="${esc(photo)}" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;border:1px solid var(--line)" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">${fbLg.replace('display:grid', 'display:none')}`
+        : fbLg;
+      profBtn.innerHTML = hdrAvatar + `<span style="white-space:nowrap">${esc(user.username)}</span>`;
+      profBtn.hidden = false;
+      profMenu.innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px">
+          ${menuAvatar}
+          <div><div style="font-weight:700;font-size:14px">${esc(user.username)}</div>
+          <div style="font-size:12px;opacity:.75">${esc(user.role)} · ${esc(user.status)}</div></div>
+        </div>
+        <div style="display:grid;gap:4px;font-size:12.5px">
+          <div>Modules: <b>${unlockedCount} / ${(modules || []).length}</b></div>
+          <div>Active sessions: <b>${user.activeSessionsCount || 1} / ${user.sessionLimit || 1}</b></div>
+          <div>Face lock: <b>${user.faceEnrolled ? 'Verified' : (user.faceRequired ? 'Required' : 'Optional')}</b></div>
+          <div>Downloads: <b>${(user.role === 'admin' || user.allowDownloads) ? 'Allowed' : 'Restricted'}</b></div>
+          <div>Session left: <b id="userProfileTimer">—</b></div>
+        </div>`;
+      profBtn.onclick = e => { e.stopPropagation(); profMenu.hidden = !profMenu.hidden; };
+      document.addEventListener('click', e => { if (!profWrap.contains(e.target)) profMenu.hidden = true; });
+      if (user.role === 'admin' || allowed.has('FULL')) {
+        document.getElementById('guideBtn').hidden = false;
+      }
+
+      const profileCard = document.getElementById('profileCard');
+      const avatarHtml = photo
+        ? `<img class="avatar" src="${esc(photo)}" alt="${esc(user.username)}" onerror="this.outerHTML='<div class=\\'avatar\\' aria-hidden=\\'true\\'>${initial}</div>'">`
+        : `<div class="avatar" aria-hidden="true">${initial}</div>`;
+      const lastLoginStr = user.lastLoginAt ? new Date(user.lastLoginAt).toLocaleString() : 'Active now';
+      profileCard.innerHTML = `
+        <div class="profile-left">
+          ${avatarHtml}
+          <div>
+            <div class="profile-name">
+              <span>${esc(user.username)}</span>
+              <span class="pill role">${esc(user.role)}</span>
+              <span class="pill ok">${esc(user.status)}</span>
+            </div>
+            <div class="sub">Last login: ${esc(lastLoginStr)}</div>
+          </div>
+        </div>
+        <div class="profile-meta">
+          <div>Modules: <strong>${unlockedCount}/${(modules || []).length}</strong></div>
+          <div>Sessions: <strong>${user.activeSessionsCount}/${user.sessionLimit}</strong></div>
+          <div>Face: <strong>${user.faceEnrolled ? 'Verified' : (user.faceRequired ? 'Required' : 'Optional')}</strong></div>
+          <div>Downloads: <strong>${(user.role === 'admin' || user.allowDownloads) ? 'Allowed' : 'Restricted'}</strong></div>
+          <div>Session left: <strong id="profTimer">—</strong></div>
+        </div>`;
+      profileCard.hidden = false;
+
+      if (data.sessionExpiresAt) {
+        const updateTimer = () => {
+          const sec = Math.max(0, Math.floor(data.sessionExpiresAt - Date.now() / 1000));
+          const txt = `${Math.floor(sec / 60)}m ${String(sec % 60).padStart(2, '0')}s`;
+          const el = document.getElementById('profTimer');
+          if (el) el.textContent = txt;
+          const el2 = document.getElementById('userProfileTimer');
+          if (el2) el2.textContent = txt;
+        };
+        updateTimer();
+        setInterval(updateTimer, 1000);
+        const ms = data.sessionExpiresAt * 1000 - Date.now();
+        if (ms <= 0) return location.replace('/login.html?reason=session_expired');
+        setTimeout(() => location.replace('/login.html?reason=session_expired'), Math.min(ms + 1000, 2147483647));
+      }
+      let restrictCleanup = null;
+      if (user.role === 'admin') {
+        document.getElementById('adminBtn').hidden = false;
+      } else {
+        const st = document.createElement('style');
+        st.id = 'jipProtectStyle';
+        st.textContent = 'body{-webkit-user-select:none;user-select:none}@media print{body{display:none!important}}';
+        document.head.appendChild(st);
+        ['contextmenu', 'copy', 'cut', 'dragstart'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
+        document.addEventListener('keydown', e => {
+          const k = (e.key || '').toLowerCase();
+          if (k === 'printscreen' || k === 'f12' || ((e.ctrlKey || e.metaKey) && ['s', 'p', 'u', 'c'].includes(k)) || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c', 's'].includes(k))) {
+            e.preventDefault();
+          }
+        });
+        restrictCleanup = () => {
+          let wiped = false;
+          function blankPage() {
+            if (wiped) return;
+            wiped = true;
+            obs.disconnect();
+            clearInterval(dtTimer);
+            document.title = '';
+            document.documentElement.innerHTML = '';
+          }
+          const obs = new MutationObserver((list) => {
+            for (const m of list) {
+              if (m.type === 'childList') {
+                const removed = [...m.removedNodes];
+                const tamperedRemoved = removed.some(n => n.nodeType === 1 && (n.id === 'jipProtectStyle' || n.id === 'grid' || n.classList.contains('card')));
+                const addedCardLink = [...m.addedNodes].some(n => n.nodeType === 1 && n.closest && n.closest('.card.locked') && (n.tagName === 'A' || n.querySelector('a')));
+                if (tamperedRemoved || addedCardLink) return blankPage();
+              } else if (m.type === 'attributes') {
+                const el = m.target;
+                if (el.id === 'jipProtectStyle') return blankPage();
+                if (el.classList && (el.classList.contains('card') || el.id === 'grid')) return blankPage();
+              } else if (m.type === 'characterData') {
+                const el = m.target.parentElement;
+                if (el && (el.id === 'jipProtectStyle' || el.closest('#grid'))) return blankPage();
+              }
+            }
+          });
+          obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, characterData: true });
+          let dtHits = 0;
+          function checkDevTools() {
+            if (document.hidden) return;
+            const t0 = performance.now();
+            Function('debugger')();
+            if (performance.now() - t0 > 250) {
+              dtHits++;
+              if (dtHits >= 2) return blankPage();
+            } else {
+              dtHits = 0;
+            }
+          }
+          const dtTimer = setInterval(checkDevTools, 1500);
+        };
+      }
+
+      const grid = document.getElementById('grid');
+      grid.innerHTML = (modules || []).map(m => {
+        const isPdfRestricted = m.id === 'PDF' && user.role !== 'admin' && !user.allowDownloads;
+        const hasAccess = (user.role === 'admin' || allowed.has(m.id)) && !isPdfRestricted;
+        let actions = '';
+        if (hasAccess) {
+          if (m.id === 'PDF') {
+            actions = `
+              <a class="btn primary" href="/Interview-Guide-Concise.pdf">Concise PDF</a>
+              <a class="btn" href="/Interview-Guide-InDepth.pdf">In-Depth PDF</a>`;
+          } else {
+            actions = `<a class="btn primary" href="${esc(m.page)}">Open Module</a>`;
+          }
+        } else {
+          actions = `<span class="btn" aria-disabled="true" style="opacity:.6;cursor:not-allowed">${isPdfRestricted ? 'Downloads Blocked' : 'Locked'}</span>`;
+        }
+        return `
+          <article class="card ${hasAccess ? '' : 'locked'}">
+            <div>
+              <span class="tag ${hasAccess ? 'open' : 'locked'}">${esc(m.id)} · ${hasAccess ? 'Unlocked' : 'Restricted'}</span>
+              <h2>${esc(m.name)}</h2>
+              <p>${esc(m.desc)}</p>
+            </div>
+            <div class="card-actions">${actions}</div>
+          </article>`;
+      }).join('');
+      if (restrictCleanup) restrictCleanup();
+    })
+    .catch(() => {
+      document.getElementById('meta').textContent = 'Could not load module access.';
+    });
+})();
+</script>
+</body>
+</html>

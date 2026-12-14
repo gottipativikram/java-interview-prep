@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin · Access Control · Java Interview Prep</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+  :root {
+    --bg: #f5f7fa; --surface: #ffffff; --ink: #1d2733; --muted: #5b6876; --line: #dfe5ec;
+    --brand: #1f4e79; --accent: #e07b1f; --danger: #c62828; --danger-soft: #fbe3e3;
+    --ok: #1b6e35; --ok-soft: #e3f5e9; --warn: #925400; --warn-soft: #fff4df;
+    --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #0e141b; --surface: #151d27; --ink: #e3e9f0; --muted: #97a3b1; --line: #283444;
+    --brand: #7fb2e5; --accent: #f0954a; --danger: #ff8a80; --danger-soft: #3a1c1c;
+    --ok: #7ee09b; --ok-soft: #173321; --warn: #ffd180; --warn-soft: #352710;
+    color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --bg: #0e141b; --surface: #151d27; --ink: #e3e9f0; --muted: #97a3b1; --line: #283444;
+    --brand: #7fb2e5; --accent: #f0954a; --danger: #ff8a80; --danger-soft: #3a1c1c;
+    --ok: #7ee09b; --ok-soft: #173321; --warn: #ffd180; --warn-soft: #352710;
+    color-scheme: dark;
+  }
+  :root[data-theme="dark"] .btn.primary,
+  :root[data-theme="dark"] .badge.admin,
+  :root[data-theme="dark"] .mod-chk:has(input:checked) .mod-id { color: #0e141b; }
+  :root[data-theme="dark"] .mod-chk:has(input:checked) { background: rgba(127, 178, 229, 0.13); }
+  * { box-sizing: border-box }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--f-body); }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 24px 16px 60px; }
+  header.top {
+    position: sticky; top: 0; z-index: 30; min-height: 64px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    padding: 8px 14px; background: var(--surface); border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand b { display: block; font-size: 15px; white-space: nowrap; }
+  .brand small { display: block; color: var(--muted); font-size: 12px; }
+  .logo { width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: #fff;
+          display: grid; place-items: center; font: 800 17px var(--f-display); flex: none; }
+  .sub { font-size: 13px; color: var(--muted); }
+  .nav { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 9px;
+         border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none;
+         font: inherit; font-size: 14px; cursor: pointer; white-space: nowrap; }
+  .btn:hover { border-color: var(--brand); }
+  .btn.icon { width: 40px; height: 40px; padding: 0; font-size: 17px; justify-content: center; flex: none; }
+  .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 600; font-size: 13px; }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #0e141b; } }
+  .btn.ok { background: var(--ok-soft); border-color: transparent; color: var(--ok); }
+  .btn.danger { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+  .btn.sm { height: 30px; padding: 0 10px; font-size: 12px; border-radius: 7px; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .stat .num { font: 700 26px/1.1 var(--f-display); }
+  .stat .lbl { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 20px; }
+  .card h2 { font: 700 17px/1.3 var(--f-display); margin: 0 0 12px; }
+  .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .card-head h2 { margin: 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  input[type="text"], input[type="password"], input[type="search"], input[type="number"], select {
+    height: 38px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg);
+    color: var(--ink); padding: 0 11px; font: 14px var(--f-body);
+  }
+  .create-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; align-items: end; }
+  .create-form label, .field label:not(.mod-chk) { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .create-form input[type="text"], .create-form input[type="password"], .create-form input[type="number"], .create-form select { width: 100%; }
+  .pw-wrap { position: relative; width: 100%; }
+  .pw-wrap input { width: 100%; padding-right: 40px; }
+  .eye-btn {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    width: 30px; height: 30px; padding: 0; border: 0; border-radius: 7px;
+    background: transparent; color: var(--muted); display: grid; place-items: center;
+    cursor: pointer; transition: color .15s ease, background .15s ease;
+  }
+  .eye-btn:hover { color: var(--ink); background: rgba(127, 178, 229, 0.14); }
+  .eye-btn svg { width: 17px; height: 17px; display: block; pointer-events: none; }
+  .chk-inline { display: flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; margin-top: 10px; }
+  .chk-inline input { width: 16px; height: 16px; accent-color: var(--brand); }
+  .mod-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  @media (max-width: 640px) { .mod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 420px) { .mod-grid { grid-template-columns: 1fr; } }
+  label.mod-chk {
+    position: relative; min-width: 0; height: 42px; margin: 0;
+    display: flex; align-items: center; gap: 9px; padding: 0 11px;
+    border: 1.5px solid var(--line); border-radius: 10px; background: var(--bg);
+    color: var(--ink); font-size: 13px; cursor: pointer; user-select: none;
+    transition: border-color .18s ease, background .18s ease, transform .15s ease;
+  }
+  .mod-chk:hover { border-color: var(--brand); }
+  .mod-chk:has(input:checked) {
+    border-color: var(--brand);
+    background: rgba(31, 78, 121, 0.14);
+  }
+  @media (prefers-color-scheme: dark) {
+    .mod-chk:has(input:checked) { background: rgba(127, 178, 229, 0.13); }
+  }
+  .mod-chk input { width: 16px; height: 16px; margin: 0; accent-color: var(--brand); flex: none; }
+  .mod-chk .mod-id {
+    display: inline-grid; place-items: center; min-width: 26px; height: 22px; padding: 0 6px;
+    border-radius: 6px; background: var(--surface); border: 1px solid var(--line);
+    font-size: 11px; font-weight: 700; flex: none;
+  }
+  .mod-chk:has(input:checked) .mod-id {
+    background: var(--brand); border-color: var(--brand); color: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    .mod-chk:has(input:checked) .mod-id { color: #0e141b; }
+  }
+  .mod-chk .mod-name { font-size: 12.5px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+  .mod-chk[data-tip]:hover::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 9px;
+    border-radius: 7px;
+    background: #0f172a;
+    color: #f8fafc;
+    font: 600 11.5px/1.2 var(--f-body);
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(0,0,0,.32);
+    pointer-events: none;
+    z-index: 30;
+  }
+  .mod-chk:nth-child(-n+3)[data-tip]:hover::after {
+    bottom: auto;
+    top: calc(100% + 6px);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .table-wrap { overflow-x: auto; padding-top: 30px; margin-top: -26px; }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .badge.approved { background: var(--ok-soft); color: var(--ok); }
+  .badge.pending { background: var(--warn-soft); color: var(--warn); }
+  .badge.disabled { background: var(--danger-soft); color: var(--danger); }
+  .badge.admin { background: var(--brand); color: #fff; }
+  @media (prefers-color-scheme: dark) { .badge.admin { color: #0e141b; } }
+  .badge.user { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+  .face-cell { display: flex; align-items: center; gap: 8px; }
+  .face-thumb-btn { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 9px; line-height: 0; }
+  .face-thumb { width: 40px; height: 40px; border-radius: 9px; object-fit: cover; border: 2px solid var(--ok); background: var(--bg); flex: none; transition: transform .15s ease; }
+  .face-thumb-btn:hover .face-thumb { transform: scale(1.08); }
+  .face-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 10px 0 4px; }
+  .face-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--bg); text-align: center; }
+  .face-card img { width: 150px; height: 150px; object-fit: cover; border-radius: 12px; border: 2px solid var(--line); display: block; margin: 0 auto 8px; }
+  .face-card .lbl { font-size: 12px; font-weight: 600; color: var(--muted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .btn.icon-btn { position: relative; width: 32px; height: 32px; padding: 0; justify-content: center; border-radius: 8px; flex: none; }
+  .btn.icon-btn svg { width: 15px; height: 15px; display: block; pointer-events: none; }
+  .btn.icon-btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn.icon-btn[data-tip]:hover::after,
+  .btn.icon-btn[data-tip]:focus-visible::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 7px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: #0f172a;
+    color: #f8fafc;
+    font: 600 11px/1.2 var(--f-body);
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(0,0,0,.28);
+    pointer-events: none;
+    z-index: 20;
+  }
+  .actions .btn.icon-btn:last-child[data-tip]:hover::after,
+  .actions .btn.icon-btn:last-child[data-tip]:focus-visible::after {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+  .banner { padding: 10px 14px; border-radius: 10px; margin-bottom: 16px; font-size: 14px; }
+  .banner.err { background: var(--danger-soft); color: var(--danger); }
+  .banner.ok { background: var(--ok-soft); color: var(--ok); }
+  .empty { color: var(--muted); font-size: 14px; padding: 12px 0; }
+  dialog { border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink);
+           padding: 0; width: min(680px, 94vw); box-shadow: 0 24px 64px rgba(0,0,0,.45); overflow: hidden; }
+  dialog::backdrop { background: rgba(10, 16, 24, .65); backdrop-filter: blur(4px); }
+  .dlg-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 16px 22px; border-bottom: 1px solid var(--line);
+  }
+  .dlg-head h3 { margin: 0; font: 700 18px var(--f-display); }
+  .dlg-close {
+    width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--muted); display: grid; place-items: center;
+    cursor: pointer; padding: 0; transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .dlg-close:hover { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+  .dlg-close svg { width: 16px; height: 16px; }
+  .dlg-body { padding: 18px 22px; max-height: 72vh; overflow-y: auto; }
+  .dlg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+  @media (max-width: 560px) { .dlg-grid { grid-template-columns: 1fr; } }
+  .opt-card {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 11px 13px; border: 1px solid var(--line); border-radius: 11px;
+    background: var(--bg); cursor: pointer; font-size: 13px;
+  }
+  .opt-card strong { display: block; font-size: 13px; }
+  .opt-card span { display: block; font-size: 11.5px; color: var(--muted); }
+  .switch {
+    position: relative; width: 40px; height: 22px; flex: none; appearance: none; -webkit-appearance: none;
+    background: var(--line); border-radius: 999px; cursor: pointer; transition: background .2s ease; margin: 0;
+  }
+  .switch::after {
+    content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px;
+    border-radius: 50%; background: #fff; transition: transform .2s ease; box-shadow: 0 1px 3px rgba(0,0,0,.3);
+  }
+  .switch:checked { background: var(--brand); }
+  .switch:checked::after { transform: translateX(18px); }
+  .dlg-foot {
+    display: flex; justify-content: flex-end; gap: 10px;
+    padding: 14px 22px; border-top: 1px solid var(--line); background: var(--bg);
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">J</span>
+    <div>
+      <b>Admin · Access Control</b>
+      <small id="whoami">Checking admin session…</small>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="btn icon" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle dark/light mode">◐</button>
+    <a class="btn" href="/index.html">Study Guide</a>
+    <a class="btn" href="/modules.html">Modules</a>
+    <button type="button" class="btn" id="refreshBtn">Refresh</button>
+    <div id="profWrap" style="position:relative;flex:none">
+      <button class="btn" id="userProfileBtn" type="button" style="display:inline-flex;align-items:center;gap:8px;padding:5px 11px 5px 6px" hidden></button>
+      <div id="userProfileMenu" style="position:absolute;right:0;top:calc(100% + 8px);width:265px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 14px 36px rgba(0,0,0,.22);z-index:9999;font-size:13px;line-height:1.5" hidden></div>
+    </div>
+    <a class="btn" href="/api/logout">Log out</a>
+  </div>
+</header>
+<div class="wrap">
+
+  <div id="banner" class="banner" hidden></div>
+
+  <section class="stats">
+    <div class="stat"><div class="num" id="st-pending">0</div><div class="lbl">Pending approval</div></div>
+    <div class="stat"><div class="num" id="st-approved">0</div><div class="lbl">Approved users</div></div>
+    <div class="stat"><div class="num" id="st-disabled">0</div><div class="lbl">Disabled users</div></div>
+    <div class="stat"><div class="num" id="st-sessions">0</div><div class="lbl">Active sessions (1h TTL)</div></div>
+  </section>
+
+  <section class="card" id="pendingCard" hidden>
+    <h2>Pending Access Requests</h2>
+    <div id="pendingList" class="table-wrap"></div>
+  </section>
+
+  <section class="card">
+    <h2>Add Approved User</h2>
+    <form id="createForm">
+      <div class="create-form">
+        <div>
+          <label for="newUser">Username</label>
+          <input id="newUser" type="text" required placeholder="e.g. vicky">
+        </div>
+        <div>
+          <label for="newPass">Password</label>
+          <div class="pw-wrap">
+            <input id="newPass" type="password" required placeholder="Min 6 characters">
+            <button type="button" class="eye-btn" data-eye="newPass" aria-label="Show password" title="Show password"></button>
+          </div>
+        </div>
+        <div>
+          <label for="newRole">Role</label>
+          <select id="newRole">
+            <option value="user">User (Restricted)</option>
+            <option value="admin">Admin (Full Control)</option>
+          </select>
+        </div>
+        <div>
+          <label for="newSessionLimit">Max Concurrent Logins</label>
+          <input id="newSessionLimit" type="number" min="1" max="20" value="1">
+        </div>
+        <div>
+          <button type="submit" class="btn primary" style="width:100%">Add User</button>
+        </div>
+      </div>
+      <label class="chk-inline">
+        <input type="checkbox" id="newFaceRequired" checked>
+        <span>Require face enrollment on first login (for User accounts)</span>
+      </label>
+      <label class="chk-inline">
+        <input type="checkbox" id="newAllowDownloads">
+        <span>Allow PDF &amp; APK downloads (blocked for Users by default)</span>
+      </label>
+      <div id="createModulesWrap" style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="sub"><strong>Allowed Modules</strong> (for User role):</span>
+          <div class="actions">
+            <button type="button" class="btn sm" id="createAllMods">Select All</button>
+            <button type="button" class="btn sm" id="createOnlyTopics">Topics A–G Only</button>
+          </div>
+        </div>
+        <div id="createModulesGrid" class="mod-grid"></div>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>All Users</h2>
+      <div class="filters">
+        <input id="search" type="search" placeholder="Filter username…">
+        <select id="statusFilter">
+          <option value="all">All statuses</option>
+          <option value="pending">Pending</option>
+          <option value="approved">Approved</option>
+          <option value="disabled">Disabled</option>
+        </select>
+      </div>
+    </div>
+    <div id="usersTable" class="table-wrap"></div>
+  </section>
+</div>
+
+<dialog id="accessModal">
+  <form id="accessForm" method="dialog">
+    <div class="dlg-head">
+      <h3 id="modalTitle">Configure Access</h3>
+      <button type="button" class="dlg-close" id="modalClose" aria-label="Close" title="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="dlg-body">
+      <div id="modalFacePreview" class="face-compare" hidden></div>
+      <div class="field" style="margin-bottom:14px">
+        <label for="modalSessionLimit">Max Concurrent Login Sessions (1–20 · 1 hr TTL)</label>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <input id="modalSessionLimit" type="number" min="1" max="20" required style="width:110px">
+          <span class="sub">Exceeding this logs out the oldest device. Each login lasts 1 hour.</span>
+        </div>
+      </div>
+      <div class="dlg-grid">
+        <label class="opt-card" for="modalFaceRequired">
+          <div>
+            <strong>Face Verification</strong>
+            <span>Require live face match on login</span>
+          </div>
+          <input class="switch" type="checkbox" id="modalFaceRequired">
+        </label>
+        <label class="opt-card" for="modalAllowDownloads">
+          <div>
+            <strong>Allow Downloads</strong>
+            <span>Permit PDF &amp; APK file downloads</span>
+          </div>
+          <input class="switch" type="checkbox" id="modalAllowDownloads">
+        </label>
+      </div>
+      <div class="field" id="modalModulesWrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:8px">
+            <label style="margin:0">Allowed Modules</label>
+            <span class="badge user" id="modalModsCount">0 / 9</span>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn sm" id="modalAllMods">Select All</button>
+            <button type="button" class="btn sm" id="modalTopicsMods">Topics A–G</button>
+            <button type="button" class="btn sm" id="modalClearMods">Clear</button>
+          </div>
+        </div>
+        <div id="modalModulesGrid" class="mod-grid"></div>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" id="modalCancel">Cancel</button>
+      <button type="submit" class="btn primary" id="modalSave">Save &amp; Apply</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="faceModal">
+  <div class="dlg-head">
+    <h3 id="faceModalTitle">Enrolled Face</h3>
+    <button type="button" class="dlg-close" id="faceModalClose" aria-label="Close" title="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="dlg-body">
+    <div id="faceModalBody" class="face-compare"></div>
+  </div>
+</dialog>
+
+<dialog id="confirmModal" style="width:min(440px, 94vw)">
+  <div class="dlg-head">
+    <h3 id="confirmTitle">Confirm Action</h3>
+    <button type="button" class="dlg-close" id="confirmClose" aria-label="Close" title="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="dlg-body">
+    <p id="confirmMsg" style="margin:0;font-size:14px;line-height:1.55"></p>
+  </div>
+  <div class="dlg-foot">
+    <button type="button" class="btn" id="confirmCancel">Cancel</button>
+    <button type="button" class="btn danger" id="confirmOk">Confirm</button>
+  </div>
+</dialog>
+
+<dialog id="resetPassModal" style="width:min(440px, 94vw)">
+  <form id="resetPassForm" method="dialog">
+    <div class="dlg-head">
+      <h3 id="resetPassTitle">Reset Password</h3>
+      <button type="button" class="dlg-close" id="resetPassClose" aria-label="Close" title="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="dlg-body">
+      <div class="field">
+        <label for="resetPassInput">New Password (min 6 characters)</label>
+        <div class="pw-wrap">
+          <input id="resetPassInput" type="password" minlength="6" required placeholder="Enter new password">
+          <button type="button" class="eye-btn" id="resetPassToggle" data-eye="resetPassInput" aria-label="Show password" title="Show password"></button>
+        </div>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" id="resetPassCancel">Cancel</button>
+      <button type="submit" class="btn primary">Update Password</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  try {
+    const saved = localStorage.getItem('jip:theme');
+    if (saved) root.dataset.theme = JSON.parse(saved);
+  } catch {}
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('jip:theme', JSON.stringify(root.dataset.theme)); } catch {}
+  });
+
+  let users = [];
+  let modules = [];
+  let currentUser = null;
+  let modalTarget = null;
+  let modalApprove = false;
+
+  const banner = document.getElementById('banner');
+  const whoami = document.getElementById('whoami');
+  const pendingCard = document.getElementById('pendingCard');
+  const pendingList = document.getElementById('pendingList');
+  const usersTable = document.getElementById('usersTable');
+  const searchEl = document.getElementById('search');
+  const statusFilter = document.getElementById('statusFilter');
+  const createModulesGrid = document.getElementById('createModulesGrid');
+  const createModulesWrap = document.getElementById('createModulesWrap');
+  const newRoleEl = document.getElementById('newRole');
+  const newFaceReqEl = document.getElementById('newFaceRequired');
+  const newAllowDlEl = document.getElementById('newAllowDownloads');
+  const accessModal = document.getElementById('accessModal');
+  const modalModulesGrid = document.getElementById('modalModulesGrid');
+  const modalModulesWrap = document.getElementById('modalModulesWrap');
+
+  function showBanner(text, kind = 'ok') {
+    banner.textContent = text;
+    banner.className = 'banner ' + kind;
+    banner.hidden = false;
+  }
+
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function fmtDate(iso) {
+    if (!iso) return '—';
+    try { return new Date(iso).toLocaleString(); } catch { return iso; }
+  }
+
+  function updateModalModsCount() {
+    const count = getCheckedModules(modalModulesGrid).length;
+    const el = document.getElementById('modalModsCount');
+    if (el) el.textContent = `${count} / ${modules.length}`;
+  }
+
+  function renderModuleCheckboxes(container, selectedIds) {
+    const selected = new Set(selectedIds);
+    container.innerHTML = modules.map(m => {
+      const fullLabel = `${m.id} · ${m.name}`;
+      return `
+      <label class="mod-chk" data-tip="${esc(fullLabel)}" title="${esc(fullLabel)}">
+        <input type="checkbox" value="${esc(m.id)}" ${selected.has(m.id) ? 'checked' : ''}>
+        <span class="mod-id">${esc(m.id)}</span>
+        <span class="mod-name">${esc(m.name)}</span>
+      </label>`;
+    }).join('');
+    if (container === modalModulesGrid) updateModalModsCount();
+  }
+
+  function getCheckedModules(container) {
+    return [...container.querySelectorAll('input[type="checkbox"]:checked')].map(el => el.value);
+  }
+
+  function formatModulesSummary(user) {
+    if (user.role === 'admin') return 'All (Admin)';
+    const list = user.allowedModules || [];
+    if (!list.length) return 'None (0)';
+    if (list.length === modules.length) return `All (${list.length})`;
+    return `${list.length}/${modules.length}: ${list.join(', ')}`;
+  }
+
+  function renderFaceCardsHtml(u) {
+    const cards = [];
+    if (u.facePhoto) {
+      cards.push(`<div class="face-card"><img src="${esc(u.facePhoto)}" alt="Enrolled face of ${esc(u.username)}"><div class="lbl">Enrolled Face</div></div>`);
+    }
+    if (u.lastLoginPhoto) {
+      cards.push(`<div class="face-card"><img src="${esc(u.lastLoginPhoto)}" alt="Last login face of ${esc(u.username)}"><div class="lbl">Last Login${u.lastLoginAt ? ` · ${esc(fmtDate(u.lastLoginAt))}` : ''}</div></div>`);
+    }
+    return cards.join('');
+  }
+
+  function renderFaceCell(u) {
+    const photo = u.lastLoginPhoto || u.facePhoto;
+    const imgHtml = photo
+      ? `<button type="button" class="face-thumb-btn" data-act="view-face" data-user="${esc(u.username)}" title="Click to view face photo" aria-label="View face photo of ${esc(u.username)}"><img class="face-thumb" src="${esc(photo)}" alt="Face of ${esc(u.username)}"></button>`
+      : '';
+    const status = u.faceEnrolled
+      ? (u.faceRequired ? 'Added · Required' : 'Added · Optional')
+      : (u.faceRequired ? 'Pending enroll' : 'Not added');
+    return `<div class="face-cell">${imgHtml}<div><div>${esc(status)}</div>${u.lastLoginAt ? `<div class="sub">Last: ${esc(fmtDate(u.lastLoginAt))}</div>` : ''}</div></div>`;
+  }
+
+  async function apiUsers(method = 'GET', body = null) {
+    const res = await fetch('/api/admin/users', {
+      method,
+      headers: body ? { 'Content-Type': 'application/json' } : undefined,
+      body: body ? JSON.stringify(body) : undefined,
+      credentials: 'same-origin',
+    });
+    if (res.status === 401) {
+      location.replace('/login.html?next=/admin.html');
+      return null;
+    }
+    if (res.status === 403) {
+      location.replace('/');
+      return null;
+    }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Request failed');
+    return data;
+  }
+
+  async function runAction(payload, successMsg) {
+    try {
+      await apiUsers('POST', payload);
+      showBanner(successMsg, 'ok');
+      await load();
+    } catch (err) {
+      showBanner(err.message, 'err');
+    }
+  }
+
+  function openAccessModal(user, approveMode = false) {
+    modalTarget = user;
+    modalApprove = approveMode;
+    document.getElementById('modalTitle').textContent = approveMode
+      ? `Approve & Configure: ${user.username}`
+      : `Access & Sessions: ${user.username}`;
+    document.getElementById('modalSave').textContent = approveMode ? 'Approve User' : 'Save & Apply';
+    document.getElementById('modalSessionLimit').value = user.sessionLimit || 1;
+    document.getElementById('modalFaceRequired').checked = Boolean(user.faceRequired);
+    document.getElementById('modalAllowDownloads').checked = Boolean(user.allowDownloads);
+    const faceHtml = renderFaceCardsHtml(user);
+    const modalFacePreview = document.getElementById('modalFacePreview');
+    modalFacePreview.innerHTML = faceHtml;
+    modalFacePreview.hidden = !faceHtml;
+    modalModulesWrap.hidden = user.role === 'admin';
+    renderModuleCheckboxes(modalModulesGrid, user.allowedModules || modules.map(m => m.id));
+    accessModal.showModal();
+  }
+
+  function renderStats() {
+    document.getElementById('st-pending').textContent = users.filter(u => u.status === 'pending').length;
+    document.getElementById('st-approved').textContent = users.filter(u => u.status === 'approved').length;
+    document.getElementById('st-disabled').textContent = users.filter(u => u.status === 'disabled').length;
+    document.getElementById('st-sessions').textContent = users.reduce((sum, u) => sum + (u.activeSessionsCount || 0), 0);
+  }
+
+  const ICONS = {
+    edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+    approve: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+    disable: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>',
+    face: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="10" r="3"/><path d="M7 18a5 5 0 0 1 10 0"/></svg>',
+    logout: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+    user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+    key: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>',
+    trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
+  };
+
+  function iconBtn({ act, user, tip, icon, cls = '', extra = '', disabled = false }) {
+    return `<button type="button" class="btn icon-btn ${cls}" data-act="${esc(act)}" data-user="${esc(user)}" ${extra} data-tip="${esc(tip)}" title="${esc(tip)}" aria-label="${esc(tip)}" ${disabled ? 'disabled' : ''}>${ICONS[icon]}</button>`;
+  }
+
+  function renderPending() {
+    const pending = users.filter(u => u.status === 'pending');
+    pendingCard.hidden = pending.length === 0;
+    if (!pending.length) return;
+    pendingList.innerHTML = `
+      <table>
+        <thead><tr><th>Username</th><th>Enrolled Face</th><th>Requested</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${pending.map(u => `
+            <tr>
+              <td><strong>${esc(u.username)}</strong></td>
+              <td>${renderFaceCell(u)}</td>
+              <td>${esc(fmtDate(u.createdAt))}</td>
+              <td>
+                <div class="actions">
+                  ${iconBtn({ act: 'approve-modal', user: u.username, tip: 'Configure & Approve', icon: 'edit', cls: 'primary' })}
+                  ${iconBtn({ act: 'approve', user: u.username, tip: 'Quick Approve (All)', icon: 'approve', cls: 'ok' })}
+                  ${iconBtn({ act: 'disable', user: u.username, tip: 'Reject', icon: 'disable', cls: 'danger' })}
+                </div>
+              </td>
+            </tr>`).join('')}
+        </tbody>
+      </table>`;
+  }
+
+  function renderAllUsers() {
+    const q = searchEl.value.trim().toLowerCase();
+    const st = statusFilter.value;
+    const filtered = users.filter(u => {
+      if (q && !u.username.toLowerCase().includes(q)) return false;
+      if (st !== 'all' && u.status !== st) return false;
+      return true;
+    });
+
+    if (!filtered.length) {
+      usersTable.innerHTML = '<div class="empty">No matching users.</div>';
+      return;
+    }
+
+    usersTable.innerHTML = `
+      <table>
+        <thead>
+          <tr><th>Username</th><th>Face</th><th>Role</th><th>Status</th><th>Sessions</th><th>Modules</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+          ${filtered.map(u => {
+            const isSelf = currentUser && u.username === currentUser.username;
+            return `
+              <tr>
+                <td><strong>${esc(u.username)}</strong>${isSelf ? ' <span class="sub">(you)</span>' : ''}<div class="sub">${esc(fmtDate(u.createdAt))}</div></td>
+                <td>${renderFaceCell(u)}</td>
+                <td><span class="badge ${esc(u.role)}">${esc(u.role)}</span></td>
+                <td><span class="badge ${esc(u.status)}">${esc(u.status)}</span></td>
+                <td><strong>${u.activeSessionsCount || 0}</strong> / ${u.sessionLimit || 1}</td>
+                <td>${esc(formatModulesSummary(u))}<div class="sub">Downloads: ${u.allowDownloads ? 'Allowed' : 'Blocked'}</div></td>
+                <td>
+                  <div class="actions">
+                    ${iconBtn({ act: 'edit-access', user: u.username, tip: 'Edit Access', icon: 'edit', cls: 'primary' })}
+                    ${u.status !== 'approved' ? iconBtn({ act: 'approve', user: u.username, tip: 'Approve', icon: 'approve', cls: 'ok' }) : ''}
+                    ${u.status !== 'disabled' ? iconBtn({ act: 'disable', user: u.username, tip: 'Disable', icon: 'disable', cls: 'danger', disabled: isSelf }) : ''}
+                    ${u.faceEnrolled ? iconBtn({ act: 'clear-face', user: u.username, tip: 'Reset Face', icon: 'face' }) : ''}
+                    ${(u.activeSessionsCount || 0) > 0 ? iconBtn({ act: 'clear-sessions', user: u.username, tip: 'Force Logout', icon: 'logout' }) : ''}
+                    ${iconBtn({
+                      act: 'set-role',
+                      user: u.username,
+                      tip: u.role === 'admin' ? 'Make User' : 'Make Admin',
+                      icon: u.role === 'admin' ? 'user' : 'shield',
+                      extra: `data-role="${u.role === 'admin' ? 'user' : 'admin'}"`,
+                      disabled: isSelf,
+                    })}
+                    ${iconBtn({ act: 'reset-password', user: u.username, tip: 'Reset Password', icon: 'key' })}
+                    ${iconBtn({ act: 'delete', user: u.username, tip: 'Delete', icon: 'trash', cls: 'danger', disabled: isSelf })}
+                  </div>
+                </td>
+              </tr>`;
+          }).join('')}
+        </tbody>
+      </table>`;
+  }
+
+  async function load() {
+    const data = await apiUsers('GET');
+    if (!data) return;
+    users = data.users || [];
+    modules = data.modules || [];
+    currentUser = data.currentUser;
+    whoami.textContent = `Signed in as ${currentUser.username} (admin · 1-hour session)`;
+    const profWrap = document.getElementById('profWrap');
+    const profBtn = document.getElementById('userProfileBtn');
+    const profMenu = document.getElementById('userProfileMenu');
+    const hdrPhoto = currentUser.lastLoginPhoto || currentUser.facePhoto;
+    const hdrCh = esc((currentUser.username || 'A')[0].toUpperCase());
+    const fbSm = `<span style="width:24px;height:24px;border-radius:6px;background:var(--brand);color:#fff;display:inline-grid;place-items:center;font-weight:700;font-size:12px;flex:none">${hdrCh}</span>`;
+    const fbLg = `<span style="width:44px;height:44px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;flex:none">${hdrCh}</span>`;
+    const hdrAv = hdrPhoto
+      ? `<img src="${esc(hdrPhoto)}" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:cover;flex:none;border:1px solid var(--line)" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-grid'">${fbSm.replace('inline-grid', 'none')}`
+      : fbSm;
+    const menuAv = hdrPhoto
+      ? `<img src="${esc(hdrPhoto)}" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;border:1px solid var(--line)" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">${fbLg.replace('display:grid', 'display:none')}`
+      : fbLg;
+    profBtn.innerHTML = hdrAv + `<span style="white-space:nowrap">${esc(currentUser.username)}</span>`;
+    profBtn.hidden = false;
+    profMenu.innerHTML = `
+      <div style="display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px">
+        ${menuAv}
+        <div><div style="font-weight:700;font-size:14px">${esc(currentUser.username)}</div>
+        <div style="font-size:12px;opacity:.75">${esc(currentUser.role)} · ${esc(currentUser.status)}</div></div>
+      </div>
+      <div style="display:grid;gap:4px;font-size:12.5px">
+        <div>Modules: <b>${(currentUser.allowedModules || []).length} / ${modules.length}</b></div>
+        <div>Active sessions: <b>${currentUser.activeSessionsCount || 1} / ${currentUser.sessionLimit || 5}</b></div>
+        <div>Face lock: <b>${currentUser.faceEnrolled ? 'Verified' : (currentUser.faceRequired ? 'Required' : 'Optional')}</b></div>
+        <div>Downloads: <b>Allowed</b></div>
+        <div>Session left: <b id="userProfileTimer">—</b></div>
+      </div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:flex;gap:8px">
+        <a href="/modules.html" class="btn" style="flex:1;justify-content:center;text-decoration:none">My Modules</a>
+      </div>`;
+    if (!profBtn.dataset.bound) {
+      profBtn.dataset.bound = '1';
+      profBtn.onclick = e => { e.stopPropagation(); profMenu.hidden = !profMenu.hidden; };
+      document.addEventListener('click', e => { if (!profWrap.contains(e.target)) profMenu.hidden = true; });
+    }
+    if (data.sessionExpiresAt) {
+      if (window._adminProfTimer) clearInterval(window._adminProfTimer);
+      const tick = () => {
+        const sec = Math.max(0, Math.floor(data.sessionExpiresAt - Date.now() / 1000));
+        const el = document.getElementById('userProfileTimer');
+        if (el) el.textContent = `${Math.floor(sec / 60)}m ${String(sec % 60).padStart(2, '0')}s`;
+      };
+      tick();
+      window._adminProfTimer = setInterval(tick, 1000);
+    }
+    if (!createModulesGrid.children.length) {
+      renderModuleCheckboxes(createModulesGrid, modules.map(m => m.id));
+    }
+    renderStats();
+    renderPending();
+    renderAllUsers();
+  }
+
+  newRoleEl.addEventListener('change', () => {
+    const isAdmin = newRoleEl.value === 'admin';
+    createModulesWrap.hidden = isAdmin;
+    newFaceReqEl.checked = !isAdmin;
+    newAllowDlEl.checked = isAdmin;
+    document.getElementById('newSessionLimit').value = isAdmin ? 5 : 1;
+  });
+
+  document.getElementById('createAllMods').addEventListener('click', () => {
+    renderModuleCheckboxes(createModulesGrid, modules.map(m => m.id));
+  });
+  document.getElementById('createOnlyTopics').addEventListener('click', () => {
+    renderModuleCheckboxes(createModulesGrid, ['A', 'B', 'C', 'D', 'E', 'F', 'G']);
+  });
+  document.getElementById('modalAllMods').addEventListener('click', () => {
+    renderModuleCheckboxes(modalModulesGrid, modules.map(m => m.id));
+  });
+  document.getElementById('modalTopicsMods').addEventListener('click', () => {
+    renderModuleCheckboxes(modalModulesGrid, ['A', 'B', 'C', 'D', 'E', 'F', 'G']);
+  });
+  document.getElementById('modalClearMods').addEventListener('click', () => {
+    renderModuleCheckboxes(modalModulesGrid, []);
+  });
+  modalModulesGrid.addEventListener('change', updateModalModsCount);
+  document.getElementById('modalClose').addEventListener('click', () => accessModal.close());
+  document.getElementById('modalCancel').addEventListener('click', () => accessModal.close());
+  const faceModal = document.getElementById('faceModal');
+  document.getElementById('faceModalClose').addEventListener('click', () => faceModal.close());
+
+  const confirmModal = document.getElementById('confirmModal');
+  function openConfirm({ title, message, okText = 'Confirm', okClass = 'danger' }) {
+    return new Promise((resolve) => {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMsg').textContent = message;
+      const okBtn = document.getElementById('confirmOk');
+      okBtn.textContent = okText;
+      okBtn.className = 'btn ' + okClass;
+      const cleanup = (val) => {
+        confirmModal.close();
+        okBtn.onclick = null;
+        document.getElementById('confirmCancel').onclick = null;
+        document.getElementById('confirmClose').onclick = null;
+        confirmModal.oncancel = null;
+        resolve(val);
+      };
+      okBtn.onclick = () => cleanup(true);
+      document.getElementById('confirmCancel').onclick = () => cleanup(false);
+      document.getElementById('confirmClose').onclick = () => cleanup(false);
+      confirmModal.oncancel = () => cleanup(false);
+      confirmModal.showModal();
+    });
+  }
+
+  const EYE_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+  function setEyeBtn(btn, visible) {
+    btn.innerHTML = visible ? EYE_OFF : EYE_OPEN;
+    const lbl = visible ? 'Hide password' : 'Show password';
+    btn.setAttribute('aria-label', lbl);
+    btn.title = lbl;
+  }
+  document.querySelectorAll('.eye-btn[data-eye]').forEach((btn) => {
+    const inp = document.getElementById(btn.dataset.eye);
+    if (!inp) return;
+    setEyeBtn(btn, false);
+    btn.addEventListener('click', () => {
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      setEyeBtn(btn, show);
+    });
+  });
+
+  const resetPassModal = document.getElementById('resetPassModal');
+  const resetPassInput = document.getElementById('resetPassInput');
+  const resetPassToggle = document.getElementById('resetPassToggle');
+  function openResetPassword(username) {
+    return new Promise((resolve) => {
+      document.getElementById('resetPassTitle').textContent = `Reset Password: ${username}`;
+      resetPassInput.value = '';
+      resetPassInput.type = 'password';
+      setEyeBtn(resetPassToggle, false);
+      const form = document.getElementById('resetPassForm');
+      const cleanup = (val) => {
+        resetPassModal.close();
+        form.onsubmit = null;
+        document.getElementById('resetPassCancel').onclick = null;
+        document.getElementById('resetPassClose').onclick = null;
+        resetPassModal.oncancel = null;
+        resolve(val);
+      };
+      form.onsubmit = (e) => {
+        e.preventDefault();
+        cleanup(resetPassInput.value);
+      };
+      document.getElementById('resetPassCancel').onclick = () => cleanup(null);
+      document.getElementById('resetPassClose').onclick = () => cleanup(null);
+      resetPassModal.oncancel = () => cleanup(null);
+      resetPassModal.showModal();
+      resetPassInput.focus();
+    });
+  }
+
+  document.getElementById('accessForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!modalTarget) return;
+    const sessionLimit = Number(document.getElementById('modalSessionLimit').value) || 1;
+    const faceRequired = document.getElementById('modalFaceRequired').checked;
+    const allowDownloads = document.getElementById('modalAllowDownloads').checked;
+    const allowedModules = modalTarget.role === 'admin'
+      ? modules.map(m => m.id)
+      : getCheckedModules(modalModulesGrid);
+    const action = modalApprove ? 'approve' : 'update-access';
+    accessModal.close();
+    await runAction(
+      { action, username: modalTarget.username, sessionLimit, faceRequired, allowDownloads, allowedModules },
+      modalApprove
+        ? `Approved ${modalTarget.username} (limit: ${sessionLimit}, modules: ${allowedModules.length}).`
+        : `Updated access for ${modalTarget.username}.`
+    );
+  });
+
+  document.addEventListener('click', async e => {
+    const btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    const action = btn.dataset.act;
+    const username = btn.dataset.user;
+    const target = users.find(u => u.username === username);
+
+    if (action === 'view-face' && target) {
+      const html = renderFaceCardsHtml(target);
+      if (!html) return;
+      document.getElementById('faceModalTitle').textContent = `Face Profile: ${target.username}`;
+      document.getElementById('faceModalBody').innerHTML = html;
+      faceModal.showModal();
+    } else if (action === 'approve-modal' && target) {
+      openAccessModal(target, true);
+    } else if (action === 'edit-access' && target) {
+      openAccessModal(target, false);
+    } else if (action === 'approve') {
+      await runAction({ action: 'approve', username }, `Approved access for ${username}.`);
+    } else if (action === 'disable') {
+      await runAction({ action: 'disable', username }, `Disabled access for ${username}.`);
+    } else if (action === 'clear-face') {
+      const ok = await openConfirm({
+        title: 'Reset Enrolled Face',
+        message: `Reset enrolled face for "${username}"? They will need to re-enroll on their next login.`,
+        okText: 'Reset Face',
+        okClass: 'primary',
+      });
+      if (!ok) return;
+      await runAction({ action: 'clear-face', username }, `Reset enrolled face for ${username}.`);
+    } else if (action === 'clear-sessions') {
+      await runAction({ action: 'clear-sessions', username }, `Signed out all active sessions for ${username}.`);
+    } else if (action === 'set-role') {
+      const role = btn.dataset.role;
+      await runAction({ action: 'set-role', username, role }, `Updated ${username} role to ${role}.`);
+    } else if (action === 'reset-password') {
+      const password = await openResetPassword(username);
+      if (password === null) return;
+      await runAction({ action: 'reset-password', username, password }, `Password updated for ${username}.`);
+    } else if (action === 'delete') {
+      const ok = await openConfirm({
+        title: 'Delete User',
+        message: `Delete user "${username}" permanently? This action cannot be undone.`,
+        okText: 'Delete User',
+        okClass: 'danger',
+      });
+      if (!ok) return;
+      await runAction({ action: 'delete', username }, `Deleted user ${username}.`);
+    }
+  });
+
+  document.getElementById('createForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const username = document.getElementById('newUser').value.trim();
+    const password = document.getElementById('newPass').value;
+    const role = newRoleEl.value;
+    const sessionLimit = Number(document.getElementById('newSessionLimit').value) || 1;
+    const faceRequired = newFaceReqEl.checked;
+    const allowDownloads = newAllowDlEl.checked;
+    const allowedModules = role === 'admin' ? modules.map(m => m.id) : getCheckedModules(createModulesGrid);
+    try {
+      await apiUsers('POST', { action: 'create', username, password, role, sessionLimit, faceRequired, allowDownloads, allowedModules });
+      document.getElementById('createForm').reset();
+      createModulesWrap.hidden = false;
+      newFaceReqEl.checked = true;
+      newAllowDlEl.checked = false;
+      renderModuleCheckboxes(createModulesGrid, modules.map(m => m.id));
+      showBanner(`Created approved ${role} account for ${username}.`, 'ok');
+      await load();
+    } catch (err) {
+      showBanner(err.message, 'err');
+    }
+  });
+
+  document.getElementById('refreshBtn').addEventListener('click', () => load().catch(e => showBanner(e.message, 'err')));
+  searchEl.addEventListener('input', renderAllUsers);
+  statusFilter.addEventListener('change', renderAllUsers);
+
+  load().catch(err => showBanner(err.message, 'err'));
+})();
+</script>
+</body>
+</html>

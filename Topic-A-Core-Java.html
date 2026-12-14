@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f4e79"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Java Prep"><script>(function(){if(location.hostname.endsWith('.vercel.app'))return;var ok=false;try{ok=sessionStorage.getItem('jip-auth')==='884a939db9c616d1a60737c9a287d150d1a5b42a45fa6d614afd6280ff09cf9e'}catch(e){}if(!ok){document.documentElement.style.visibility='hidden';location.replace('login.html?next='+encodeURIComponent(location.pathname.split('/').pop()||'index.html'));}})();</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f4e79"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Java Prep"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Core Java Interview Prep</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e07b1f'/%3E%3Ctext x='16' y='22' font-size='17' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EJ%3C/text%3E%3C/svg%3E">
 <style>:root{
@@ -30,12 +30,12 @@ code{font-family:var(--f-mono);font-size:.88em;background:var(--surface-2);paddi
 .muted{color:var(--muted)} .small{font-size:13px}
 
 /* Top bar */
-.top{position:sticky;top:var(--sat);z-index:30;height:var(--top);display:flex;align-items:center;gap:14px;padding:0 18px;background:var(--surface);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:var(--sat);z-index:30;height:var(--top);display:flex;align-items:center;gap:8px;padding:0 14px;background:var(--surface);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .brand b{display:block;font-size:15px;white-space:nowrap}
 .brand small{color:var(--muted);font-size:12px}
 .logo{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
-.search{flex:1;max-width:560px;margin-left:auto;position:relative}
+.search{flex:1;min-width:140px;max-width:480px;margin-left:auto;position:relative}
 .search input{width:100%;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);padding:0 84px 0 14px;font:inherit}
 .search input:focus{outline:2px solid var(--brand);outline-offset:1px;background:var(--surface)}
 #hits{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted)}
@@ -253,15 +253,15 @@ dialog#player::backdrop{background:rgba(5,12,20,.72)}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <button class="btn icon menu" id="menuBtn" type="button" aria-label="Toggle navigation">☰</button>
-  <div class="brand"><span class="logo">J</span><div><b>Core Java · Interview Prep</b><small>42 questions · 6 diagrams  · 1 video</small></div></div>
+  <div class="brand"><span class="logo">J</span><div><b>Core Java · Interview Prep</b><small>66 questions · 6 diagrams  · 1 video</small></div></div>
   <div class="search"><input id="q" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions"><span id="hits"></span></div>
   <button class="btn icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
 </header>
 <div class="layout">
   <nav class="side" id="side" aria-label="Sections">
-    <div class="progress-card"><div class="pc-top"><b>Your progress</b><span id="pTotal">0 / 42</span></div><div class="pbar"><i id="pBar"></i></div></div>
+    <div class="progress-card"><div class="pc-top"><b>Your progress</b><span id="pTotal">0 / 66</span></div><div class="pbar"><i id="pBar"></i></div></div>
     <div class="nav-label">Sections</div>
-    <a class="nav-sec" href="#sec-A" data-sec="A"><span class="sec-letter sm">A</span><span class="nav-t">Core Java</span><span class="nav-n" data-count="A">0/42</span><span class="nav-bar"><i data-bar="A"></i></span></a>
+    <a class="nav-sec" href="#sec-A" data-sec="A"><span class="sec-letter sm">A</span><span class="nav-t">Core Java</span><span class="nav-n" data-count="A">0/66</span><span class="nav-bar"><i data-bar="A"></i></span></a>
     <div class="nav-label">More</div>
     <a class="nav-sec" href="#videos"><span class="sec-letter sm alt">▶</span><span class="nav-t">Topic video</span></a><a class="nav-sec" href="Interview-Prep.html"><span class="sec-letter sm alt">↗</span><span class="nav-t">All topics</span></a>
     <a class="nav-sec" href="#companies"><span class="sec-letter sm alt">#</span><span class="nav-t">Company index</span></a>
@@ -270,14 +270,14 @@ dialog#player::backdrop{background:rgba(5,12,20,.72)}
   <main id="main">
     <div class="toolbar">
       <div class="seg" id="globalMode"><button type="button" class="on" data-m="c">Concise</button><button type="button" data-m="d">In-depth</button></div>
-      <div class="chips" id="coChips"><button type="button" class="chip on" data-co="">All companies</button><button type="button" class="chip" data-co="TCS">TCS</button><button type="button" class="chip" data-co="Company 2">Company 2</button><button type="button" class="chip" data-co="Hexaware">Hexaware</button><button type="button" class="chip" data-co="G2Healthcare">G2Healthcare</button><button type="button" class="chip" data-co="Other rounds (Question List)">Other rounds (Question List)</button></div>
+      <div class="chips" id="coChips"><button type="button" class="chip on" data-co="">All companies</button><button type="button" class="chip" data-co="TCS">TCS</button><button type="button" class="chip" data-co="Company 2">Company 2</button><button type="button" class="chip" data-co="Hexaware">Hexaware</button><button type="button" class="chip" data-co="G2Healthcare">G2Healthcare</button><button type="button" class="chip" data-co="Zen &amp; Art">Zen &amp; Art</button><button type="button" class="chip" data-co="Other rounds (Question List)">Other rounds (Question List)</button></div>
       <select id="statusSel" aria-label="Filter by status"><option value="all">All questions</option><option value="todo">Not revised</option><option value="done">Revised</option></select>
       <button class="btn ghost" id="expandAll" type="button">Expand all</button>
       <button class="btn ghost" id="collapseAll" type="button">Collapse all</button>
     </div>
     <section class="hero">
       <h1>Core Java</h1>
-      <p>42 questions in this topic, each with a <b>concise</b> answer to say out loud and an <b>in-depth</b> answer with internals and follow-ups. Click a question to open it.</p>
+      <p>66 questions in this topic, each with a <b>concise</b> answer to say out loud and an <b>in-depth</b> answer with internals and follow-ups. Click a question to open it.</p>
       <div class="vgrid" id="videos"><div class="vcard" data-video="01-Core-Java.mp4">
   <div class="vthumb"><span class="sec-letter">A</span><span class="vplay">▶</span><span class="vdur">6:52</span></div>
   <div class="vmeta"><b>Core Java Interview Essentials</b><span>OOP · HashMap internals · Collections · JVM memory · GC · Threads</span></div></div></div>
@@ -4908,6 +4908,594 @@ app = FastAPI()
 </div>
     </div>
   </article>
+
+  <article class="q" id="q-A43" data-id="A43" data-co="" data-search="A43 What are the exception handling rules in method overriding? unchecked exceptions: a subclass overriding method can throw any unchecked (runtime) exception, regardless of what the superclass declares. checked exceptions: if the superclass method does not declare a checked exception, the overriding method cannot declare any checked exception. if the superclass declares a checked exception, the subclass can throw the same exception, a narrower (subclass) exception, or no exception —never a broader checked exception. why? polymorphism (liskov substitution principle): callers catch the superclass's declared checked exceptions. allowing a subclass to introduce a broader checked exception would break existing try/catch blocks at runtime. example: if parent.read() throws ioexception , then child.read() can throw filenotfoundexception (subclass) or nothing, or runtimeexception , but not exception .">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A43</span>
+      <span class="qt">What are the exception handling rules in method overriding?</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><strong>Unchecked exceptions:</strong> A subclass overriding method can throw any unchecked (runtime) exception, regardless of what the superclass declares.</li>
+<li><strong>Checked exceptions:</strong> If the superclass method does <em>not</em> declare a checked exception, the overriding method <em>cannot</em> declare any checked exception.</li>
+<li>If the superclass declares a checked exception, the subclass can throw the <strong>same</strong> exception, a <strong>narrower (subclass)</strong> exception, or <strong>no exception</strong>—never a broader checked exception.</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li>Why? Polymorphism (Liskov Substitution Principle): callers catch the superclass's declared checked exceptions. Allowing a subclass to introduce a broader checked exception would break existing <code>try/catch</code> blocks at runtime.</li>
+<li>Example: if <code>Parent.read() throws IOException</code>, then <code>Child.read()</code> can throw <code>FileNotFoundException</code> (subclass) or nothing, or <code>RuntimeException</code>, but <em>not</em> <code>Exception</code>.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A44" data-id="A44" data-co="" data-search="A44 Explain String, String Pool, String vs StringBuffer vs StringBuilder, and why String should not store passwords. string is immutable; literals live in the string constant pool (scp) inside the heap so identical literals share one reference. new string(&quot;x&quot;) creates a new heap object outside scp (plus literal in scp if absent). stringbuffer is mutable and thread-safe (synchronized methods); stringbuilder is mutable, faster, and non-synchronized (single-threaded use). passwords: because string is immutable and stays in heap/scp until gc, a memory dump can expose plaintext passwords. use char[] or byte[] and overwrite with zeros right after use. string.intern() returns the canonical scp reference, adding it if absent (java 7+ moved scp from permgen to main heap, so unused interned strings can be gc'd). prefer stringbuilder inside loops; + inside a loop allocates a new stringbuilder per iteration (unless optimized by invokedynamic stringconcatfactory in java 9+). with char[] , calling arrays.fill(pwd, ' ') immediately clears the secret from ram instead of waiting for gc.">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A44</span>
+      <span class="qt">Explain String, String Pool, String vs StringBuffer vs StringBuilder, and why String should not store passwords.</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><strong>String</strong> is immutable; literals live in the <strong>String Constant Pool (SCP)</strong> inside the Heap so identical literals share one reference. <code>new String("x")</code> creates a new heap object outside SCP (plus literal in SCP if absent).</li>
+<li><strong>StringBuffer</strong> is mutable and thread-safe (synchronized methods); <strong>StringBuilder</strong> is mutable, faster, and non-synchronized (single-threaded use).</li>
+<li><strong>Passwords:</strong> Because <code>String</code> is immutable and stays in Heap/SCP until GC, a memory dump can expose plaintext passwords. Use <code>char[]</code> or <code>byte[]</code> and overwrite with zeros right after use.</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li><code>String.intern()</code> returns the canonical SCP reference, adding it if absent (Java 7+ moved SCP from PermGen to main Heap, so unused interned strings can be GC'd).</li>
+<li>Prefer <code>StringBuilder</code> inside loops; <code>+</code> inside a loop allocates a new <code>StringBuilder</code> per iteration (unless optimized by <code>invokedynamic</code> <code>StringConcatFactory</code> in Java 9+).</li>
+<li>With <code>char[]</code>, calling <code>Arrays.fill(pwd, ' ')</code> immediately clears the secret from RAM instead of waiting for GC.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A45" data-id="A45" data-co="Zen &amp; Art" data-search="A45 How do you create an immutable class in Java, and keep a list of immutable objects unmodifiable? make the class final (cannot be subclassed), all fields private final , no setters, initialize via constructor with deep copies for mutable inputs, and return defensive copies from getters. to hold immutable employee objects in a non-modifiable list, wrap with list.copyof(list) (java 10+) or collections.unmodifiablelist(new arraylist&lt;&gt;(list)) . copy public final class employee { private final string name; private final list&lt;string&gt; skills; public employee(string name, list&lt;string&gt; skills) { this.name = name; this.skills = list.copyof(skills); // defensive unmodifiable copy } public string getname() { return name; } public list&lt;string&gt; getskills() { return skills; } } // unmodifiable list of immutable employees: list&lt;employee&gt; locked = list.copyof(employees); // add/remove throws unsupportedoperationexception gotcha: collections.unmodifiablelist(orig) is only a view —if someone keeps a reference to orig and mutates it, the wrapper reflects the change. always pass a defensive copy ( new arraylist&lt;&gt;(orig) ) or use list.copyof() .">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A45</span>
+      <span class="qt">How do you create an immutable class in Java, and keep a list of immutable objects unmodifiable?</span>
+      <span class="badges"><span class="badge">Zen &amp; Art</span></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li>Make the class <code>final</code> (cannot be subclassed), all fields <code>private final</code>, no setters, initialize via constructor with <strong>deep copies</strong> for mutable inputs, and return <strong>defensive copies</strong> from getters.</li>
+<li>To hold immutable <code>Employee</code> objects in a non-modifiable list, wrap with <code>List.copyOf(list)</code> (Java 10+) or <code>Collections.unmodifiableList(new ArrayList&lt;&gt;(list))</code>.</li>
+</ul></div>
+      <div class="ans ans-d" hidden><div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs">public final class Employee {
+    private final String name;
+    private final List&lt;String&gt; skills;
+
+    public Employee(String name, List&lt;String&gt; skills) {
+        this.name = name;
+        this.skills = List.copyOf(skills); // defensive unmodifiable copy
+    }
+    public String getName() { return name; }
+    public List&lt;String&gt; getSkills() { return skills; }
+}
+// Unmodifiable list of immutable employees:
+List&lt;Employee&gt; locked = List.copyOf(employees); // add/remove throws UnsupportedOperationException</code></pre></div>
+<ul>
+<li><em>Gotcha:</em> <code>Collections.unmodifiableList(orig)</code> is only a <strong>view</strong>—if someone keeps a reference to <code>orig</code> and mutates it, the wrapper reflects the change. Always pass a defensive copy (<code>new ArrayList&lt;&gt;(orig)</code>) or use <code>List.copyOf()</code>.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A46" data-id="A46" data-co="" data-search="A46 How do you implement encapsulation, and make a class member shared across all objects without allowing modification? encapsulation: declare fields private and expose controlled public getters/setters with validation logic inside setters. shared &amp; unmodifiable member: declare it public static final (e.g., public static final int max_retries = 3; ). static shares one copy across all instances; final prevents reassignment. if the shared constant is a collection or object, also make its contents immutable (e.g., list.of(...) , map.of(...) ), because final only locks the reference, not internal state. encapsulation protects invariants (e.g., rejecting negative balances in bankaccount.withdraw() ) and lets you change internal representation without breaking callers.">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A46</span>
+      <span class="qt">How do you implement encapsulation, and make a class member shared across all objects without allowing modification?</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><strong>Encapsulation:</strong> Declare fields <code>private</code> and expose controlled <code>public</code> getters/setters with validation logic inside setters.</li>
+<li><strong>Shared &amp; unmodifiable member:</strong> Declare it <code>public static final</code> (e.g., <code>public static final int MAX_RETRIES = 3;</code>). <code>static</code> shares one copy across all instances; <code>final</code> prevents reassignment.</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li>If the shared constant is a collection or object, also make its contents immutable (e.g., <code>List.of(...)</code>, <code>Map.of(...)</code>), because <code>final</code> only locks the reference, not internal state.</li>
+<li>Encapsulation protects invariants (e.g., rejecting negative balances in <code>BankAccount.withdraw()</code>) and lets you change internal representation without breaking callers.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A47" data-id="A47" data-co="" data-search="A47 When should you use an abstract class vs an interface, and how is the Java 8 diamond problem resolved? abstract class (&quot;is-a&quot;): use when closely related classes share common state (instance fields), constructors, or protected helper logic. interface (&quot;can-do&quot;): use to define a capability/contract across unrelated classes; a class can implement multiple interfaces. java 8 diamond problem: if a class implements two interfaces with the same default method signature, it won't compile unless the class overrides the method and explicitly resolves it (e.g., interfacea.super.m() ). rule of thumb: class wins over interface (if a superclass and an interface both provide a method, the superclass wins), and more specific sub-interface wins over parent interface. only when two unrelated sibling interfaces clash must the implementing class override the method and choose a.super.foo() , b.super.foo() , or new logic.">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A47</span>
+      <span class="qt">When should you use an abstract class vs an interface, and how is the Java 8 diamond problem resolved?</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><strong>Abstract class ("is-a"):</strong> Use when closely related classes share common state (instance fields), constructors, or protected helper logic.</li>
+<li><strong>Interface ("can-do"):</strong> Use to define a capability/contract across unrelated classes; a class can implement multiple interfaces.</li>
+<li><strong>Java 8 diamond problem:</strong> If a class implements two interfaces with the same <code>default</code> method signature, it won't compile unless the class overrides the method and explicitly resolves it (e.g., <code>InterfaceA.super.m()</code>).</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li>Rule of thumb: <em>Class wins over interface</em> (if a superclass and an interface both provide a method, the superclass wins), and <em>more specific sub-interface wins</em> over parent interface.</li>
+<li>Only when two unrelated sibling interfaces clash must the implementing class override the method and choose <code>A.super.foo()</code>, <code>B.super.foo()</code>, or new logic.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A48" data-id="A48" data-co="" data-search="A48 Explain JVM architecture, ClassLoader types, and ClassNotFoundException vs NoClassDefFoundError. jvm architecture: classloader subsystem (loading, linking, initialization) → runtime data areas (method area/metaspace, heap, stack, pc register, native method stack) → execution engine (interpreter, jit compiler, garbage collector) + jni. classloaders (parent delegation): bootstrap (core jdk) → platform (jdk modules/ext) → application (classpath). classnotfoundexception (checked) occurs when loading a class dynamically by name ( class.forname() ) and it isn't on the classpath. noclassdeffounderror (error) occurs when the class existed at compile time but is missing or failed static initialization at runtime. linking has 3 steps: verify (bytecode safety), prepare (allocate static fields with default values), resolve (replace symbolic references with direct pointers). parent delegation: a classloader asks its parent first before trying to load a class itself—preventing custom code from spoofing java.lang.string . if a static block throws an exception once, subsequent references throw noclassdeffounderror .">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A48</span>
+      <span class="qt">Explain JVM architecture, ClassLoader types, and ClassNotFoundException vs NoClassDefFoundError.</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><strong>JVM Architecture:</strong> <em>ClassLoader Subsystem</em> (Loading, Linking, Initialization) → <em>Runtime Data Areas</em> (Method Area/Metaspace, Heap, Stack, PC Register, Native Method Stack) → <em>Execution Engine</em> (Interpreter, JIT Compiler, Garbage Collector) + JNI.</li>
+<li><strong>ClassLoaders (Parent Delegation):</strong> <code>Bootstrap</code> (core JDK) → <code>Platform</code> (JDK modules/ext) → <code>Application</code> (classpath).</li>
+<li><strong>ClassNotFoundException</strong> (checked) occurs when loading a class dynamically by name (<code>Class.forName()</code>) and it isn't on the classpath. <strong>NoClassDefFoundError</strong> (Error) occurs when the class existed at compile time but is missing or failed static initialization at runtime.</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li><strong>Linking</strong> has 3 steps: <em>Verify</em> (bytecode safety), <em>Prepare</em> (allocate static fields with default values), <em>Resolve</em> (replace symbolic references with direct pointers).</li>
+<li><strong>Parent Delegation:</strong> A ClassLoader asks its parent first before trying to load a class itself—preventing custom code from spoofing <code>java.lang.String</code>.</li>
+<li>If a static block throws an exception once, subsequent references throw <code>NoClassDefFoundError</code>.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A49" data-id="A49" data-co="" data-search="A49 Can a programmer generate serialVersionUID, and how do static and final interact with transient? serialversionuid: yes—declare private static final long serialversionuid = 1l; (or generate via ide/ serialver ). if omitted, jvm computes one from class structure, so adding a field later breaks deserialization with invalidclassexception . static + transient: static fields belong to the class, not an object, so they are never serialized anyway ( transient is redundant). final + transient: a transient final field initialized directly with a compile-time constant expression is inlined by the compiler and still evaluates to that constant on deserialization; if initialized in a constructor/block, it deserializes as default ( null / 0 ). always define an explicit serialversionuid in serializable dtos/entities so backward-compatible field additions don't break cached/queued objects. why? because for compile-time constants (e.g., transient final int x = 10; ), javac replaces references with 10 directly in bytecode, whereas runtime constructor assignments rely on the serialized stream—which transient skips.">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A49</span>
+      <span class="qt">Can a programmer generate serialVersionUID, and how do static and final interact with transient?</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><strong>serialVersionUID:</strong> Yes—declare <code>private static final long serialVersionUID = 1L;</code> (or generate via IDE/<code>serialver</code>). If omitted, JVM computes one from class structure, so adding a field later breaks deserialization with <code>InvalidClassException</code>.</li>
+<li><strong>static + transient:</strong> <code>static</code> fields belong to the class, not an object, so they are <strong>never serialized</strong> anyway (<code>transient</code> is redundant).</li>
+<li><strong>final + transient:</strong> A <code>transient final</code> field initialized directly with a compile-time constant expression is inlined by the compiler and still evaluates to that constant on deserialization; if initialized in a constructor/block, it deserializes as default (<code>null</code>/<code>0</code>).</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li>Always define an explicit <code>serialVersionUID</code> in Serializable DTOs/entities so backward-compatible field additions don't break cached/queued objects.</li>
+<li>Why? Because for compile-time constants (e.g., <code>transient final int X = 10;</code>), javac replaces references with <code>10</code> directly in bytecode, whereas runtime constructor assignments rely on the serialized stream—which <code>transient</code> skips.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A50" data-id="A50" data-co="" data-search="A50 What is Externalization in Java, and which methods must be overridden? externalizable extends serializable and gives the programmer full manual control over what gets serialized and in what format, avoiding reflection overhead. you must override two methods— writeexternal(objectoutput out) and readexternal(objectinput in) —and the class must have a public no-arg constructor . during deserialization of an externalizable object, the jvm invokes the public no-arg constructor first, then calls readexternal() to populate fields. unlike serializable , transient has no automatic effect unless you skip those fields yourself in writeexternal / readexternal .">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A50</span>
+      <span class="qt">What is Externalization in Java, and which methods must be overridden?</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><code>Externalizable</code> extends <code>Serializable</code> and gives the programmer <strong>full manual control</strong> over what gets serialized and in what format, avoiding reflection overhead.</li>
+<li>You must override two methods—<code>writeExternal(ObjectOutput out)</code> and <code>readExternal(ObjectInput in)</code>—and the class <strong>must have a public no-arg constructor</strong>.</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li>During deserialization of an <code>Externalizable</code> object, the JVM invokes the public no-arg constructor first, then calls <code>readExternal()</code> to populate fields.</li>
+<li>Unlike <code>Serializable</code>, <code>transient</code> has no automatic effect unless you skip those fields yourself in <code>writeExternal</code>/<code>readExternal</code>.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A51" data-id="A51" data-co="" data-search="A51 How does serialization behave with inheritance? superclass is serializable, subclass is not: the subclass is automatically serializable too. subclass is serializable, superclass is not: serialization succeeds, and during deserialization the non-serializable superclass's no-arg constructor runs (if missing, throws invalidclassexception ). to block serialization in a subclass of a serializable parent, override writeobject / readobject to throw notserializableexception . because the non-serializable superclass state wasn't written to the byte stream, its fields are re-initialized by its zero-arg constructor rather than restored from the stream. always ensure non-serializable base classes expose an accessible no-arg constructor if subclasses implement serializable .">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A51</span>
+      <span class="qt">How does serialization behave with inheritance?</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><strong>Superclass is Serializable, subclass is not:</strong> The subclass is automatically Serializable too.</li>
+<li><strong>Subclass is Serializable, superclass is not:</strong> Serialization succeeds, and during deserialization the non-serializable superclass's <strong>no-arg constructor runs</strong> (if missing, throws <code>InvalidClassException</code>).</li>
+<li>To block serialization in a subclass of a Serializable parent, override <code>writeObject</code>/<code>readObject</code> to throw <code>NotSerializableException</code>.</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li>Because the non-serializable superclass state wasn't written to the byte stream, its fields are re-initialized by its zero-arg constructor rather than restored from the stream.</li>
+<li>Always ensure non-serializable base classes expose an accessible no-arg constructor if subclasses implement <code>Serializable</code>.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A52" data-id="A52" data-co="" data-search="A52 How many ways can you create an object in Java, and where in heap memory is it allocated? 5 ways: (1) new keyword, (2) reflection ( constructor.newinstance() / class.forname() ), (3) clone() , (4) deserialization ( objectinputstream.readobject() ), (5) factory methods / methodhandles / unsafe.allocateinstance() . heap placement: newly allocated objects start in young generation → eden space (usually via thread-local tlab for lock-free speed). huge objects may go straight to old gen (tenured). objects surviving minor gcs move between survivor spaces ( s0 ↔ s1 ) until reaching the tenuring threshold, when they are promoted to old generation . jit escape analysis: if the jit proves an object never escapes a method/thread, it can perform scalar replacement on the stack and skip heap allocation entirely. note: clone() and deserialization create objects without calling the class's constructor.">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A52</span>
+      <span class="qt">How many ways can you create an object in Java, and where in heap memory is it allocated?</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><strong>5 ways:</strong> (1) <code>new</code> keyword, (2) Reflection (<code>Constructor.newInstance()</code> / <code>Class.forName()</code>), (3) <code>clone()</code>, (4) Deserialization (<code>ObjectInputStream.readObject()</code>), (5) Factory methods / <code>MethodHandles</code> / <code>Unsafe.allocateInstance()</code>.</li>
+<li><strong>Heap placement:</strong> Newly allocated objects start in <strong>Young Generation → Eden space</strong> (usually via thread-local <strong>TLAB</strong> for lock-free speed). Huge objects may go straight to Old Gen (Tenured).</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li>Objects surviving minor GCs move between Survivor spaces (<code>S0</code> ↔ <code>S1</code>) until reaching the tenuring threshold, when they are promoted to <strong>Old Generation</strong>.</li>
+<li><em>JIT Escape Analysis:</em> If the JIT proves an object never escapes a method/thread, it can perform <strong>scalar replacement</strong> on the Stack and skip Heap allocation entirely.</li>
+<li>Note: <code>clone()</code> and deserialization create objects <em>without</em> calling the class's constructor.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A53" data-id="A53" data-co="" data-search="A53 Explain Java Generics, type erasure, and bounded wildcards (PECS). generics provide compile-time type safety and eliminate manual casts (e.g., list&lt;string&gt; instead of raw list ). type erasure: the compiler removes type parameters at compile time (replacing t with object or its upper bound) and inserts casts—so list&lt;string&gt; and list&lt;integer&gt; have the same runtime class. pecs (producer extends, consumer super): use ? extends t when reading from a collection, and ? super t when writing into a collection. because of type erasure, you cannot do new t() , new t[] , or obj instanceof list&lt;string&gt; at runtime, and primitive types cannot be type arguments (use wrapper types). collections.copy(list&lt;? super t&gt; dest, list&lt;? extends t&gt; src) is the classic jdk example of pecs.">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A53</span>
+      <span class="qt">Explain Java Generics, type erasure, and bounded wildcards (PECS).</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><strong>Generics</strong> provide compile-time type safety and eliminate manual casts (e.g., <code>List&lt;String&gt;</code> instead of raw <code>List</code>).</li>
+<li><strong>Type Erasure:</strong> The compiler removes type parameters at compile time (replacing <code>T</code> with <code>Object</code> or its upper bound) and inserts casts—so <code>List&lt;String&gt;</code> and <code>List&lt;Integer&gt;</code> have the same runtime class.</li>
+<li><strong>PECS (Producer Extends, Consumer Super):</strong> Use <code>? extends T</code> when reading from a collection, and <code>? super T</code> when writing into a collection.</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li>Because of type erasure, you cannot do <code>new T()</code>, <code>new T[]</code>, or <code>obj instanceof List&lt;String&gt;</code> at runtime, and primitive types cannot be type arguments (use wrapper types).</li>
+<li><code>Collections.copy(List&lt;? super T&gt; dest, List&lt;? extends T&gt; src)</code> is the classic JDK example of PECS.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A54" data-id="A54" data-co="" data-search="A54 What is the difference between an instance initializer (init) block and a static block? static block ( static { ... } ): runs once when the class is first loaded by the classloader; used to initialize static variables. instance initializer / init block ( { ... } ): runs every time an object is created, right after super() and right before the constructor body. execution order (with inheritance): parent static block → child static block → parent init block → parent constructor → child init block → child constructor. init blocks are handy for sharing common initialization code across multiple overloaded constructors (or initializing anonymous inner classes that cannot have named constructors).">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A54</span>
+      <span class="qt">What is the difference between an instance initializer (init) block and a static block?</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><strong>Static block (<code>static { ... }</code>):</strong> Runs <strong>once</strong> when the class is first loaded by the ClassLoader; used to initialize static variables.</li>
+<li><strong>Instance initializer / init block (<code>{ ... }</code>):</strong> Runs <strong>every time</strong> an object is created, right after <code>super()</code> and right before the constructor body.</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li><strong>Execution order (with inheritance):</strong> Parent static block → Child static block → Parent init block → Parent constructor → Child init block → Child constructor.</li>
+<li>Init blocks are handy for sharing common initialization code across multiple overloaded constructors (or initializing anonymous inner classes that cannot have named constructors).</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A55" data-id="A55" data-co="" data-search="A55 What does the expression 1.0 / 0.0 return in Java? Will it throw an exception or compile error? it compiles cleanly and returns double.positive_infinity (prints infinity )—it does not throw arithmeticexception . by contrast, integer division 1 / 0 compiles cleanly but throws arithmeticexception: / by zero at runtime. java floating-point arithmetic follows ieee 754: 1.0 / 0.0 → infinity , -1.0 / 0.0 → -infinity , and 0.0 / 0.0 → nan (not a number). note that double.nan == double.nan is false ; check with double.isnan(x) and double.isinfinite(x) .">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A55</span>
+      <span class="qt">What does the expression 1.0 / 0.0 return in Java? Will it throw an exception or compile error?</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li>It compiles cleanly and returns <strong><code>Double.POSITIVE_INFINITY</code></strong> (prints <code>Infinity</code>)—it does <strong>not</strong> throw <code>ArithmeticException</code>.</li>
+<li>By contrast, integer division <code>1 / 0</code> compiles cleanly but throws <code>ArithmeticException: / by zero</code> at runtime.</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li>Java floating-point arithmetic follows IEEE 754: <code>1.0 / 0.0</code> → <code>Infinity</code>, <code>-1.0 / 0.0</code> → <code>-Infinity</code>, and <code>0.0 / 0.0</code> → <code>NaN</code> (Not a Number).</li>
+<li>Note that <code>Double.NaN == Double.NaN</code> is <code>false</code>; check with <code>Double.isNaN(x)</code> and <code>Double.isInfinite(x)</code>.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A56" data-id="A56" data-co="" data-search="A56 What is the difference between Comparable and Comparator in Java? comparable ( java.lang ): defines a class's natural/default ordering via compareto(t o) inside the class itself (single sort order). comparator ( java.util ): defines custom/multiple external sort orders via compare(t a, t b) without modifying the target class (e.g., comparator.comparing(employee::getsalary).thencomparing(employee::getname) ). comparable requires modifying the class (e.g., string , integer implement it). comparator is a @functionalinterface , ideal for lambdas and third-party classes you don't own. keep compareto consistent with equals if storing elements in treeset or treemap , which use comparison equality instead of equals() .">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A56</span>
+      <span class="qt">What is the difference between Comparable and Comparator in Java?</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><strong>Comparable (<code>java.lang</code>):</strong> Defines a class's <em>natural/default</em> ordering via <code>compareTo(T o)</code> inside the class itself (single sort order).</li>
+<li><strong>Comparator (<code>java.util</code>):</strong> Defines <em>custom/multiple</em> external sort orders via <code>compare(T a, T b)</code> without modifying the target class (e.g., <code>Comparator.comparing(Employee::getSalary).thenComparing(Employee::getName)</code>).</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li><code>Comparable</code> requires modifying the class (e.g., <code>String</code>, <code>Integer</code> implement it). <code>Comparator</code> is a <code>@FunctionalInterface</code>, ideal for lambdas and third-party classes you don't own.</li>
+<li>Keep <code>compareTo</code> consistent with <code>equals</code> if storing elements in <code>TreeSet</code> or <code>TreeMap</code>, which use comparison equality instead of <code>equals()</code>.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A57" data-id="A57" data-co="" data-search="A57 How do you iterate a HashMap, and how does rehashing work internally? 4 ways to iterate: (1) entryset() enhanced for-loop (fastest for keys+values), (2) foreach((k, v) -&gt; ...) (java 8), (3) keyset() / values() , (4) iterator&lt;map.entry&gt; (safe for calling it.remove() during iteration). rehashing: when size &gt; capacity * loadfactor (default 16 * 0.75 = 12 ), hashmap allocates a new bucket array of 2× capacity and redistributes entries into new indices using their hash. in java 8+, because capacity is always a power of 2, an entry either stays at index i or moves to i + oldcap depending on a single bit (hash &amp; oldcap) == 0 —avoiding full hash recomputation. if you know the expected size n upfront, initialize with new hashmap&lt;&gt;((int)(n / 0.75) + 1) (or hashmap.newhashmap(n) in java 19+) to avoid costly rehash cycles.">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A57</span>
+      <span class="qt">How do you iterate a HashMap, and how does rehashing work internally?</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><strong>4 ways to iterate:</strong> (1) <code>entrySet()</code> enhanced for-loop (fastest for keys+values), (2) <code>forEach((k, v) -&gt; ...)</code> (Java 8), (3) <code>keySet()</code> / <code>values()</code>, (4) <code>Iterator&lt;Map.Entry&gt;</code> (safe for calling <code>it.remove()</code> during iteration).</li>
+<li><strong>Rehashing:</strong> When <code>size &gt; capacity * loadFactor</code> (default <code>16 * 0.75 = 12</code>), HashMap allocates a new bucket array of <strong>2× capacity</strong> and redistributes entries into new indices using their hash.</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li>In Java 8+, because capacity is always a power of 2, an entry either stays at index <code>i</code> or moves to <code>i + oldCap</code> depending on a single bit <code>(hash &amp; oldCap) == 0</code>—avoiding full hash recomputation.</li>
+<li>If you know the expected size <code>N</code> upfront, initialize with <code>new HashMap&lt;&gt;((int)(N / 0.75) + 1)</code> (or <code>HashMap.newHashMap(N)</code> in Java 19+) to avoid costly rehash cycles.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A58" data-id="A58" data-co="" data-search="A58 How does Object.equals() work internally, and what is the equals() and hashCode() contract? default object.equals() : simply compares object memory references using return (this == obj); . classes like string and records override it for logical value equality. contract: if a.equals(b) is true , then a.hashcode() == b.hashcode() must be true . the reverse is not required (different objects may share a hash bucket—a collision). equals() must also be reflexive, symmetric, transitive, consistent, and return false for null . if you override equals() without overriding hashcode() , two logically equal keys can get different bucket indices in hashmap / hashset , causing lookup misses and duplicate entries.">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A58</span>
+      <span class="qt">How does Object.equals() work internally, and what is the equals() and hashCode() contract?</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><strong>Default <code>Object.equals()</code>:</strong> Simply compares object memory references using <code>return (this == obj);</code>. Classes like <code>String</code> and records override it for logical value equality.</li>
+<li><strong>Contract:</strong> If <code>a.equals(b)</code> is <code>true</code>, then <code>a.hashCode() == b.hashCode()</code> <strong>must</strong> be <code>true</code>. The reverse is not required (different objects may share a hash bucket—a collision).</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li><code>equals()</code> must also be reflexive, symmetric, transitive, consistent, and return <code>false</code> for <code>null</code>.</li>
+<li>If you override <code>equals()</code> without overriding <code>hashCode()</code>, two logically equal keys can get different bucket indices in <code>HashMap</code>/<code>HashSet</code>, causing lookup misses and duplicate entries.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A59" data-id="A59" data-co="" data-search="A59 Explain BlockingQueue, PriorityQueue (Heap DS), and Queue methods peek(), poll(), and remove(). peek / poll / remove: peek() reads head without removing (returns null if empty); poll() removes and returns head ( null if empty); remove() removes head but throws nosuchelementexception if empty. priorityqueue: unbounded, non-thread-safe queue backed by a binary min-heap array ( o(log n) offer/poll, o(1) peek); orders elements by comparable or comparator . blockingqueue: thread-safe queue (e.g., arrayblockingqueue using a single reentrantlock + notempty / notfull condition s; linkedblockingqueue using separate head/tail locks) whose put() blocks when full and take() blocks when empty. in a binary heap array, for index i , left child is 2i + 1 , right child is 2i + 2 , and parent is (i - 1) / 2 . insertion sifts up; polling swaps root with last element and sifts down. priorityblockingqueue combines heap ordering with thread-safe blocking on take() . summary of queue methods: throws exception: add / remove / element ; returns special value: offer / poll / peek .">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A59</span>
+      <span class="qt">Explain BlockingQueue, PriorityQueue (Heap DS), and Queue methods peek(), poll(), and remove().</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><strong>peek / poll / remove:</strong> <code>peek()</code> reads head without removing (returns <code>null</code> if empty); <code>poll()</code> removes and returns head (<code>null</code> if empty); <code>remove()</code> removes head but throws <code>NoSuchElementException</code> if empty.</li>
+<li><strong>PriorityQueue:</strong> Unbounded, non-thread-safe queue backed by a <strong>binary min-heap</strong> array (<code>O(log n)</code> offer/poll, <code>O(1)</code> peek); orders elements by <code>Comparable</code> or <code>Comparator</code>.</li>
+<li><strong>BlockingQueue:</strong> Thread-safe queue (e.g., <code>ArrayBlockingQueue</code> using a single <code>ReentrantLock</code> + <code>notEmpty</code>/<code>notFull</code> <code>Condition</code>s; <code>LinkedBlockingQueue</code> using separate head/tail locks) whose <code>put()</code> blocks when full and <code>take()</code> blocks when empty.</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li>In a binary heap array, for index <code>i</code>, left child is <code>2i + 1</code>, right child is <code>2i + 2</code>, and parent is <code>(i - 1) / 2</code>. Insertion sifts up; polling swaps root with last element and sifts down.</li>
+<li><code>PriorityBlockingQueue</code> combines heap ordering with thread-safe blocking on <code>take()</code>.</li>
+<li>Summary of Queue methods: <em>Throws exception:</em> <code>add / remove / element</code>; <em>Returns special value:</em> <code>offer / poll / peek</code>.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A60" data-id="A60" data-co="" data-search="A60 What is the difference between run() and call(), and what is Future in terms of Callable? runnable.run() returns void and cannot throw checked exceptions; callable&lt;v&gt;.call() returns a result of type v and can throw checked exceptions. when you submit a callable to an executorservice , it immediately returns a future&lt;v&gt; handle representing the pending result. future.get() blocks until computation completes and returns v (or wraps any thrown exception in executionexception ); future.get(timeout, unit) avoids hanging forever. also supports isdone() and cancel(mayinterruptifrunning) . for non-blocking chaining/callbacks, prefer completablefuture (java 8+).">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A60</span>
+      <span class="qt">What is the difference between run() and call(), and what is Future in terms of Callable?</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><code>Runnable.run()</code> returns <code>void</code> and cannot throw checked exceptions; <code>Callable&lt;V&gt;.call()</code> returns a result of type <code>V</code> and can throw checked exceptions.</li>
+<li>When you submit a <code>Callable</code> to an <code>ExecutorService</code>, it immediately returns a <strong><code>Future&lt;V&gt;</code></strong> handle representing the pending result.</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li><code>future.get()</code> blocks until computation completes and returns <code>V</code> (or wraps any thrown exception in <code>ExecutionException</code>); <code>future.get(timeout, unit)</code> avoids hanging forever.</li>
+<li>Also supports <code>isDone()</code> and <code>cancel(mayInterruptIfRunning)</code>. For non-blocking chaining/callbacks, prefer <code>CompletableFuture</code> (Java 8+).</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A61" data-id="A61" data-co="" data-search="A61 Why are wait(), notify(), and notifyAll() declared in Object instead of Thread? because in java every object has an intrinsic monitor lock , and threads synchronize on shared lock objects—not on the thread itself. a thread can hold locks on multiple shared resources; calling sharedqueue.wait() suspends the thread on that specific object's wait-set and releases its lock so another thread can enter and call sharedqueue.notifyall() . if wait() / notify() were on thread , a thread couldn't easily coordinate on multiple independent resource locks, and calling notify() on a specific shared lock wouldn't make sense. calling wait() / notify() outside a synchronized(lock) block throws illegalmonitorstateexception because you must own the monitor first.">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A61</span>
+      <span class="qt">Why are wait(), notify(), and notifyAll() declared in Object instead of Thread?</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li>Because in Java <strong>every object has an intrinsic monitor lock</strong>, and threads synchronize on shared lock objects—not on the <code>Thread</code> itself.</li>
+<li>A thread can hold locks on multiple shared resources; calling <code>sharedQueue.wait()</code> suspends the thread on that specific object's wait-set and releases its lock so another thread can enter and call <code>sharedQueue.notifyAll()</code>.</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li>If <code>wait()</code>/<code>notify()</code> were on <code>Thread</code>, a thread couldn't easily coordinate on multiple independent resource locks, and calling <code>notify()</code> on a specific shared lock wouldn't make sense.</li>
+<li>Calling <code>wait()</code>/<code>notify()</code> outside a <code>synchronized(lock)</code> block throws <code>IllegalMonitorStateException</code> because you must own the monitor first.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A62" data-id="A62" data-co="" data-search="A62 What are race condition, starvation, and livelock, and how do you avoid deadlock? race condition: multiple threads read/modify shared mutable state concurrently, causing non-deterministic results (e.g., lost count++ updates). starvation: a runnable thread never gets cpu/lock access because higher-priority or greedy threads monopolize it. livelock: threads aren't blocked, but keep changing state in response to each other without making progress (like two people stepping aside in the same direction). avoid deadlock: always acquire multiple locks in a consistent global order , use trylock(timeout) , minimize lock scope, and prefer concurrent collections/atomic variables. deadlock requires 4 coffman conditions simultaneously: mutual exclusion, hold-and-wait, no preemption, and circular wait. breaking any one prevents deadlock—lock ordering breaks circular wait; trylock(timeout) breaks hold-and-wait. to fix starvation, use fair locks ( new reentrantlock(true) ) and avoid tight busy-loops.">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A62</span>
+      <span class="qt">What are race condition, starvation, and livelock, and how do you avoid deadlock?</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><strong>Race condition:</strong> Multiple threads read/modify shared mutable state concurrently, causing non-deterministic results (e.g., lost <code>count++</code> updates).</li>
+<li><strong>Starvation:</strong> A runnable thread never gets CPU/lock access because higher-priority or greedy threads monopolize it.</li>
+<li><strong>Livelock:</strong> Threads aren't blocked, but keep changing state in response to each other without making progress (like two people stepping aside in the same direction).</li>
+<li><strong>Avoid deadlock:</strong> Always acquire multiple locks in a <strong>consistent global order</strong>, use <code>tryLock(timeout)</code>, minimize lock scope, and prefer concurrent collections/atomic variables.</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li>Deadlock requires 4 Coffman conditions simultaneously: mutual exclusion, hold-and-wait, no preemption, and circular wait. Breaking any one prevents deadlock—lock ordering breaks circular wait; <code>tryLock(timeout)</code> breaks hold-and-wait.</li>
+<li>To fix starvation, use fair locks (<code>new ReentrantLock(true)</code>) and avoid tight busy-loops.</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A63" data-id="A63" data-co="" data-search="A63 Compare CountDownLatch, CyclicBarrier, Semaphore, Lock vs synchronized, and static vs non-static synchronization. countdownlatch: one-time gate; threads await() until other threads call countdown() n times (not reusable). cyclicbarrier: reusable meeting point; n threads call await() and wait for each other before all proceed together (optional barrier action). semaphore: controls access to a shared resource pool using permits ( acquire() / release() ), e.g., max 5 concurrent db calls. lock vs synchronized: reentrantlock adds trylock(timeout) , interruptible locking, fairness, and multiple condition s; synchronized auto-releases on block exit. static vs non-static synchronized: non-static locks on this (per-instance); static synchronized locks on classname.class (class-wide, so a static synchronized method and an instance synchronized method do not block each other). remember: because static synchronized acquires the class monitor and instance synchronized acquires this , two threads can run one of each simultaneously on the same class—use a shared lock object if they mutate the same static field!">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A63</span>
+      <span class="qt">Compare CountDownLatch, CyclicBarrier, Semaphore, Lock vs synchronized, and static vs non-static synchronization.</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><strong>CountDownLatch:</strong> One-time gate; threads <code>await()</code> until other threads call <code>countDown()</code> N times (not reusable).</li>
+<li><strong>CyclicBarrier:</strong> Reusable meeting point; N threads call <code>await()</code> and wait for each other before all proceed together (optional barrier action).</li>
+<li><strong>Semaphore:</strong> Controls access to a shared resource pool using permits (<code>acquire()</code> / <code>release()</code>), e.g., max 5 concurrent DB calls.</li>
+<li><strong>Lock vs synchronized:</strong> <code>ReentrantLock</code> adds <code>tryLock(timeout)</code>, interruptible locking, fairness, and multiple <code>Condition</code>s; <code>synchronized</code> auto-releases on block exit.</li>
+<li><strong>Static vs non-static synchronized:</strong> Non-static locks on <code>this</code> (per-instance); <code>static synchronized</code> locks on <code>ClassName.class</code> (class-wide, so a static synchronized method and an instance synchronized method do <em>not</em> block each other).</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li>Remember: because <code>static synchronized</code> acquires the <code>Class</code> monitor and instance <code>synchronized</code> acquires <code>this</code>, two threads can run one of each simultaneously on the same class—use a shared lock object if they mutate the same static field!</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A64" data-id="A64" data-co="" data-search="A64 Which Garbage Collection algorithms exist (Serial, Parallel, G1, ZGC) and how do you identify memory leaks? serial gc: single-threaded stw collector for small heaps/single-core containers; parallel gc: multi-threaded throughput collector (default in java 8). g1 gc: region-based collector balancing throughput and predictable pause times (default in java 9+); zgc / shenandoah: ultra-low-latency (&lt;1–2 ms pauses) concurrent collectors for large heaps. identify memory leaks: monitor old gen growth over time after full gcs, capture heap dump ( jmap -dump:live,format=b,file=heap.hprof &lt;pid&gt; or -xx:+heapdumponoutofmemoryerror ), and analyze dominator tree / gc roots in eclipse mat or visualvm. common java memory leak culprits: unbounded static caches/maps, unclosed streams/db connections, threadlocal values not cleared via remove() in thread pools, and inner-class references holding outer instances. gc algorithms use mark-sweep-compact (old gen) and copying/evacuation (young gen eden → survivor).">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A64</span>
+      <span class="qt">Which Garbage Collection algorithms exist (Serial, Parallel, G1, ZGC) and how do you identify memory leaks?</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><strong>Serial GC:</strong> Single-threaded STW collector for small heaps/single-core containers; <strong>Parallel GC:</strong> Multi-threaded throughput collector (default in Java 8).</li>
+<li><strong>G1 GC:</strong> Region-based collector balancing throughput and predictable pause times (default in Java 9+); <strong>ZGC / Shenandoah:</strong> Ultra-low-latency (&lt;1–2 ms pauses) concurrent collectors for large heaps.</li>
+<li><strong>Identify memory leaks:</strong> Monitor Old Gen growth over time after Full GCs, capture heap dump (<code>jmap -dump:live,format=b,file=heap.hprof &lt;pid&gt;</code> or <code>-XX:+HeapDumpOnOutOfMemoryError</code>), and analyze Dominator Tree / GC roots in Eclipse MAT or VisualVM.</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li>Common Java memory leak culprits: unbounded static caches/maps, unclosed streams/DB connections, <code>ThreadLocal</code> values not cleared via <code>remove()</code> in thread pools, and inner-class references holding outer instances.</li>
+<li>GC algorithms use Mark-Sweep-Compact (Old Gen) and Copying/Evacuation (Young Gen Eden → Survivor).</li>
+</ul></div>
+    </div>
+  </article>
+  <article class="q" id="q-A65" data-id="A65" data-co="" data-search="A65 How many ways can you break the Singleton pattern, and how do you prevent each? 4 ways to break: (1) reflection ( setaccessible(true) on constructor), (2) deserialization (creates new instance), (3) cloning ( super.clone() ), (4) multithreading (race in lazy init). how to prevent: use an enum singleton { instance; } (immune to reflection, serialization, cloning, and thread-safe by jvm), or guard with: constructor check throwing exception, readresolve() returning instance , clone() throwing clonenotsupportedexception , and volatile double-checked locking / bill pugh holder. copy public final class appconfig implements serializable, cloneable { private appconfig() { if (holder.instance != null) throw new illegalstateexception(&quot;already initialized&quot;); } private static class holder { private static final appconfig instance = new appconfig(); } public static appconfig getinstance() { return holder.instance; } private object readresolve() { return holder.instance; } @override protected object clone() throws clonenotsupportedexception { throw new clonenotsupportedexception(); } }">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A65</span>
+      <span class="qt">How many ways can you break the Singleton pattern, and how do you prevent each?</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><strong>4 ways to break:</strong> (1) <strong>Reflection</strong> (<code>setAccessible(true)</code> on constructor), (2) <strong>Deserialization</strong> (creates new instance), (3) <strong>Cloning</strong> (<code>super.clone()</code>), (4) <strong>Multithreading</strong> (race in lazy init).</li>
+<li><strong>How to prevent:</strong> Use an <strong><code>enum Singleton { INSTANCE; }</code></strong> (immune to reflection, serialization, cloning, and thread-safe by JVM), or guard with: constructor check throwing exception, <code>readResolve()</code> returning <code>INSTANCE</code>, <code>clone()</code> throwing <code>CloneNotSupportedException</code>, and <code>volatile</code> double-checked locking / Bill Pugh holder.</li>
+</ul></div>
+      <div class="ans ans-d" hidden><div class="code"><button class="copy" type="button" aria-label="Copy code">Copy</button><pre><code class="hljs">public final class AppConfig implements Serializable, Cloneable {
+    private AppConfig() {
+        if (Holder.INSTANCE != null) throw new IllegalStateException("Already initialized");
+    }
+    private static class Holder { private static final AppConfig INSTANCE = new AppConfig(); }
+    public static AppConfig getInstance() { return Holder.INSTANCE; }
+    private Object readResolve() { return Holder.INSTANCE; }
+    @Override protected Object clone() throws CloneNotSupportedException { throw new CloneNotSupportedException(); }
+}</code></pre></div></div>
+    </div>
+  </article>
+  <article class="q" id="q-A66" data-id="A66" data-co="" data-search="A66 Explain Factory, Abstract Factory, and Template Method design patterns (and patterns used in Spring). factory method: defines an interface/method for creating a single family of objects while letting subclasses/factory pick the concrete class (e.g., notificationfactory.create(&quot;sms&quot;) ). abstract factory: a &quot;factory of factories&quot; creating related families of objects without specifying concrete classes (e.g., darkthemefactory vs lightthemefactory producing matching button + checkbox). template method: defines an algorithm skeleton in a base class with final workflow steps, deferring variable steps to subclasses (e.g., jdbctemplate , abstractlist ). patterns in spring: singleton (default bean scope), factory ( beanfactory / factorybean ), proxy ( @transactional /aop), front controller ( dispatcherservlet ), template ( jdbctemplate , resttemplate ), di/ioc. in spring, jdbctemplate handles connection acquisition, statement execution, exception translation, and closing—while your callback ( rowmapper ) supplies only the variable mapping step.">
+    <div class="q-h" role="button" tabindex="0" aria-expanded="false">
+      <span class="qid">A66</span>
+      <span class="qt">Explain Factory, Abstract Factory, and Template Method design patterns (and patterns used in Spring).</span>
+      <span class="badges"></span>
+      <span class="done-dot" title="Revised"></span>
+      <span class="chev" aria-hidden="true"></span>
+    </div>
+    <div class="q-b" hidden>
+      <div class="q-tools">
+        <div class="seg" role="tablist"><button type="button" class="m-c on">Concise</button><button type="button" class="m-d">In-depth</button></div>
+        <label class="chk"><input type="checkbox" class="rev"> Mark as revised</label>
+      </div>
+      <div class="ans ans-c"><ul>
+<li><strong>Factory Method:</strong> Defines an interface/method for creating a single family of objects while letting subclasses/factory pick the concrete class (e.g., <code>NotificationFactory.create("SMS")</code>).</li>
+<li><strong>Abstract Factory:</strong> A "factory of factories" creating <em>related families</em> of objects without specifying concrete classes (e.g., <code>DarkThemeFactory</code> vs <code>LightThemeFactory</code> producing matching Button + Checkbox).</li>
+<li><strong>Template Method:</strong> Defines an algorithm skeleton in a base class with <code>final</code> workflow steps, deferring variable steps to subclasses (e.g., <code>JdbcTemplate</code>, <code>AbstractList</code>).</li>
+<li><strong>Patterns in Spring:</strong> Singleton (default bean scope), Factory (<code>BeanFactory</code>/<code>FactoryBean</code>), Proxy (<code>@Transactional</code>/AOP), Front Controller (<code>DispatcherServlet</code>), Template (<code>JdbcTemplate</code>, <code>RestTemplate</code>), DI/IoC.</li>
+</ul></div>
+      <div class="ans ans-d" hidden><ul>
+<li>In Spring, <code>JdbcTemplate</code> handles connection acquisition, statement execution, exception translation, and closing—while your callback (<code>RowMapper</code>) supplies only the variable mapping step.</li>
+</ul></div>
+    </div>
+  </article>
 </section>
     <section class="sec" id="companies"><header class="sec-h"><div><span class="sec-letter alt">#</span><h2>Company question index</h2></div></header>
       <p class="muted">Every question asked in each company round, mapped to its answer.</p><details class="co"><summary><b>TCS</b><span>3 questions</span></summary>
@@ -4925,6 +5513,9 @@ app = FastAPI()
   </tbody></table></div></details><details class="co"><summary><b>Other rounds (Question List)</b><span>7 questions</span></summary>
   <div class="tbl"><table><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>
   <tr><td>3</td><td>Microservices vs monolithic</td><td><a href="#q-A39" class="qlink">A39</a></td></tr><tr><td>4–6</td><td>Creating a thread; which method you call; Thread vs Runnable</td><td><a href="#q-A36" class="qlink">A36</a>, <a href="#q-A42" class="qlink">A42</a></td></tr><tr><td>10</td><td>execute() vs submit()</td><td><a href="#q-A35" class="qlink">A35</a></td></tr><tr><td>12</td><td>Bean creation internals; HashMap internals</td><td><a href="Topic-C-Spring-Boot.html#q-C4" class="qlink">C4</a>, <a href="#q-A25" class="qlink">A25</a></td></tr><tr><td>13</td><td>HashMap vs ConcurrentHashMap</td><td><a href="#q-A29" class="qlink">A29</a></td></tr><tr><td>14</td><td>volatile</td><td><a href="#q-A15" class="qlink">A15</a></td></tr><tr><td>15–16</td><td>Functional interfaces; adding a second method</td><td><a href="#q-A7" class="qlink">A7</a>, <a href="#q-A8" class="qlink">A8</a></td></tr>
+  </tbody></table></div></details><details class="co"><summary><b>Zen &amp; Art</b><span>1 question</span></summary>
+  <div class="tbl"><table><thead><tr><th>#</th><th>Question</th><th>Answer</th></tr></thead><tbody>
+  <tr><td>1</td><td>How do you create an immutable class in Java, and keep a list of immutable objects unmodifiable?</td><td><a href="#q-A45" class="qlink">A45</a></td></tr>
   </tbody></table></div></details></section>
     <section class="sec" id="tips"><header class="sec-h"><div><span class="sec-letter alt">!</span><h2>Before the interview</h2></div></header>
       <ul class="tips">
@@ -5371,21 +5962,204 @@ app = FastAPI()
 </script>
 <script>
 (function(){
-  var V = location.hostname.endsWith('.vercel.app');
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function(){});
   function logout(){
-    try { sessionStorage.removeItem('jip-auth'); } catch(e) {}
-    var done = function(){ location.href = V ? '/api/logout' : 'login.html'; };
+    var done = function(){ location.href = '/api/logout'; };
     if (window.caches) caches.keys().then(function(k){ return Promise.all(k.map(function(n){ return caches.delete(n); })); }).then(done, done); else done();
+  }
+  var restrictedApplied = false;
+  function applyUserRestrictions(user){
+    if (restrictedApplied) return;
+    restrictedApplied = true;
+    if (!user.allowDownloads) {
+      document.querySelectorAll('a[href$=".pdf"], a[href$=".apk"], footer.foot').forEach(function(el){
+        if (el.tagName === 'FOOTER') { el.style.display = 'none'; }
+        else { el.removeAttribute('href'); el.style.opacity = '.45'; el.style.pointerEvents = 'none'; el.title = 'Downloads are disabled for your account'; }
+      });
+    }
+    document.querySelectorAll('video').forEach(function(v){
+      v.setAttribute('controlsList', 'nodownload noplaybackrate');
+      v.setAttribute('disablePictureInPicture', '');
+      v.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    });
+    var st = document.createElement('style');
+    st.id = 'jipProtectStyle';
+    st.textContent = 'body{-webkit-user-select:none;user-select:none}input,textarea,select{-webkit-user-select:text;user-select:text}@media print{body{display:none!important}}.jip-blur{filter:blur(18px)!important}.jip-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 16px;border-radius:10px;font:600 13px sans-serif;z-index:9999;box-shadow:0 8px 24px rgba(0,0,0,.35)}';
+    document.head.appendChild(st);
+    function warnToast(msg){
+      var old = document.querySelector('.jip-toast'); if (old) old.remove();
+      var el = document.createElement('div'); el.className = 'jip-toast'; el.textContent = msg;
+      document.body.appendChild(el); setTimeout(function(){ el.remove(); }, 2200);
+    }
+    ['contextmenu', 'copy', 'cut', 'dragstart'].forEach(function(ev){
+      document.addEventListener(ev, function(e){
+        if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName) && ev === 'contextmenu') return;
+        e.preventDefault();
+        if (ev === 'copy' || ev === 'cut') warnToast('Copying and screenshots are restricted for user accounts.');
+      });
+    });
+    function triggerBlur(){
+      document.body.classList.add('jip-blur');
+      warnToast('Screenshots and downloads are restricted for user accounts.');
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText('').catch(function(){});
+      setTimeout(function(){ document.body.classList.remove('jip-blur'); }, 1600);
+    }
+    document.addEventListener('keyup', function(e){ if ((e.key || '').toLowerCase() === 'printscreen') triggerBlur(); });
+    document.addEventListener('keydown', function(e){
+      var k = (e.key || '').toLowerCase();
+      if (k === 'printscreen') { e.preventDefault(); triggerBlur(); return; }
+      if (k === 'f12') { e.preventDefault(); return; }
+      if ((e.ctrlKey || e.metaKey) && ['s', 'p', 'u'].indexOf(k) !== -1) { e.preventDefault(); warnToast('Saving and printing are restricted for user accounts.'); return; }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c', 's'].indexOf(k) !== -1) { e.preventDefault(); triggerBlur(); return; }
+      if ((e.ctrlKey || e.metaKey) && k === 'c' && !(document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName))) {
+        e.preventDefault(); warnToast('Copying is restricted for user accounts.');
+      }
+    });
+    var wiped = false;
+    function blankPage(){
+      if (wiped) return;
+      wiped = true;
+      obs.disconnect();
+      clearInterval(dtTimer);
+      document.title = '';
+      document.documentElement.innerHTML = '';
+    }
+    function isTamperMutation(m){
+      var el = m.target && m.target.nodeType === 1 ? m.target : (m.target && m.target.parentElement);
+      if (!el) return false;
+      if (el.id === 'jipProtectStyle') return true;
+      if (m.type === 'childList') {
+        for (var i = 0; i < m.removedNodes.length; i++) {
+          var rn = m.removedNodes[i];
+          if (rn.nodeType === 1 && (rn.id === 'jipProtectStyle' || rn.id === 'main' || rn.classList.contains('q') || rn.classList.contains('ans') || rn.classList.contains('sec'))) return true;
+        }
+        if (el.closest && el.closest('.ans') && !el.closest('.viz')) return true;
+        return false;
+      }
+      if (m.type === 'characterData') {
+        if (el.id === 'jipProtectStyle') return true;
+        if (el.closest && el.closest('.ans, .code') && !el.closest('.viz')) return true;
+        return false;
+      }
+      if (m.type === 'attributes') {
+        if (el.tagName === 'FOOTER' && el.classList.contains('foot') && !user.allowDownloads) return true;
+        if (el.tagName === 'A' && m.attributeName === 'href' && !user.allowDownloads && /\.(pdf|apk)$/i.test(el.getAttribute('href') || '')) return true;
+      }
+      return false;
+    }
+    var obs = new MutationObserver(function(list){
+      for (var i = 0; i < list.length; i++) {
+        if (isTamperMutation(list[i])) { blankPage(); return; }
+      }
+    });
+    obs.observe(document.documentElement, { childList: true, subtree: true, attributes: true, characterData: true });
+    var dtHits = 0;
+    function checkDevTools(){
+      if (document.hidden) return;
+      var t0 = performance.now();
+      Function('debugger')();
+      if (performance.now() - t0 > 250) {
+        dtHits++;
+        if (dtHits >= 2) blankPage();
+      } else {
+        dtHits = 0;
+      }
+    }
+    var dtTimer = setInterval(checkDevTools, 1500);
   }
   var deferred = null;
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; var b = document.getElementById('installBtn'); if (b) b.hidden = false; });
   document.addEventListener('DOMContentLoaded', function(){
-    var t = document.querySelector('.top'); if (!t) return;
-    var inst = document.createElement('button'); inst.type = 'button'; inst.id = 'installBtn'; inst.className = 'btn'; inst.textContent = 'Install app'; inst.style.flex = 'none'; inst.hidden = !deferred;
-    inst.onclick = function(){ if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function(){ deferred = null; inst.hidden = true; }); };
-    var out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Log out'; out.style.flex = 'none'; out.onclick = logout;
-    t.appendChild(inst); t.appendChild(out);
+    var t = document.querySelector('.top');
+    if (t) {
+      var inst = document.createElement('button'); inst.type = 'button'; inst.id = 'installBtn'; inst.className = 'btn'; inst.textContent = 'Install app'; inst.style.flex = 'none'; inst.hidden = !deferred;
+      inst.onclick = function(){ if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function(){ deferred = null; inst.hidden = true; }); };
+      var mods = document.createElement('a'); mods.href = '/modules.html'; mods.className = 'btn'; mods.textContent = 'Modules'; mods.style.cssText = 'flex:none;text-decoration:none';
+      var adm = document.createElement('a'); adm.href = '/admin.html'; adm.className = 'btn'; adm.textContent = 'Admin'; adm.style.cssText = 'flex:none;text-decoration:none'; adm.hidden = true;
+      var profWrap = document.createElement('div'); profWrap.style.cssText = 'position:relative;flex:none';
+      var profBtn = document.createElement('button'); profBtn.type = 'button'; profBtn.id = 'userProfileBtn'; profBtn.className = 'btn'; profBtn.style.cssText = 'display:inline-flex;align-items:center;gap:8px;padding:5px 11px 5px 6px'; profBtn.hidden = true;
+      var profMenu = document.createElement('div'); profMenu.id = 'userProfileMenu'; profMenu.hidden = true;
+      profMenu.style.cssText = 'position:absolute;right:0;top:calc(100% + 8px);width:265px;background:var(--surface,#fff);color:var(--ink,#1d2733);border:1px solid var(--line,#dfe5ec);border-radius:12px;padding:14px;box-shadow:0 14px 36px rgba(0,0,0,.22);z-index:9999;font-size:13px;line-height:1.5';
+      profWrap.appendChild(profBtn); profWrap.appendChild(profMenu);
+      profBtn.onclick = function(e){ e.stopPropagation(); profMenu.hidden = !profMenu.hidden; };
+      document.addEventListener('click', function(e){ if (!profWrap.contains(e.target)) profMenu.hidden = true; });
+      var out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Log out'; out.style.flex = 'none'; out.onclick = logout;
+      t.appendChild(inst); t.appendChild(mods); t.appendChild(adm); t.appendChild(profWrap); t.appendChild(out);
+      var profTimerId = null;
+      function escU(s){ return String(s || '').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+      function renderProfile(u, modsList, expSec){
+        var photo = u.lastLoginPhoto || u.facePhoto;
+        var ch = escU((u.username || 'U')[0].toUpperCase());
+        var fallbackSm = '<span style="width:24px;height:24px;border-radius:6px;background:var(--brand,#1f4e79);color:#fff;display:inline-grid;place-items:center;font-weight:700;font-size:12px;flex:none">' + ch + '</span>';
+        var fallbackLg = '<span style="width:44px;height:44px;border-radius:10px;background:var(--brand,#1f4e79);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;flex:none">' + ch + '</span>';
+        var avSmall = photo
+          ? '<img src="' + escU(photo) + '" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:cover;flex:none;border:1px solid var(--line,#dfe5ec)" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'inline-grid\'">' + fallbackSm.replace('inline-grid', 'none')
+          : fallbackSm;
+        profBtn.innerHTML = avSmall + '<span style="white-space:nowrap">' + escU(u.username) + '</span>';
+        profBtn.hidden = false;
+        var avBig = photo
+          ? '<img src="' + escU(photo) + '" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;border:1px solid var(--line,#dfe5ec)" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\'">' + fallbackLg.replace('display:grid', 'display:none')
+          : fallbackLg;
+        var unlocked = (u.allowedModules || []).length;
+        var totalMods = (modsList || []).length || unlocked;
+        profMenu.innerHTML =
+          '<div style="display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line,#dfe5ec);margin-bottom:10px">' +
+            avBig +
+            '<div><div style="font-weight:700;font-size:14px">' + escU(u.username) + '</div>' +
+            '<div style="font-size:12px;opacity:.75">' + escU(u.role) + ' · ' + escU(u.status) + '</div></div>' +
+          '</div>' +
+          '<div style="display:grid;gap:4px;font-size:12.5px">' +
+            '<div>Modules: <b>' + unlocked + ' / ' + totalMods + '</b></div>' +
+            '<div>Active sessions: <b>' + (u.activeSessionsCount || 1) + ' / ' + (u.sessionLimit || 1) + '</b></div>' +
+            '<div>Face lock: <b>' + (u.faceEnrolled ? 'Verified' : (u.faceRequired ? 'Required' : 'Optional')) + '</b></div>' +
+            '<div>Downloads: <b>' + (u.role === 'admin' || u.allowDownloads ? 'Allowed' : 'Restricted') + '</b></div>' +
+            '<div>Session left: <b id="userProfileTimer">—</b></div>' +
+          '</div>' +
+          '<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line,#dfe5ec);display:flex;gap:8px">' +
+            '<a href="/modules.html" class="btn" style="flex:1;justify-content:center;text-decoration:none">My Modules</a>' +
+          '</div>';
+        if (expSec) {
+          if (profTimerId) clearInterval(profTimerId);
+          var tick = function(){
+            var left = Math.max(0, Math.floor(expSec - Date.now() / 1000));
+            var el = document.getElementById('userProfileTimer');
+            if (el) el.textContent = Math.floor(left / 60) + 'm ' + String(left % 60).padStart(2, '0') + 's';
+          };
+          tick();
+          profTimerId = setInterval(tick, 1000);
+        }
+      }
+      function verifySession(){
+        fetch('/api/me', { credentials: 'same-origin' }).then(function(r){
+          if (r.status === 401 || r.status === 403) {
+            return r.json().catch(function(){ return {}; }).then(function(err){
+              var reason = err && err.code === 'SESSION_EXPIRED' ? '&reason=session_expired' : '';
+              location.replace('/login.html?next=' + encodeURIComponent(location.pathname) + reason);
+              return null;
+            });
+          }
+          return r.ok ? r.json() : null;
+        }).then(function(d){
+          if (!d || !d.user) return;
+          renderProfile(d.user, d.modules, d.sessionExpiresAt);
+          if (d.sessionExpiresAt) {
+            var ms = d.sessionExpiresAt * 1000 - Date.now();
+            if (ms <= 0) { location.replace('/login.html?next=' + encodeURIComponent(location.pathname) + '&reason=session_expired'); return; }
+            setTimeout(verifySession, Math.min(ms + 1000, 2147483647));
+          }
+          if (d.user.role === 'admin') { adm.hidden = false; return; }
+          applyUserRestrictions(d.user);
+          var allowed = d.user.allowedModules || [];
+          var cur = (d.modules || []).find(function(m){ return m.page === location.pathname; });
+          var isFullPage = location.pathname === '/' || location.pathname === '/index.html' || location.pathname === '/Interview-Prep.html';
+          if ((isFullPage && allowed.indexOf('FULL') === -1) || (cur && allowed.indexOf(cur.id) === -1)) {
+            location.replace('/modules.html');
+          }
+        }).catch(function(){});
+      }
+      verifySession();
+      document.addEventListener('visibilitychange', function(){ if (!document.hidden) verifySession(); });
+    }
   });
 })();
 </script></body></html>
