@@ -68,7 +68,29 @@
   .card-head h2 { margin: 0; margin-right: auto; }
   .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .filters input[type="search"] { width: 210px; }
-  .filters select { min-width: 145px; cursor: pointer; }
+  .dd { position: relative; min-width: 145px; }
+  .dd-btn {
+    width: 100%; height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink); font: 13.5px var(--f-body); cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    transition: border-color .15s ease;
+  }
+  .dd-btn:hover, .dd-btn[aria-expanded="true"] { border-color: var(--brand); }
+  .dd-btn svg { width: 15px; height: 15px; color: var(--muted); flex: none; transition: transform .18s ease; }
+  .dd-btn[aria-expanded="true"] svg { transform: rotate(180deg); color: var(--brand); }
+  .dd-menu {
+    position: absolute; right: 0; top: calc(100% + 6px); min-width: 100%; width: 170px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 11px; padding: 5px;
+    box-shadow: 0 14px 32px rgba(0,0,0,.28); z-index: 40; display: grid; gap: 2px;
+  }
+  .dd-opt {
+    width: 100%; height: 34px; padding: 0 10px; border: 0; border-radius: 7px;
+    background: transparent; color: var(--ink); font: 500 13px var(--f-body); cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; text-align: left;
+  }
+  .dd-opt:hover { background: var(--bg); }
+  .dd-opt.on { background: rgba(127, 178, 229, 0.16); color: var(--brand); font-weight: 600; }
+  .dd-opt.on::after { content: "✓"; font-size: 12px; }
   #openCreateUserBtn { height: 38px; padding: 0 15px; font-size: 13.5px; border-radius: 9px; flex: none; }
   input[type="text"], input[type="password"], input[type="search"], input[type="number"], select {
     height: 38px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg);
@@ -293,7 +315,8 @@
     .card-head h2 { flex: 1; }
     #openCreateUserBtn { order: 1; margin-left: auto; height: 34px; padding: 0 12px; font-size: 12.5px; }
     .filters { order: 2; width: 100%; }
-    .filters > *, .filters input[type="search"], .filters select { flex: 1 1 140px; width: auto; min-width: 0; }
+    .filters > *, .filters input[type="search"], .filters .dd { flex: 1 1 140px; width: auto; min-width: 0; }
+    .dd-menu { left: 0; right: auto; width: 100%; }
     input[type="text"], input[type="password"], input[type="search"], input[type="number"], select { font-size: 16px; }
     .table-wrap { overflow-x: visible; padding-top: 0; margin-top: 0; }
     .table-wrap table, .table-wrap tbody, .table-wrap tr, .table-wrap td { display: block; width: 100%; }
@@ -385,12 +408,19 @@
       <h2>All Users</h2>
       <div class="filters">
         <input id="search" type="search" placeholder="Filter username…">
-        <select id="statusFilter">
-          <option value="all">All statuses</option>
-          <option value="pending">Pending</option>
-          <option value="approved">Approved</option>
-          <option value="disabled">Disabled</option>
-        </select>
+        <input id="statusFilter" type="hidden" value="all">
+        <div class="dd" id="statusFilterWrap">
+          <button type="button" class="dd-btn" id="statusFilterBtn" aria-haspopup="listbox" aria-expanded="false">
+            <span id="statusFilterLabel">All statuses</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="dd-menu" id="statusFilterMenu" role="listbox" hidden>
+            <button type="button" class="dd-opt on" data-val="all" role="option" aria-selected="true">All statuses</button>
+            <button type="button" class="dd-opt" data-val="pending" role="option" aria-selected="false">Pending</button>
+            <button type="button" class="dd-opt" data-val="approved" role="option" aria-selected="false">Approved</button>
+            <button type="button" class="dd-opt" data-val="disabled" role="option" aria-selected="false">Disabled</button>
+          </div>
+        </div>
       </div>
       <button type="button" class="btn primary" id="openCreateUserBtn">+ Add User</button>
     </div>
@@ -1245,7 +1275,36 @@
 
   document.getElementById('refreshBtn').addEventListener('click', () => load().catch(e => showBanner(e.message, 'err')));
   searchEl.addEventListener('input', renderAllUsers);
-  statusFilter.addEventListener('change', renderAllUsers);
+
+  const statusWrap = document.getElementById('statusFilterWrap');
+  const statusBtn = document.getElementById('statusFilterBtn');
+  const statusMenu = document.getElementById('statusFilterMenu');
+  const statusLabel = document.getElementById('statusFilterLabel');
+  function closeStatusMenu() {
+    statusMenu.hidden = true;
+    statusBtn.setAttribute('aria-expanded', 'false');
+  }
+  statusBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const open = statusMenu.hidden;
+    statusMenu.hidden = !open;
+    statusBtn.setAttribute('aria-expanded', String(open));
+  });
+  statusMenu.addEventListener('click', (e) => {
+    const opt = e.target.closest('.dd-opt[data-val]');
+    if (!opt) return;
+    statusFilter.value = opt.dataset.val;
+    statusLabel.textContent = opt.textContent;
+    statusMenu.querySelectorAll('.dd-opt').forEach(b => {
+      const active = b === opt;
+      b.classList.toggle('on', active);
+      b.setAttribute('aria-selected', String(active));
+    });
+    closeStatusMenu();
+    renderAllUsers();
+  });
+  document.addEventListener('click', (e) => { if (!statusWrap.contains(e.target)) closeStatusMenu(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeStatusMenu(); });
 
   load().catch(err => showBanner(err.message, 'err'));
 })();
