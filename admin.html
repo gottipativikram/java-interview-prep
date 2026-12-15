@@ -65,7 +65,7 @@
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 20px; }
   .card h2 { font: 700 17px/1.3 var(--f-display); margin: 0 0 12px; }
   .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-  .card-head h2 { margin: 0; }
+  .card-head h2 { margin: 0; margin-right: auto; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; }
   input[type="text"], input[type="password"], input[type="search"], input[type="number"], select {
     height: 38px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg);
@@ -158,7 +158,21 @@
   .face-card .lbl { font-size: 12px; font-weight: 600; color: var(--muted); }
   .actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .btn.icon-btn { position: relative; width: 32px; height: 32px; padding: 0; justify-content: center; border-radius: 8px; flex: none; }
-  .btn.icon-btn svg { width: 15px; height: 15px; display: block; pointer-events: none; }
+  .btn.icon-btn svg { width: 15px; height: 15px; display: block; pointer-events: none; flex: none; }
+  .btn.icon-btn .btn-lbl { display: none; }
+  select option { background: var(--surface); color: var(--ink); }
+  .role-seg {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 3px;
+    border-radius: 10px; border: 1px solid var(--line); background: var(--bg);
+  }
+  .role-opt {
+    height: 32px; border: 0; border-radius: 7px; background: transparent; color: var(--muted);
+    font: 600 12.5px var(--f-body); cursor: pointer; transition: background .15s ease, color .15s ease;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 8px;
+  }
+  .role-opt.on { background: var(--brand); color: #fff; }
+  :root[data-theme="dark"] .role-opt.on { color: #0e141b; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .role-opt.on { color: #0e141b; } }
   .btn.icon-btn:hover:not(:disabled) { transform: translateY(-1px); }
   .btn.icon-btn[data-tip]:hover::after,
   .btn.icon-btn[data-tip]:focus-visible::after {
@@ -233,8 +247,8 @@
   }
   @media (max-width: 720px) {
     header.top { position: relative; min-height: 54px; flex-wrap: nowrap; padding: 8px 12px; gap: 6px; }
-    .brand { flex: 1; min-width: 0; }
-    .brand b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14.5px; line-height: 1.25; }
+    .brand { flex: 1; min-width: 0; margin-right: 6px; }
+    .brand b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13.5px; line-height: 1.25; }
     .brand small { display: none; }
     .nav { margin-left: auto; width: auto; flex-wrap: nowrap; justify-content: flex-end; gap: 5px; flex: none; }
     .nav .nav-guide-sm { display: none; }
@@ -242,7 +256,10 @@
     .btn.icon { width: 34px; height: 34px; font-size: 15px; }
     #profWrap { position: static !important; }
     #userProfileMenu { right: 12px !important; left: auto !important; top: calc(100% + 4px) !important; width: min(280px, calc(100vw - 24px)) !important; }
-    .filters { width: 100%; }
+    .card-head { gap: 10px; }
+    .card-head h2 { flex: 1; }
+    #openCreateUserBtn { order: 1; margin-left: auto; }
+    .filters { order: 2; width: 100%; }
     .filters > * { flex: 1 1 140px; min-width: 0; }
     input[type="text"], input[type="password"], input[type="search"], input[type="number"], select { font-size: 16px; }
     .table-wrap { overflow-x: visible; padding-top: 0; margin-top: 0; }
@@ -250,11 +267,12 @@
     .table-wrap thead { display: none; }
     .table-wrap tbody tr { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; background: var(--bg); }
     .table-wrap td { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px dashed var(--line); text-align: right; }
-    .table-wrap td:last-child { border-bottom: 0; padding-bottom: 2px; flex-direction: column; align-items: flex-start; text-align: left; gap: 6px; }
+    .table-wrap td:last-child { border-bottom: 0; padding-bottom: 2px; flex-direction: column; align-items: flex-start; text-align: left; gap: 8px; }
     .table-wrap td::before { content: attr(data-label); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); flex: none; text-align: left; }
     .table-wrap .face-cell { justify-content: flex-end; text-align: right; }
-    .actions { width: 100%; gap: 8px; }
-    .btn.icon-btn { width: 36px; height: 36px; }
+    .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; width: 100%; }
+    .btn.icon-btn { width: 100%; height: 34px; padding: 0 10px; gap: 6px; justify-content: center; font-size: 12px; font-weight: 600; }
+    .btn.icon-btn .btn-lbl { display: inline; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   }
   @media (max-width: 560px) {
     .wrap { padding: 14px 12px 44px; }
@@ -310,10 +328,7 @@
 
   <section class="card">
     <div class="card-head">
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <h2>All Users</h2>
-        <button type="button" class="btn primary sm" id="openCreateUserBtn">+ Add User</button>
-      </div>
+      <h2>All Users</h2>
       <div class="filters">
         <input id="search" type="search" placeholder="Filter username…">
         <select id="statusFilter">
@@ -323,6 +338,7 @@
           <option value="disabled">Disabled</option>
         </select>
       </div>
+      <button type="button" class="btn primary sm" id="openCreateUserBtn">+ Add User</button>
     </div>
     <div id="usersTable" class="table-wrap"></div>
   </section>
@@ -351,11 +367,12 @@
           </div>
         </div>
         <div class="field">
-          <label for="newRole">Role</label>
-          <select id="newRole" style="width:100%">
-            <option value="user">User (Restricted)</option>
-            <option value="admin">Admin (Full Control)</option>
-          </select>
+          <label>Role</label>
+          <input id="newRole" type="hidden" value="user">
+          <div class="role-seg" id="roleSeg" role="radiogroup" aria-label="Role">
+            <button type="button" class="role-opt on" data-role="user">User (Restricted)</button>
+            <button type="button" class="role-opt" data-role="admin">Admin (Full)</button>
+          </div>
         </div>
         <div class="field">
           <label for="newSessionLimit">Max Concurrent Logins</label>
@@ -687,7 +704,7 @@
   };
 
   function iconBtn({ act, user, tip, icon, cls = '', extra = '', disabled = false }) {
-    return `<button type="button" class="btn icon-btn ${cls}" data-act="${esc(act)}" data-user="${esc(user)}" ${extra} data-tip="${esc(tip)}" title="${esc(tip)}" aria-label="${esc(tip)}" ${disabled ? 'disabled' : ''}>${ICONS[icon]}</button>`;
+    return `<button type="button" class="btn icon-btn ${cls}" data-act="${esc(act)}" data-user="${esc(user)}" ${extra} data-tip="${esc(tip)}" title="${esc(tip)}" aria-label="${esc(tip)}" ${disabled ? 'disabled' : ''}>${ICONS[icon]}<span class="btn-lbl">${esc(tip)}</span></button>`;
   }
 
   function renderPending() {
@@ -846,12 +863,20 @@
     renderAllUsers();
   }
 
-  newRoleEl.addEventListener('change', () => {
-    const isAdmin = newRoleEl.value === 'admin';
+  function setCreateRole(roleVal) {
+    const val = roleVal === 'admin' ? 'admin' : 'user';
+    newRoleEl.value = val;
+    document.querySelectorAll('#roleSeg .role-opt').forEach(b => b.classList.toggle('on', b.dataset.role === val));
+    const isAdmin = val === 'admin';
     createModulesWrap.hidden = isAdmin;
     newFaceReqEl.checked = !isAdmin;
     newAllowDlEl.checked = isAdmin;
     document.getElementById('newSessionLimit').value = isAdmin ? 5 : 1;
+  }
+
+  document.getElementById('roleSeg').addEventListener('click', e => {
+    const b = e.target.closest('.role-opt[data-role]');
+    if (b) setCreateRole(b.dataset.role);
   });
 
   document.getElementById('createAllMods').addEventListener('click', () => {
@@ -869,9 +894,7 @@
   document.getElementById('openCreateUserBtn').addEventListener('click', () => {
     createErr.hidden = true;
     document.getElementById('createForm').reset();
-    createModulesWrap.hidden = false;
-    newFaceReqEl.checked = true;
-    newAllowDlEl.checked = false;
+    setCreateRole('user');
     renderModuleCheckboxes(createModulesGrid, modules.map(m => m.id));
     const pwEl = document.getElementById('newPass');
     pwEl.type = 'password';
