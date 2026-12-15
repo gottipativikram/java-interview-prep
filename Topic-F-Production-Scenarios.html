@@ -199,10 +199,16 @@ dialog#player::backdrop{background:rgba(5,12,20,.72)}
   #userProfileBtn span:last-child{overflow:hidden;text-overflow:ellipsis}
   #profWrap{position:static!important}
   #userProfileMenu{right:10px!important;left:auto!important;top:calc(100% + 4px)!important;width:min(280px,calc(100vw - 20px))!important}
-  .toolbar{gap:5px}
-  .seg button{font-size:12px;padding:4px 8px}
-  .toolbar select{font-size:12px;height:30px;padding:0 6px}
-  .toolbar .btn.ghost{font-size:12px;padding:4px 8px;height:30px}
+  .toolbar{gap:4px}
+  .seg{padding:2px;border-radius:8px;flex:none}
+  .seg button{font-size:11.5px;padding:4px 6px;white-space:nowrap}
+  .toolbar select{font-size:11.5px;height:28px;padding:0 2px 0 6px;flex:1 1 82px;min-width:0;max-width:125px}
+  .toolbar .btn.ghost{font-size:11.5px;padding:4px 7px;height:28px;white-space:nowrap;flex:none}
+}
+@media (max-width:390px){
+  .seg button{font-size:11px;padding:3px 5px}
+  .toolbar select{font-size:11px;padding:0 2px 0 4px}
+  .toolbar .btn.ghost{font-size:11px;padding:3px 5px}
   main{padding:10px 12px 56px}
   .q-h{padding:10px 11px;gap:8px}
   .qt{font-size:14.5px;line-height:1.4}
