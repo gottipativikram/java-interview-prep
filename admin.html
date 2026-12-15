@@ -173,7 +173,17 @@
   .btn.icon-btn { position: relative; width: 34px; height: 34px; padding: 0; justify-content: center; border-radius: 8px; flex: none; }
   .btn.icon-btn svg { width: 15px; height: 15px; display: block; pointer-events: none; flex: none; }
   .btn.icon-btn .btn-lbl { display: none; }
-  .m-badges { display: none; }
+  .m-badges, .m-details-btn { display: none; }
+  .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .detail-tile { padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); min-width: 0; }
+  .detail-tile .k { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 2px; }
+  .detail-tile .v { font-size: 13px; font-weight: 600; word-break: break-word; }
+  .detail-tile.full { grid-column: 1 / -1; }
+  #userDetailsModal .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  #userDetailsModal .actions:has(> :nth-child(odd):last-child) > :first-child { grid-column: 1 / -1; }
+  #userDetailsModal .btn.icon-btn { width: 100%; height: 36px; padding: 0 12px; gap: 7px; justify-content: center; font-size: 12.5px; font-weight: 600; }
+  #userDetailsModal .btn.icon-btn .btn-lbl { display: inline; }
+  #userDetailsModal .btn.icon-btn[data-tip]:hover::after { display: none; }
   .m-user-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .m-av {
     width: 36px; height: 36px; border-radius: 10px; object-fit: cover; flex: none;
@@ -288,40 +298,21 @@
     .table-wrap table, .table-wrap tbody, .table-wrap tr, .table-wrap td { display: block; width: 100%; }
     .table-wrap thead { display: none; }
     .table-wrap tbody tr {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
-      border: 1px solid var(--line); border-radius: 14px; padding: 13px; margin-bottom: 12px;
-      background: var(--bg);
+      display: block; border: 1px solid var(--line); border-radius: 12px;
+      padding: 11px 12px; margin-bottom: 9px; background: var(--bg);
     }
-    .table-wrap td {
-      display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left;
-      border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--surface);
-      font-size: 13px; min-width: 0;
-    }
-    .table-wrap td::before {
-      content: attr(data-label); font-size: 10.5px; font-weight: 700; text-transform: uppercase;
-      letter-spacing: .05em; color: var(--muted); flex: none; text-align: left;
-    }
+    .table-wrap td:not(.c-user) { display: none; }
     .table-wrap td.c-user {
-      grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between;
-      gap: 10px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
-      background: transparent; padding: 0 0 10px; margin-bottom: 2px;
+      display: flex; flex-direction: row; align-items: center; justify-content: space-between;
+      gap: 10px; border: 0; padding: 0; background: transparent;
     }
-    .table-wrap td.c-user::before,
-    .table-wrap td.c-acts::before { display: none; }
-    .m-badges { display: flex; align-items: center; gap: 5px; flex: none; }
-    .table-wrap td.c-role,
-    .table-wrap td.c-status { display: none; }
-    .table-wrap td.c-face {
-      grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px;
+    .m-badges { display: flex; align-items: center; gap: 5px; margin-top: 4px; flex-wrap: wrap; }
+    .m-details-btn {
+      display: inline-flex; width: 36px; height: 36px; padding: 0; align-items: center; justify-content: center;
+      border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--brand); flex: none;
     }
-    .table-wrap .face-cell { justify-content: flex-end; text-align: right; }
-    .table-wrap td.c-acts {
-      grid-column: 1 / -1; border: 0; background: transparent; padding: 4px 0 0; gap: 0;
-    }
-    .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; width: 100%; }
-    .actions:has(> :nth-child(odd):last-child) > :first-child { grid-column: 1 / -1; }
-    .btn.icon-btn { width: 100%; height: 35px; padding: 0 10px; gap: 6px; justify-content: center; font-size: 12px; font-weight: 600; }
-    .btn.icon-btn .btn-lbl { display: inline; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .m-details-btn svg { width: 17px; height: 17px; display: block; pointer-events: none; }
+    .c-created-desktop { display: none; }
   }
   @media (max-width: 560px) {
     .wrap { padding: 14px 12px 44px; }
@@ -531,6 +522,16 @@
   <div class="dlg-body">
     <div id="faceModalBody" class="face-compare"></div>
   </div>
+</dialog>
+
+<dialog id="userDetailsModal" style="width:min(520px, 94vw)">
+  <div class="dlg-head">
+    <h3 id="userDetailsTitle">User Details</h3>
+    <button type="button" class="dlg-close" id="userDetailsClose" aria-label="Close" title="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+  <div class="dlg-body" id="userDetailsBody"></div>
 </dialog>
 
 <dialog id="confirmModal" style="width:min(440px, 94vw)">
@@ -750,10 +751,38 @@
     user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
     key: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>',
     trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
   };
 
   function iconBtn({ act, user, tip, icon, cls = '', extra = '', disabled = false }) {
     return `<button type="button" class="btn icon-btn ${cls}" data-act="${esc(act)}" data-user="${esc(user)}" ${extra} data-tip="${esc(tip)}" title="${esc(tip)}" aria-label="${esc(tip)}" ${disabled ? 'disabled' : ''}>${ICONS[icon]}<span class="btn-lbl">${esc(tip)}</span></button>`;
+  }
+
+  function buildUserActionsHtml(u, isSelf) {
+    if (u.status === 'pending') {
+      return `
+        ${iconBtn({ act: 'approve-modal', user: u.username, tip: 'Configure & Approve', icon: 'edit', cls: 'primary' })}
+        ${iconBtn({ act: 'approve', user: u.username, tip: 'Quick Approve (All)', icon: 'approve', cls: 'ok' })}
+        ${iconBtn({ act: 'disable', user: u.username, tip: 'Reject', icon: 'disable', cls: 'danger' })}
+      `;
+    }
+    return `
+      ${iconBtn({ act: 'edit-access', user: u.username, tip: 'Edit Access', icon: 'edit', cls: 'primary' })}
+      ${u.status !== 'approved' ? iconBtn({ act: 'approve', user: u.username, tip: 'Approve', icon: 'approve', cls: 'ok' }) : ''}
+      ${u.status !== 'disabled' ? iconBtn({ act: 'disable', user: u.username, tip: 'Disable', icon: 'disable', cls: 'danger', disabled: isSelf }) : ''}
+      ${u.faceEnrolled ? iconBtn({ act: 'clear-face', user: u.username, tip: 'Reset Face', icon: 'face' }) : ''}
+      ${(u.activeSessionsCount || 0) > 0 ? iconBtn({ act: 'clear-sessions', user: u.username, tip: 'Force Logout', icon: 'logout' }) : ''}
+      ${iconBtn({
+        act: 'set-role',
+        user: u.username,
+        tip: u.role === 'admin' ? 'Make User' : 'Make Admin',
+        icon: u.role === 'admin' ? 'user' : 'shield',
+        extra: `data-role="${u.role === 'admin' ? 'user' : 'admin'}"`,
+        disabled: isSelf,
+      })}
+      ${iconBtn({ act: 'reset-password', user: u.username, tip: 'Reset Password', icon: 'key' })}
+      ${iconBtn({ act: 'delete', user: u.username, tip: 'Delete', icon: 'trash', cls: 'danger', disabled: isSelf })}
+    `;
   }
 
   function renderPending() {
@@ -773,17 +802,19 @@
             return `
             <tr>
               <td class="c-user" data-label="Username">
-                <div class="m-user-left">${pAv}<div><strong>${esc(u.username)}</strong></div></div>
-                <span class="m-badges"><span class="badge pending">pending</span></span>
+                <div class="m-user-left">
+                  ${pAv}
+                  <div>
+                    <strong>${esc(u.username)}</strong>
+                    <div class="m-badges"><span class="badge pending">pending</span></div>
+                  </div>
+                </div>
+                <button type="button" class="m-details-btn" data-act="user-details" data-user="${esc(u.username)}" title="View full details & actions" aria-label="View details of ${esc(u.username)}">${ICONS.info}</button>
               </td>
               <td class="c-face" data-label="Enrolled Face">${renderFaceCell(u)}</td>
-              <td class="c-req" data-label="Requested" style="grid-column:1 / -1"><span>${esc(fmtDate(u.createdAt))}</span></td>
+              <td class="c-req" data-label="Requested"><span>${esc(fmtDate(u.createdAt))}</span></td>
               <td class="c-acts" data-label="Actions">
-                <div class="actions">
-                  ${iconBtn({ act: 'approve-modal', user: u.username, tip: 'Configure & Approve', icon: 'edit', cls: 'primary' })}
-                  ${iconBtn({ act: 'approve', user: u.username, tip: 'Quick Approve (All)', icon: 'approve', cls: 'ok' })}
-                  ${iconBtn({ act: 'disable', user: u.username, tip: 'Reject', icon: 'disable', cls: 'danger' })}
-                </div>
+                <div class="actions">${buildUserActionsHtml(u, false)}</div>
               </td>
             </tr>`;
           }).join('')}
@@ -825,13 +856,14 @@
                     ${uAv}
                     <div style="min-width:0">
                       <div><strong>${esc(u.username)}</strong>${isSelf ? ' <span class="sub">(you)</span>' : ''}</div>
-                      <div class="sub">${esc(fmtDate(u.createdAt))}</div>
+                      <div class="sub c-created-desktop">${esc(fmtDate(u.createdAt))}</div>
+                      <div class="m-badges">
+                        <span class="badge ${esc(u.role)}">${esc(u.role)}</span>
+                        <span class="badge ${esc(u.status)}">${esc(u.status)}</span>
+                      </div>
                     </div>
                   </div>
-                  <span class="m-badges">
-                    <span class="badge ${esc(u.role)}">${esc(u.role)}</span>
-                    <span class="badge ${esc(u.status)}">${esc(u.status)}</span>
-                  </span>
+                  <button type="button" class="m-details-btn" data-act="user-details" data-user="${esc(u.username)}" title="View full details & actions" aria-label="View details of ${esc(u.username)}">${ICONS.info}</button>
                 </td>
                 <td class="c-face" data-label="Face">${renderFaceCell(u)}</td>
                 <td class="c-role" data-label="Role"><span class="badge ${esc(u.role)}">${esc(u.role)}</span></td>
@@ -840,21 +872,8 @@
                 <td class="c-mods" data-label="Modules"><div><strong>${esc(formatModulesSummary(u))}</strong><div class="sub">Downloads: ${u.allowDownloads ? 'Allowed' : 'Blocked'}</div></div></td>
                 <td class="c-acts" data-label="Actions">
                   <div class="actions">
-                    ${iconBtn({ act: 'edit-access', user: u.username, tip: 'Edit Access', icon: 'edit', cls: 'primary' })}
-                    ${u.status !== 'approved' ? iconBtn({ act: 'approve', user: u.username, tip: 'Approve', icon: 'approve', cls: 'ok' }) : ''}
-                    ${u.status !== 'disabled' ? iconBtn({ act: 'disable', user: u.username, tip: 'Disable', icon: 'disable', cls: 'danger', disabled: isSelf }) : ''}
-                    ${u.faceEnrolled ? iconBtn({ act: 'clear-face', user: u.username, tip: 'Reset Face', icon: 'face' }) : ''}
-                    ${(u.activeSessionsCount || 0) > 0 ? iconBtn({ act: 'clear-sessions', user: u.username, tip: 'Force Logout', icon: 'logout' }) : ''}
-                    ${iconBtn({
-                      act: 'set-role',
-                      user: u.username,
-                      tip: u.role === 'admin' ? 'Make User' : 'Make Admin',
-                      icon: u.role === 'admin' ? 'user' : 'shield',
-                      extra: `data-role="${u.role === 'admin' ? 'user' : 'admin'}"`,
-                      disabled: isSelf,
-                    })}
-                    ${iconBtn({ act: 'reset-password', user: u.username, tip: 'Reset Password', icon: 'key' })}
-                    ${iconBtn({ act: 'delete', user: u.username, tip: 'Delete', icon: 'trash', cls: 'danger', disabled: isSelf })}
+                    ${iconBtn({ act: 'user-details', user: u.username, tip: 'Details', icon: 'info' })}
+                    ${buildUserActionsHtml(u, isSelf)}
                   </div>
                 </td>
               </tr>`;
@@ -995,6 +1014,32 @@
   document.getElementById('modalCancel').addEventListener('click', () => accessModal.close());
   const faceModal = document.getElementById('faceModal');
   document.getElementById('faceModalClose').addEventListener('click', () => faceModal.close());
+  const userDetailsModal = document.getElementById('userDetailsModal');
+  document.getElementById('userDetailsClose').addEventListener('click', () => userDetailsModal.close());
+
+  function openUserDetails(u) {
+    const isSelf = currentUser && u.username === currentUser.username;
+    document.getElementById('userDetailsTitle').textContent = u.username + (isSelf ? ' (you)' : '');
+    const faceHtml = renderFaceCardsHtml(u);
+    const faceStatus = u.faceEnrolled
+      ? (u.faceRequired ? 'Added · Required' : 'Added · Optional')
+      : (u.faceRequired ? 'Pending enroll' : 'Not added');
+    document.getElementById('userDetailsBody').innerHTML = `
+      ${faceHtml ? `<div class="face-compare" style="margin:0 0 14px">${faceHtml}</div>` : ''}
+      <div class="detail-grid">
+        <div class="detail-tile"><div class="k">Role</div><div class="v"><span class="badge ${esc(u.role)}">${esc(u.role)}</span></div></div>
+        <div class="detail-tile"><div class="k">Status</div><div class="v"><span class="badge ${esc(u.status)}">${esc(u.status)}</span></div></div>
+        <div class="detail-tile"><div class="k">Active Sessions</div><div class="v">${u.activeSessionsCount || 0} / ${u.sessionLimit || 1} (1h TTL)</div></div>
+        <div class="detail-tile"><div class="k">Downloads</div><div class="v">${(u.role === 'admin' || u.allowDownloads) ? 'Allowed' : 'Blocked'}</div></div>
+        <div class="detail-tile"><div class="k">Face Verification</div><div class="v">${esc(faceStatus)}</div></div>
+        <div class="detail-tile"><div class="k">Last Login</div><div class="v">${esc(fmtDate(u.lastLoginAt))}</div></div>
+        <div class="detail-tile full"><div class="k">Allowed Modules</div><div class="v">${esc(formatModulesSummary(u))}</div></div>
+        <div class="detail-tile full"><div class="k">Created</div><div class="v">${esc(fmtDate(u.createdAt))}</div></div>
+      </div>
+      <div class="actions">${buildUserActionsHtml(u, isSelf)}</div>
+    `;
+    userDetailsModal.showModal();
+  }
 
   const confirmModal = document.getElementById('confirmModal');
   function openConfirm({ title, message, okText = 'Confirm', okClass = 'danger' }) {
@@ -1094,6 +1139,12 @@
     const action = btn.dataset.act;
     const username = btn.dataset.user;
     const target = users.find(u => u.username === username);
+
+    if (action === 'user-details' && target) {
+      openUserDetails(target);
+      return;
+    }
+    if (userDetailsModal.open) userDetailsModal.close();
 
     if (action === 'view-face' && target) {
       const html = renderFaceCardsHtml(target);
