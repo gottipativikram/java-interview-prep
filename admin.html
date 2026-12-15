@@ -34,7 +34,7 @@
   [hidden] { display: none !important; }
   html, body { overflow-x: clip; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--f-body); }
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 24px 16px 60px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 16px 60px; }
   header.top {
     position: sticky; top: 0; z-index: 30; min-height: 64px;
     display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
@@ -144,7 +144,7 @@
     top: calc(100% + 6px);
   }
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { text-align: left; padding: 13px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
   th { font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); padding: 10px; }
   tbody tr { transition: background .15s ease; }
   tbody tr:hover td { background: rgba(127, 178, 229, 0.045); }
@@ -163,14 +163,15 @@
   .badge.user { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
   .face-cell { display: flex; align-items: center; gap: 8px; }
   .face-thumb-btn { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 9px; line-height: 0; }
-  .face-thumb { width: 40px; height: 40px; border-radius: 9px; object-fit: cover; border: 2px solid var(--ok); background: var(--bg); flex: none; transition: transform .15s ease; }
+  .face-thumb { width: 34px; height: 34px; border-radius: 9px; object-fit: cover; border: 2px solid var(--ok); background: var(--bg); flex: none; transition: transform .15s ease; }
   .face-thumb-btn:hover .face-thumb { transform: scale(1.08); }
   .face-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; margin: 10px 0 4px; }
   .face-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--bg); text-align: center; }
   .face-card img { width: 150px; height: 150px; object-fit: cover; border-radius: 12px; border: 2px solid var(--line); display: block; margin: 0 auto 8px; }
   .face-card .lbl { font-size: 12px; font-weight: 600; color: var(--muted); }
-  .actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .btn.icon-btn { position: relative; width: 34px; height: 34px; padding: 0; justify-content: center; border-radius: 8px; flex: none; }
+  .actions { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .table-wrap .actions { flex-wrap: nowrap; }
+  .btn.icon-btn { position: relative; width: 32px; height: 32px; padding: 0; justify-content: center; border-radius: 8px; flex: none; }
   .btn.icon-btn svg { width: 15px; height: 15px; display: block; pointer-events: none; flex: none; }
   .btn.icon-btn .btn-lbl { display: none; }
   .m-badges, .m-details-btn { display: none; }
@@ -680,9 +681,9 @@
       ? `<button type="button" class="face-thumb-btn" data-act="view-face" data-user="${esc(u.username)}" title="Click to view face photo" aria-label="View face photo of ${esc(u.username)}"><img class="face-thumb" src="${esc(photo)}" alt="Face of ${esc(u.username)}"></button>`
       : '';
     const status = u.faceEnrolled
-      ? (u.faceRequired ? 'Added · Required' : 'Added · Optional')
-      : (u.faceRequired ? 'Pending enroll' : 'Not added');
-    return `<div class="face-cell">${imgHtml}<div><div>${esc(status)}</div>${u.lastLoginAt ? `<div class="sub">Last: ${esc(fmtDate(u.lastLoginAt))}</div>` : ''}</div></div>`;
+      ? (u.faceRequired ? 'Added · Req' : 'Added')
+      : (u.faceRequired ? 'Pending' : 'Not added');
+    return `<div class="face-cell">${imgHtml}<span>${esc(status)}</span></div>`;
   }
 
   async function apiUsers(method = 'GET', body = null) {
@@ -822,6 +823,14 @@
       </table>`;
   }
 
+  function formatModulesShort(user) {
+    if (user.role === 'admin') return 'All (Admin)';
+    const list = user.allowedModules || [];
+    if (!list.length) return 'None (0)';
+    if (list.length === modules.length) return `All (${list.length})`;
+    return `${list.length} / ${modules.length}`;
+  }
+
   function renderAllUsers() {
     const q = searchEl.value.trim().toLowerCase();
     const st = statusFilter.value;
@@ -856,7 +865,6 @@
                     ${uAv}
                     <div style="min-width:0">
                       <div><strong>${esc(u.username)}</strong>${isSelf ? ' <span class="sub">(you)</span>' : ''}</div>
-                      <div class="sub c-created-desktop">${esc(fmtDate(u.createdAt))}</div>
                       <div class="m-badges">
                         <span class="badge ${esc(u.role)}">${esc(u.role)}</span>
                         <span class="badge ${esc(u.status)}">${esc(u.status)}</span>
@@ -868,8 +876,8 @@
                 <td class="c-face" data-label="Face">${renderFaceCell(u)}</td>
                 <td class="c-role" data-label="Role"><span class="badge ${esc(u.role)}">${esc(u.role)}</span></td>
                 <td class="c-status" data-label="Status"><span class="badge ${esc(u.status)}">${esc(u.status)}</span></td>
-                <td class="c-sess" data-label="Sessions"><span><strong>${u.activeSessionsCount || 0}</strong> / ${u.sessionLimit || 1}</span></td>
-                <td class="c-mods" data-label="Modules"><div><strong>${esc(formatModulesSummary(u))}</strong><div class="sub">Downloads: ${u.allowDownloads ? 'Allowed' : 'Blocked'}</div></div></td>
+                <td class="c-sess" data-label="Sessions"><strong>${u.activeSessionsCount || 0}</strong> / ${u.sessionLimit || 1}</td>
+                <td class="c-mods" data-label="Modules"><strong>${esc(formatModulesShort(u))}</strong></td>
                 <td class="c-acts" data-label="Actions">
                   <div class="actions">
                     ${iconBtn({ act: 'user-details', user: u.username, tip: 'Details', icon: 'info' })}
