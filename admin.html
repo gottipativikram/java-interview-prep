@@ -174,7 +174,7 @@
   .btn.icon-btn { position: relative; width: 32px; height: 32px; padding: 0; justify-content: center; border-radius: 8px; flex: none; }
   .btn.icon-btn svg { width: 15px; height: 15px; display: block; pointer-events: none; flex: none; }
   .btn.icon-btn .btn-lbl { display: none; }
-  .m-badges, .m-details-btn { display: none; }
+  .m-badges, .m-card-acts { display: none; }
   .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
   .detail-tile { padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); min-width: 0; }
   .detail-tile .k { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 2px; }
@@ -300,19 +300,30 @@
     .table-wrap thead { display: none; }
     .table-wrap tbody tr {
       display: block; border: 1px solid var(--line); border-radius: 12px;
-      padding: 11px 12px; margin-bottom: 9px; background: var(--bg);
+      padding: 9px 10px; margin-bottom: 8px; background: var(--bg);
     }
     .table-wrap td:not(.c-user) { display: none; }
     .table-wrap td.c-user {
       display: flex; flex-direction: row; align-items: center; justify-content: space-between;
-      gap: 10px; border: 0; padding: 0; background: transparent;
+      gap: 8px; border: 0; padding: 0; background: transparent;
     }
-    .m-badges { display: flex; align-items: center; gap: 5px; margin-top: 4px; flex-wrap: wrap; }
-    .m-details-btn {
-      display: inline-flex; width: 36px; height: 36px; padding: 0; align-items: center; justify-content: center;
-      border-radius: 9px; border: 1px solid var(--line); background: var(--surface); color: var(--brand); flex: none;
+    .m-user-left { gap: 8px; flex: 1; min-width: 0; }
+    .m-av { width: 30px; height: 30px; border-radius: 8px; font-size: 12.5px; }
+    .m-user-meta { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+    .m-uname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; font-size: 13.5px; }
+    .m-uname .c-you { display: none; }
+    .m-badges { display: flex; align-items: center; gap: 4px; flex: none; margin-top: 0; }
+    .m-badges .badge { min-width: 0; height: 21px; padding: 0 7px; font-size: 10.5px; }
+    .m-card-acts { display: flex; align-items: center; gap: 5px; flex: none; }
+    .m-act-btn {
+      display: inline-flex; width: 32px; height: 32px; padding: 0; align-items: center; justify-content: center;
+      border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--brand); flex: none; cursor: pointer;
     }
-    .m-details-btn svg { width: 17px; height: 17px; display: block; pointer-events: none; }
+    .m-act-btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .m-act-btn.ok { background: var(--ok-soft); border-color: transparent; color: var(--ok); }
+    :root[data-theme="dark"] .m-act-btn.primary { color: #0e141b; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .m-act-btn.primary { color: #0e141b; } }
+    .m-act-btn svg { width: 15px; height: 15px; display: block; pointer-events: none; }
     .c-created-desktop { display: none; }
   }
   @media (max-width: 560px) {
@@ -805,12 +816,15 @@
               <td class="c-user" data-label="Username">
                 <div class="m-user-left">
                   ${pAv}
-                  <div>
-                    <strong>${esc(u.username)}</strong>
+                  <div class="m-user-meta">
+                    <div class="m-uname"><strong>${esc(u.username)}</strong></div>
                     <div class="m-badges"><span class="badge pending">pending</span></div>
                   </div>
                 </div>
-                <button type="button" class="m-details-btn" data-act="user-details" data-user="${esc(u.username)}" title="View full details & actions" aria-label="View details of ${esc(u.username)}">${ICONS.info}</button>
+                <div class="m-card-acts">
+                  <button type="button" class="m-act-btn ok" data-act="approve" data-user="${esc(u.username)}" title="Quick Approve" aria-label="Quick approve ${esc(u.username)}">${ICONS.approve}</button>
+                  <button type="button" class="m-act-btn" data-act="user-details" data-user="${esc(u.username)}" title="View full details & actions" aria-label="View details of ${esc(u.username)}">${ICONS.info}</button>
+                </div>
               </td>
               <td class="c-face" data-label="Enrolled Face">${renderFaceCell(u)}</td>
               <td class="c-req" data-label="Requested"><span>${esc(fmtDate(u.createdAt))}</span></td>
@@ -863,15 +877,18 @@
                 <td class="c-user" data-label="Username">
                   <div class="m-user-left">
                     ${uAv}
-                    <div style="min-width:0">
-                      <div><strong>${esc(u.username)}</strong>${isSelf ? ' <span class="sub">(you)</span>' : ''}</div>
+                    <div class="m-user-meta">
+                      <div class="m-uname"><strong>${esc(u.username)}</strong>${isSelf ? ' <span class="sub c-you">(you)</span>' : ''}</div>
                       <div class="m-badges">
                         <span class="badge ${esc(u.role)}">${esc(u.role)}</span>
                         <span class="badge ${esc(u.status)}">${esc(u.status)}</span>
                       </div>
                     </div>
                   </div>
-                  <button type="button" class="m-details-btn" data-act="user-details" data-user="${esc(u.username)}" title="View full details & actions" aria-label="View details of ${esc(u.username)}">${ICONS.info}</button>
+                  <div class="m-card-acts">
+                    <button type="button" class="m-act-btn primary" data-act="edit-access" data-user="${esc(u.username)}" title="Edit Access" aria-label="Edit access for ${esc(u.username)}">${ICONS.edit}</button>
+                    <button type="button" class="m-act-btn" data-act="user-details" data-user="${esc(u.username)}" title="View full details & actions" aria-label="View details of ${esc(u.username)}">${ICONS.info}</button>
+                  </div>
                 </td>
                 <td class="c-face" data-label="Face">${renderFaceCell(u)}</td>
                 <td class="c-role" data-label="Role"><span class="badge ${esc(u.role)}">${esc(u.role)}</span></td>
