@@ -87,11 +87,11 @@
   .profile-meta strong { color: var(--ink); }
   #userProfileMenu { max-width: calc(100vw - 24px); }
   @media (max-width: 720px) {
-    header.top { position: relative; min-height: 0; padding: 10px 12px; gap: 8px; }
-    .brand { flex: 1 1 100%; }
-    .brand b { white-space: normal; font-size: 14.5px; line-height: 1.25; }
+    header.top { position: relative; min-height: 54px; flex-wrap: nowrap; padding: 8px 12px; gap: 8px; }
+    .brand { flex: 1; min-width: 0; }
+    .brand b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14.5px; line-height: 1.25; }
     .brand small { display: none; }
-    .nav { margin-left: 0; width: 100%; justify-content: flex-start; gap: 6px; }
+    .nav { margin-left: auto; width: auto; flex-wrap: nowrap; justify-content: flex-end; gap: 6px; flex: none; }
     .btn { padding: 6px 10px; font-size: 12.5px; }
     .btn.icon { width: 34px; height: 34px; font-size: 15px; }
     #profWrap { position: static !important; }
@@ -117,14 +117,12 @@
     </div>
   </div>
   <div class="nav">
-    <button class="btn icon" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle dark/light mode">◐</button>
+    <button class="btn icon" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle dark/light mode" hidden>◐</button>
     <a class="btn" id="guideBtn" href="/index.html" hidden>Study Guide</a>
-    <a class="btn" id="adminBtn" href="/admin.html" hidden>Admin</a>
     <div id="profWrap" style="position:relative;flex:none">
-      <button class="btn" id="userProfileBtn" type="button" style="display:inline-flex;align-items:center;gap:8px;padding:5px 11px 5px 6px" hidden></button>
+      <button class="btn" id="userProfileBtn" type="button" style="display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 5px" hidden></button>
       <div id="userProfileMenu" style="position:absolute;right:0;top:calc(100% + 8px);width:265px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 14px 36px rgba(0,0,0,.22);z-index:9999;font-size:13px;line-height:1.5" hidden></div>
     </div>
-    <a class="btn" href="/api/logout">Log out</a>
   </div>
 </header>
 <div class="wrap">
@@ -191,6 +189,7 @@
         : fbLg;
       profBtn.innerHTML = hdrAvatar + `<span style="white-space:nowrap">${esc(user.username)}</span>`;
       profBtn.hidden = false;
+      const isDarkNow = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
       profMenu.innerHTML = `
         <div style="display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px">
           ${menuAvatar}
@@ -203,7 +202,20 @@
           <div>Face lock: <b>${user.faceEnrolled ? 'Verified' : (user.faceRequired ? 'Required' : 'Optional')}</b></div>
           <div>Downloads: <b>${(user.role === 'admin' || user.allowDownloads) ? 'Allowed' : 'Restricted'}</b></div>
           <div>Session left: <b id="userProfileTimer">—</b></div>
+        </div>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:6px">
+          <button type="button" id="profileThemeBtn" class="btn" style="width:100%;justify-content:center">${isDarkNow() ? '☀ Light Mode' : '◐ Dark Mode'}</button>
+          ${user.role === 'admin' ? '<a href="/admin.html" class="btn" style="width:100%;justify-content:center;text-decoration:none">Admin Panel</a>' : ''}
+          <a href="/api/logout" class="btn" style="width:100%;justify-content:center;text-decoration:none;color:var(--danger);border-color:var(--danger-soft)">Log out</a>
         </div>`;
+      const pThemeBtn = document.getElementById('profileThemeBtn');
+      if (pThemeBtn) {
+        pThemeBtn.onclick = e => {
+          e.stopPropagation();
+          document.getElementById('themeBtn').click();
+          pThemeBtn.textContent = isDarkNow() ? '☀ Light Mode' : '◐ Dark Mode';
+        };
+      }
       profBtn.onclick = e => { e.stopPropagation(); profMenu.hidden = !profMenu.hidden; };
       document.addEventListener('click', e => { if (!profWrap.contains(e.target)) profMenu.hidden = true; });
       if (user.role === 'admin' || allowed.has('FULL')) {
@@ -252,9 +264,7 @@
         setTimeout(() => location.replace('/login.html?reason=session_expired'), Math.min(ms + 1000, 2147483647));
       }
       let restrictCleanup = null;
-      if (user.role === 'admin') {
-        document.getElementById('adminBtn').hidden = false;
-      } else {
+      if (user.role !== 'admin') {
         const st = document.createElement('style');
         st.id = 'jipProtectStyle';
         st.textContent = 'body{-webkit-user-select:none;user-select:none}@media print{body{display:none!important}}';

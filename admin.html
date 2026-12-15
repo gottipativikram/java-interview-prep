@@ -232,11 +232,12 @@
     .btn.icon-btn[data-tip]:hover::after { display: none; }
   }
   @media (max-width: 720px) {
-    header.top { position: relative; min-height: 0; padding: 10px 12px; gap: 8px; }
-    .brand { flex: 1 1 100%; }
-    .brand b { white-space: normal; font-size: 14.5px; line-height: 1.25; }
+    header.top { position: relative; min-height: 54px; flex-wrap: nowrap; padding: 8px 12px; gap: 6px; }
+    .brand { flex: 1; min-width: 0; }
+    .brand b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14.5px; line-height: 1.25; }
     .brand small { display: none; }
-    .nav { margin-left: 0; width: 100%; justify-content: flex-start; gap: 6px; }
+    .nav { margin-left: auto; width: auto; flex-wrap: nowrap; justify-content: flex-end; gap: 5px; flex: none; }
+    .nav .nav-guide-sm { display: none; }
     .btn { padding: 6px 10px; font-size: 12.5px; }
     .btn.icon { width: 34px; height: 34px; font-size: 15px; }
     #profWrap { position: static !important; }
@@ -281,15 +282,14 @@
     </div>
   </div>
   <div class="nav">
-    <button class="btn icon" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle dark/light mode">◐</button>
-    <a class="btn" href="/index.html">Study Guide</a>
+    <button class="btn icon" id="themeBtn" type="button" aria-label="Toggle dark mode" title="Toggle dark/light mode" hidden>◐</button>
+    <a class="btn nav-guide-sm" href="/index.html">Study Guide</a>
     <a class="btn" href="/modules.html">Modules</a>
-    <button type="button" class="btn" id="refreshBtn">Refresh</button>
+    <button type="button" class="btn" id="refreshBtn" title="Refresh users">↻</button>
     <div id="profWrap" style="position:relative;flex:none">
-      <button class="btn" id="userProfileBtn" type="button" style="display:inline-flex;align-items:center;gap:8px;padding:5px 11px 5px 6px" hidden></button>
+      <button class="btn" id="userProfileBtn" type="button" style="display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 5px" hidden></button>
       <div id="userProfileMenu" style="position:absolute;right:0;top:calc(100% + 8px);width:265px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 14px 36px rgba(0,0,0,.22);z-index:9999;font-size:13px;line-height:1.5" hidden></div>
     </div>
-    <a class="btn" href="/api/logout">Log out</a>
   </div>
 </header>
 <div class="wrap">
@@ -761,6 +761,7 @@
       : fbLg;
     profBtn.innerHTML = hdrAv + `<span style="white-space:nowrap">${esc(currentUser.username)}</span>`;
     profBtn.hidden = false;
+    const isDarkNow = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
     profMenu.innerHTML = `
       <div style="display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px">
         ${menuAv}
@@ -774,9 +775,22 @@
         <div>Downloads: <b>Allowed</b></div>
         <div>Session left: <b id="userProfileTimer">—</b></div>
       </div>
-      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:flex;gap:8px">
-        <a href="/modules.html" class="btn" style="flex:1;justify-content:center;text-decoration:none">My Modules</a>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:6px">
+        <button type="button" id="profileThemeBtn" class="btn" style="width:100%;justify-content:center">${isDarkNow() ? '☀ Light Mode' : '◐ Dark Mode'}</button>
+        <div style="display:flex;gap:6px">
+          <a href="/index.html" class="btn" style="flex:1;justify-content:center;text-decoration:none">Study Guide</a>
+          <a href="/modules.html" class="btn" style="flex:1;justify-content:center;text-decoration:none">My Modules</a>
+        </div>
+        <a href="/api/logout" class="btn" style="width:100%;justify-content:center;text-decoration:none;color:var(--danger);border-color:var(--danger-soft)">Log out</a>
       </div>`;
+    const pThemeBtn = document.getElementById('profileThemeBtn');
+    if (pThemeBtn) {
+      pThemeBtn.onclick = e => {
+        e.stopPropagation();
+        document.getElementById('themeBtn').click();
+        pThemeBtn.textContent = isDarkNow() ? '☀ Light Mode' : '◐ Dark Mode';
+      };
+    }
     if (!profBtn.dataset.bound) {
       profBtn.dataset.bound = '1';
       profBtn.onclick = e => { e.stopPropagation(); profMenu.hidden = !profMenu.hidden; };

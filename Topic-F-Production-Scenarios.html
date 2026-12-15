@@ -180,7 +180,7 @@ dialog#player::backdrop{background:rgba(5,12,20,.72)}
 }
 @media (max-width:820px){
   .top{height:auto;min-height:54px;flex-wrap:wrap;padding:8px 10px;gap:6px}
-  #themeBtn{margin-left:auto}
+  #topModulesBtn{margin-left:auto}
   .search{order:99;flex:1 0 100%;max-width:none;min-width:0;margin-left:0}
   .search input{height:38px;font-size:16px;padding:0 72px 0 12px}
   .toolbar{position:static;flex-wrap:wrap;gap:6px;padding:8px 0 10px}
@@ -189,17 +189,20 @@ dialog#player::backdrop{background:rgba(5,12,20,.72)}
 }
 @media (max-width:640px){
   .brand div{display:none}
-  .top #installBtn{display:none!important}
 }
 @media (max-width:560px){
-  .top{gap:5px;padding:7px 10px}
-  .menu,#themeBtn{width:34px;height:34px;font-size:15px}
+  .top{gap:6px;padding:7px 10px}
+  .menu{width:34px;height:34px;font-size:15px}
   .logo{width:30px;height:30px;font-size:15px;border-radius:8px}
-  .top .btn:not(.icon):not(#userProfileBtn){padding:5px 8px;font-size:12px;height:32px;display:inline-flex;align-items:center}
-  #userProfileBtn{height:32px;padding:3px 7px 3px 4px!important;font-size:12px;gap:5px!important;max-width:96px}
+  #topModulesBtn{padding:5px 10px;font-size:12.5px;height:32px;display:inline-flex;align-items:center}
+  #userProfileBtn{height:32px;padding:3px 8px 3px 4px!important;font-size:12.5px;gap:6px!important;max-width:130px}
   #userProfileBtn span:last-child{overflow:hidden;text-overflow:ellipsis}
   #profWrap{position:static!important}
   #userProfileMenu{right:10px!important;left:auto!important;top:calc(100% + 4px)!important;width:min(280px,calc(100vw - 20px))!important}
+  .toolbar{gap:5px}
+  .seg button{font-size:12px;padding:4px 8px}
+  .toolbar select{font-size:12px;height:30px;padding:0 6px}
+  .toolbar .btn.ghost{font-size:12px;padding:4px 8px;height:30px}
   main{padding:10px 12px 56px}
   .q-h{padding:10px 11px;gap:8px}
   .qt{font-size:14.5px;line-height:1.4}
@@ -279,7 +282,7 @@ dialog#player::backdrop{background:rgba(5,12,20,.72)}
   <button class="btn icon menu" id="menuBtn" type="button" aria-label="Toggle navigation">☰</button>
   <div class="brand"><span class="logo">J</span><div><b>Production Scenarios · Interview Prep</b><small>70 questions · 0 diagrams  · 1 video</small></div></div>
   <div class="search"><input id="q" type="search" placeholder="Search questions…  ( / )" autocomplete="off" aria-label="Search questions"><span id="hits"></span></div>
-  <button class="btn icon" id="themeBtn" type="button" aria-label="Toggle dark mode">◐</button>
+  <button class="btn icon" id="themeBtn" type="button" aria-label="Toggle dark mode" hidden>◐</button>
 </header>
 <div class="layout">
   <nav class="side" id="side" aria-label="Sections">
@@ -8004,19 +8007,15 @@ journalctl -k -b -1 | grep -iE <span class="hljs-string">&quot;oom|killed proces
   document.addEventListener('DOMContentLoaded', function(){
     var t = document.querySelector('.top');
     if (t) {
-      var inst = document.createElement('button'); inst.type = 'button'; inst.id = 'installBtn'; inst.className = 'btn'; inst.textContent = 'Install app'; inst.style.flex = 'none'; inst.hidden = !deferred;
-      inst.onclick = function(){ if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function(){ deferred = null; inst.hidden = true; }); };
-      var mods = document.createElement('a'); mods.href = '/modules.html'; mods.className = 'btn'; mods.textContent = 'Modules'; mods.style.cssText = 'flex:none;text-decoration:none';
-      var adm = document.createElement('a'); adm.href = '/admin.html'; adm.className = 'btn'; adm.textContent = 'Admin'; adm.style.cssText = 'flex:none;text-decoration:none'; adm.hidden = true;
+      var mods = document.createElement('a'); mods.id = 'topModulesBtn'; mods.href = '/modules.html'; mods.className = 'btn'; mods.textContent = 'Modules'; mods.style.cssText = 'flex:none;text-decoration:none';
       var profWrap = document.createElement('div'); profWrap.id = 'profWrap'; profWrap.style.cssText = 'position:relative;flex:none';
-      var profBtn = document.createElement('button'); profBtn.type = 'button'; profBtn.id = 'userProfileBtn'; profBtn.className = 'btn'; profBtn.style.cssText = 'display:inline-flex;align-items:center;gap:8px;padding:5px 11px 5px 6px'; profBtn.hidden = true;
+      var profBtn = document.createElement('button'); profBtn.type = 'button'; profBtn.id = 'userProfileBtn'; profBtn.className = 'btn'; profBtn.style.cssText = 'display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 5px'; profBtn.hidden = true;
       var profMenu = document.createElement('div'); profMenu.id = 'userProfileMenu'; profMenu.hidden = true;
       profMenu.style.cssText = 'position:absolute;right:0;top:calc(100% + 8px);width:265px;background:var(--surface,#fff);color:var(--ink,#1d2733);border:1px solid var(--line,#dfe5ec);border-radius:12px;padding:14px;box-shadow:0 14px 36px rgba(0,0,0,.22);z-index:9999;font-size:13px;line-height:1.5';
       profWrap.appendChild(profBtn); profWrap.appendChild(profMenu);
       profBtn.onclick = function(e){ e.stopPropagation(); profMenu.hidden = !profMenu.hidden; };
       document.addEventListener('click', function(e){ if (!profWrap.contains(e.target)) profMenu.hidden = true; });
-      var out = document.createElement('button'); out.type = 'button'; out.className = 'btn'; out.textContent = 'Log out'; out.style.flex = 'none'; out.onclick = logout;
-      t.appendChild(inst); t.appendChild(mods); t.appendChild(adm); t.appendChild(profWrap); t.appendChild(out); var sideEl = document.getElementById('side'), menuBtnEl = document.getElementById('menuBtn'); if (sideEl) { document.addEventListener('click', function(e){ if (sideEl.classList.contains('open') && !sideEl.contains(e.target) && !(menuBtnEl && menuBtnEl.contains(e.target))) sideEl.classList.remove('open'); }); }
+      t.appendChild(mods); t.appendChild(profWrap); var sideEl = document.getElementById('side'), menuBtnEl = document.getElementById('menuBtn'); if (sideEl) { document.addEventListener('click', function(e){ if (sideEl.classList.contains('open') && !sideEl.contains(e.target) && !(menuBtnEl && menuBtnEl.contains(e.target))) sideEl.classList.remove('open'); }); }
       var profTimerId = null;
       function escU(s){ return String(s || '').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
       function renderProfile(u, modsList, expSec){
@@ -8047,11 +8046,24 @@ journalctl -k -b -1 | grep -iE <span class="hljs-string">&quot;oom|killed proces
             '<div>Downloads: <b>' + (u.role === 'admin' || u.allowDownloads ? 'Allowed' : 'Restricted') + '</b></div>' +
             '<div>Session left: <b id="userProfileTimer">—</b></div>' +
           '</div>' +
-          '<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line,#dfe5ec);display:flex;gap:8px">' +
-            '<a href="/modules.html" class="btn" style="flex:1;justify-content:center;text-decoration:none">My Modules</a>' +
-            (deferred ? '<button type="button" id="menuInstallBtn" class="btn" style="flex:1;justify-content:center">Install</button>' : '') +
+          '<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line,#dfe5ec);display:grid;gap:6px">' +
+            '<button type="button" id="profileThemeBtn" class="btn" style="width:100%;justify-content:center">' + ((document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) ? '☀ Light Mode' : '◐ Dark Mode') + '</button>' +
+            (u.role === 'admin' ? '<a href="/admin.html" class="btn" style="width:100%;justify-content:center;text-decoration:none">Admin Panel</a>' : '') +
+            (deferred ? '<button type="button" id="menuInstallBtn" class="btn" style="width:100%;justify-content:center">Install App</button>' : '') +
+            '<button type="button" id="menuLogoutBtn" class="btn" style="width:100%;justify-content:center;color:#c62828;border-color:rgba(198,40,40,.28)">Log out</button>' +
           '</div>';
-        var mInst = document.getElementById('menuInstallBtn'); if (mInst) { mInst.onclick = function(){ if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function(){ deferred = null; var b = document.getElementById('installBtn'); if (b) b.hidden = true; mInst.remove(); }); }; }
+        var pThemeBtn = document.getElementById('profileThemeBtn');
+        if (pThemeBtn) {
+          pThemeBtn.onclick = function(e){
+            e.stopPropagation();
+            var tb = document.getElementById('themeBtn');
+            if (tb) tb.click();
+            var isDark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+            pThemeBtn.textContent = isDark ? '☀ Light Mode' : '◐ Dark Mode';
+          };
+        }
+        var mLogout = document.getElementById('menuLogoutBtn'); if (mLogout) mLogout.onclick = logout;
+        var mInst = document.getElementById('menuInstallBtn'); if (mInst) { mInst.onclick = function(){ if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function(){ deferred = null; mInst.remove(); }); }; }
         if (expSec) {
           if (profTimerId) clearInterval(profTimerId);
           var tick = function(){
@@ -8081,7 +8093,7 @@ journalctl -k -b -1 | grep -iE <span class="hljs-string">&quot;oom|killed proces
             if (ms <= 0) { location.replace('/login.html?next=' + encodeURIComponent(location.pathname) + '&reason=session_expired'); return; }
             setTimeout(verifySession, Math.min(ms + 1000, 2147483647));
           }
-          if (d.user.role === 'admin') { adm.hidden = false; return; }
+          if (d.user.role === 'admin') return;
           applyUserRestrictions(d.user);
           var allowed = d.user.allowedModules || [];
           var cur = (d.modules || []).find(function(m){ return m.page === location.pathname; });
