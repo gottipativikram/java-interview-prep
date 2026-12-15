@@ -307,23 +307,25 @@
       display: flex; flex-direction: row; align-items: center; justify-content: space-between;
       gap: 8px; border: 0; padding: 0; background: transparent;
     }
-    .m-user-left { gap: 8px; flex: 1; min-width: 0; }
-    .m-av { width: 30px; height: 30px; border-radius: 8px; font-size: 12.5px; }
+    .m-user-left { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+    .m-av { width: 30px; height: 30px; border-radius: 8px; font-size: 12.5px; flex: none; }
     .m-user-meta { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
-    .m-uname { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; font-size: 13.5px; }
+    .m-uname { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; font-size: 13.5px; line-height: 1.25; }
     .m-uname .c-you { display: none; }
-    .m-badges { display: flex; align-items: center; gap: 4px; flex: none; margin-top: 0; }
-    .m-badges .badge { min-width: 0; height: 21px; padding: 0 7px; font-size: 10.5px; }
-    .m-card-acts { display: flex; align-items: center; gap: 5px; flex: none; }
+    .m-badges { display: flex; align-items: center; gap: 5px; flex: none; margin-top: 0; }
+    .m-badges .badge { height: 22px; padding: 0 7px; font-size: 10.5px; line-height: 1; }
+    .m-badges .badge:first-child { min-width: 52px; }
+    .m-badges .badge:nth-child(2) { min-width: 66px; }
+    .m-card-acts { display: flex; align-items: center; gap: 6px; flex: none; }
     .m-act-btn {
-      display: inline-flex; width: 32px; height: 32px; padding: 0; align-items: center; justify-content: center;
+      display: grid; place-items: center; width: 32px; height: 32px; padding: 0; margin: 0; line-height: 0;
       border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--brand); flex: none; cursor: pointer;
     }
     .m-act-btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
-    .m-act-btn.ok { background: var(--ok-soft); border-color: transparent; color: var(--ok); }
+    .m-act-btn.ok { background: var(--ok-soft); border-color: var(--ok-soft); color: var(--ok); }
     :root[data-theme="dark"] .m-act-btn.primary { color: #0e141b; }
     @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .m-act-btn.primary { color: #0e141b; } }
-    .m-act-btn svg { width: 15px; height: 15px; display: block; pointer-events: none; }
+    .m-act-btn svg { width: 15px; height: 15px; display: block; pointer-events: none; margin: 0; }
     .c-created-desktop { display: none; }
   }
   @media (max-width: 560px) {
