@@ -309,59 +309,11 @@
   </section>
 
   <section class="card">
-    <h2>Add Approved User</h2>
-    <form id="createForm">
-      <div class="create-form">
-        <div>
-          <label for="newUser">Username</label>
-          <input id="newUser" type="text" required placeholder="e.g. vicky">
-        </div>
-        <div>
-          <label for="newPass">Password</label>
-          <div class="pw-wrap">
-            <input id="newPass" type="password" required placeholder="Min 6 characters">
-            <button type="button" class="eye-btn" data-eye="newPass" aria-label="Show password" title="Show password"></button>
-          </div>
-        </div>
-        <div>
-          <label for="newRole">Role</label>
-          <select id="newRole">
-            <option value="user">User (Restricted)</option>
-            <option value="admin">Admin (Full Control)</option>
-          </select>
-        </div>
-        <div>
-          <label for="newSessionLimit">Max Concurrent Logins</label>
-          <input id="newSessionLimit" type="number" min="1" max="20" value="1">
-        </div>
-        <div>
-          <button type="submit" class="btn primary" style="width:100%">Add User</button>
-        </div>
-      </div>
-      <label class="chk-inline">
-        <input type="checkbox" id="newFaceRequired" checked>
-        <span>Require face enrollment on first login (for User accounts)</span>
-      </label>
-      <label class="chk-inline">
-        <input type="checkbox" id="newAllowDownloads">
-        <span>Allow PDF &amp; APK downloads (blocked for Users by default)</span>
-      </label>
-      <div id="createModulesWrap" style="margin-top:12px">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-          <span class="sub"><strong>Allowed Modules</strong> (for User role):</span>
-          <div class="actions">
-            <button type="button" class="btn sm" id="createAllMods">Select All</button>
-            <button type="button" class="btn sm" id="createOnlyTopics">Topics A–G Only</button>
-          </div>
-        </div>
-        <div id="createModulesGrid" class="mod-grid"></div>
-      </div>
-    </form>
-  </section>
-
-  <section class="card">
     <div class="card-head">
-      <h2>All Users</h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h2>All Users</h2>
+        <button type="button" class="btn primary sm" id="openCreateUserBtn">+ Add User</button>
+      </div>
       <div class="filters">
         <input id="search" type="search" placeholder="Filter username…">
         <select id="statusFilter">
@@ -375,6 +327,78 @@
     <div id="usersTable" class="table-wrap"></div>
   </section>
 </div>
+
+<dialog id="createUserModal">
+  <form id="createForm" method="dialog">
+    <div class="dlg-head">
+      <h3>Add Approved User</h3>
+      <button type="button" class="dlg-close" id="createModalClose" aria-label="Close" title="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="dlg-body">
+      <div id="createErr" class="banner err" style="margin-bottom:12px" hidden></div>
+      <div class="dlg-grid" style="margin-bottom:12px">
+        <div class="field">
+          <label for="newUser">Username</label>
+          <input id="newUser" type="text" required placeholder="e.g. vicky" style="width:100%">
+        </div>
+        <div class="field">
+          <label for="newPass">Password</label>
+          <div class="pw-wrap">
+            <input id="newPass" type="password" required placeholder="Min 6 characters">
+            <button type="button" class="eye-btn" data-eye="newPass" aria-label="Show password" title="Show password"></button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="newRole">Role</label>
+          <select id="newRole" style="width:100%">
+            <option value="user">User (Restricted)</option>
+            <option value="admin">Admin (Full Control)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="newSessionLimit">Max Concurrent Logins</label>
+          <input id="newSessionLimit" type="number" min="1" max="20" value="1" style="width:100%">
+        </div>
+      </div>
+      <div class="dlg-grid">
+        <label class="opt-card" for="newFaceRequired">
+          <div>
+            <strong>Face Enrollment</strong>
+            <span>Require live face on first login</span>
+          </div>
+          <input class="switch" type="checkbox" id="newFaceRequired" checked>
+        </label>
+        <label class="opt-card" for="newAllowDownloads">
+          <div>
+            <strong>Allow Downloads</strong>
+            <span>Permit PDF &amp; APK downloads</span>
+          </div>
+          <input class="switch" type="checkbox" id="newAllowDownloads">
+        </label>
+      </div>
+      <div class="field" id="createModulesWrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:8px">
+            <label style="margin:0">Allowed Modules</label>
+            <span class="badge user" id="createModsCount">0 / 9</span>
+          </div>
+          <div class="actions">
+            <button type="button" class="btn sm" id="createAllMods">Select All</button>
+            <button type="button" class="btn sm" id="createOnlyTopics">Topics A–G</button>
+            <button type="button" class="btn sm" id="createClearMods">Clear</button>
+          </div>
+        </div>
+        <div id="createModulesGrid" class="mod-grid"></div>
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" id="createModalCancel">Cancel</button>
+      <button type="submit" class="btn primary">Add User</button>
+    </div>
+  </form>
+</dialog>
 
 <dialog id="accessModal">
   <form id="accessForm" method="dialog">
@@ -539,6 +563,12 @@
     if (el) el.textContent = `${count} / ${modules.length}`;
   }
 
+  function updateCreateModsCount() {
+    const count = getCheckedModules(createModulesGrid).length;
+    const el = document.getElementById('createModsCount');
+    if (el) el.textContent = `${count} / ${modules.length}`;
+  }
+
   function renderModuleCheckboxes(container, selectedIds) {
     const selected = new Set(selectedIds);
     container.innerHTML = modules.map(m => {
@@ -551,6 +581,7 @@
       </label>`;
     }).join('');
     if (container === modalModulesGrid) updateModalModsCount();
+    if (container === createModulesGrid) updateCreateModsCount();
   }
 
   function getCheckedModules(container) {
@@ -781,6 +812,7 @@
           <a href="/index.html" class="btn" style="flex:1;justify-content:center;text-decoration:none">Study Guide</a>
           <a href="/modules.html" class="btn" style="flex:1;justify-content:center;text-decoration:none">My Modules</a>
         </div>
+        <a href="/compiler.html" class="btn" style="width:100%;justify-content:center;text-decoration:none">Practice Compilers</a>
         <a href="/api/logout" class="btn" style="width:100%;justify-content:center;text-decoration:none;color:var(--danger);border-color:var(--danger-soft)">Log out</a>
       </div>`;
     const pThemeBtn = document.getElementById('profileThemeBtn');
@@ -828,6 +860,28 @@
   document.getElementById('createOnlyTopics').addEventListener('click', () => {
     renderModuleCheckboxes(createModulesGrid, ['A', 'B', 'C', 'D', 'E', 'F', 'G']);
   });
+  document.getElementById('createClearMods').addEventListener('click', () => {
+    renderModuleCheckboxes(createModulesGrid, []);
+  });
+  createModulesGrid.addEventListener('change', updateCreateModsCount);
+  const createUserModal = document.getElementById('createUserModal');
+  const createErr = document.getElementById('createErr');
+  document.getElementById('openCreateUserBtn').addEventListener('click', () => {
+    createErr.hidden = true;
+    document.getElementById('createForm').reset();
+    createModulesWrap.hidden = false;
+    newFaceReqEl.checked = true;
+    newAllowDlEl.checked = false;
+    renderModuleCheckboxes(createModulesGrid, modules.map(m => m.id));
+    const pwEl = document.getElementById('newPass');
+    pwEl.type = 'password';
+    const eyeEl = createUserModal.querySelector('.eye-btn[data-eye="newPass"]');
+    if (eyeEl) setEyeBtn(eyeEl, false);
+    createUserModal.showModal();
+    document.getElementById('newUser').focus();
+  });
+  document.getElementById('createModalClose').addEventListener('click', () => createUserModal.close());
+  document.getElementById('createModalCancel').addEventListener('click', () => createUserModal.close());
   document.getElementById('modalAllMods').addEventListener('click', () => {
     renderModuleCheckboxes(modalModulesGrid, modules.map(m => m.id));
   });
@@ -988,6 +1042,7 @@
 
   document.getElementById('createForm').addEventListener('submit', async e => {
     e.preventDefault();
+    createErr.hidden = true;
     const username = document.getElementById('newUser').value.trim();
     const password = document.getElementById('newPass').value;
     const role = newRoleEl.value;
@@ -1002,10 +1057,12 @@
       newFaceReqEl.checked = true;
       newAllowDlEl.checked = false;
       renderModuleCheckboxes(createModulesGrid, modules.map(m => m.id));
+      createUserModal.close();
       showBanner(`Created approved ${role} account for ${username}.`, 'ok');
       await load();
     } catch (err) {
-      showBanner(err.message, 'err');
+      createErr.textContent = err.message;
+      createErr.hidden = false;
     }
   });
 

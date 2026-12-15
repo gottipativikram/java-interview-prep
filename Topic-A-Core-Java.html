@@ -135,6 +135,8 @@ tbody tr:nth-child(even) td{background:var(--surface-2)}
 .code pre code{background:none;padding:0;font-size:inherit;color:inherit}
 .copy{position:absolute;right:8px;top:8px;font:12px "Segoe UI",sans-serif;border:1px solid #33465a;background:#1f2f40;color:#c9d6e3;border-radius:6px;padding:3px 9px;cursor:pointer;opacity:.75}
 .copy:hover{opacity:1}
+.run-code{position:absolute;right:62px;top:8px;font:12px "Segoe UI",sans-serif;border:1px solid #2b6cb0;background:#1d4ed8;color:#fff;border-radius:6px;padding:3px 9px;cursor:pointer;opacity:.88}
+.run-code:hover{opacity:1}
 .hljs-keyword,.hljs-selector-tag,.hljs-literal{color:#ff7b72}
 .hljs-string,.hljs-regexp{color:#a5d6ff}
 .hljs-comment,.hljs-quote{color:#8b949e;font-style:italic}
@@ -6113,7 +6115,42 @@ List&lt;Employee&gt; locked = List.copyOf(employees); // add/remove throws Unsup
       profWrap.appendChild(profBtn); profWrap.appendChild(profMenu);
       profBtn.onclick = function(e){ e.stopPropagation(); profMenu.hidden = !profMenu.hidden; };
       document.addEventListener('click', function(e){ if (!profWrap.contains(e.target)) profMenu.hidden = true; });
-      t.appendChild(mods); t.appendChild(profWrap); var sideEl = document.getElementById('side'), menuBtnEl = document.getElementById('menuBtn'); if (sideEl) { document.addEventListener('click', function(e){ if (sideEl.classList.contains('open') && !sideEl.contains(e.target) && !(menuBtnEl && menuBtnEl.contains(e.target))) sideEl.classList.remove('open'); }); }
+      t.appendChild(mods); t.appendChild(profWrap); document.querySelectorAll('.code').forEach(function(box){
+        var pre = box.querySelector('pre code') || box.querySelector('pre');
+        if (!pre) return;
+        var cls = (pre.className || '').toLowerCase();
+        var raw = (pre.textContent || '').trim();
+        if (!raw || cls.indexOf('language-bash') !== -1 || cls.indexOf('language-xml') !== -1 || cls.indexOf('language-yaml') !== -1 || cls.indexOf('language-json') !== -1 || cls.indexOf('language-properties') !== -1) return;
+        var lang = '';
+        if (cls.indexOf('language-java') !== -1) lang = 'java';
+        else if (cls.indexOf('language-sql') !== -1) lang = 'sql';
+        else if (cls.indexOf('language-javascript') !== -1 || cls.indexOf('language-js') !== -1 || cls.indexOf('language-ts') !== -1 || cls.indexOf('language-typescript') !== -1) lang = 'javascript';
+        else if (cls.indexOf('language-py') !== -1) lang = 'python';
+        else if (cls.indexOf('language-html') !== -1 || cls.indexOf('language-css') !== -1) lang = 'html';
+        else if (/\b(SELECT|CREATE\s+TABLE|WITH\s+\w+\s+AS)\b/i.test(raw)) lang = 'sql';
+        else if (/\b(public\s+class|System\.out\.|ArrayList|HashMap)\b/.test(raw)) lang = 'java';
+        else if (/\b(console\.log|function\s+|const\s+\w+\s*=)\b/.test(raw)) lang = 'javascript';
+        if (!lang) return;
+        var rb = document.createElement('button');
+        rb.type = 'button';
+        rb.className = 'run-code';
+        rb.textContent = 'Run';
+        rb.title = 'Open in Practice Compiler (' + lang + ')';
+        rb.onclick = function(){
+          var q = box.closest('.q');
+          var titleEl = q ? q.querySelector('.qt') : null;
+          try {
+            localStorage.setItem('jip:compilerSeed', JSON.stringify({
+              lang: lang,
+              code: raw,
+              title: titleEl ? titleEl.textContent.trim().slice(0, 90) : ''
+            }));
+          } catch {}
+          location.href = '/compiler.html?seed=1';
+        };
+        box.appendChild(rb);
+      });
+      var sideEl = document.getElementById('side'), menuBtnEl = document.getElementById('menuBtn'); if (sideEl) { document.addEventListener('click', function(e){ if (sideEl.classList.contains('open') && !sideEl.contains(e.target) && !(menuBtnEl && menuBtnEl.contains(e.target))) sideEl.classList.remove('open'); }); }
       var profTimerId = null;
       function escU(s){ return String(s || '').replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
       function renderProfile(u, modsList, expSec){
@@ -6145,6 +6182,7 @@ List&lt;Employee&gt; locked = List.copyOf(employees); // add/remove throws Unsup
             '<div>Session left: <b id="userProfileTimer">—</b></div>' +
           '</div>' +
           '<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line,#dfe5ec);display:grid;gap:6px">' +
+            '<a href="/compiler.html" class="btn" style="width:100%;justify-content:center;text-decoration:none">Practice Compilers</a>' +
             '<button type="button" id="profileThemeBtn" class="btn" style="width:100%;justify-content:center">' + ((document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) ? '☀ Light Mode' : '◐ Dark Mode') + '</button>' +
             (u.role === 'admin' ? '<a href="/admin.html" class="btn" style="width:100%;justify-content:center;text-decoration:none">Admin Panel</a>' : '') +
             (deferred ? '<button type="button" id="menuInstallBtn" class="btn" style="width:100%;justify-content:center">Install App</button>' : '') +

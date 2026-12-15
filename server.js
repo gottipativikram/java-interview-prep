@@ -34,6 +34,7 @@ const apiRoutes = {
   '/api/register': require('./api/register'),
   '/api/logout': require('./api/logout'),
   '/api/me': require('./api/me'),
+  '/api/compile': require('./api/compile'),
   '/api/admin/users': require('./api/admin/users'),
 };
 

@@ -129,6 +129,14 @@
 
   <div id="deniedBanner" class="banner" hidden></div>
   <section id="profileCard" class="profile-card" hidden></section>
+  <section class="card" style="margin-bottom:16px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+    <div style="min-width:220px;flex:1">
+      <span class="tag open">Interactive Workbench</span>
+      <h2>Practice Compilers</h2>
+      <p>Run Java (JDK), JavaScript, SQL (SQLite), Python 3, and HTML/CSS live.</p>
+    </div>
+    <a class="btn primary" href="/compiler.html">Open Compilers</a>
+  </section>
   <section id="grid" class="grid"></section>
 </div>
 
@@ -205,6 +213,7 @@
         </div>
         <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:6px">
           <button type="button" id="profileThemeBtn" class="btn" style="width:100%;justify-content:center">${isDarkNow() ? '☀ Light Mode' : '◐ Dark Mode'}</button>
+          <a href="/compiler.html" class="btn" style="width:100%;justify-content:center;text-decoration:none">Practice Compilers</a>
           ${user.role === 'admin' ? '<a href="/admin.html" class="btn" style="width:100%;justify-content:center;text-decoration:none">Admin Panel</a>' : ''}
           <a href="/api/logout" class="btn" style="width:100%;justify-content:center;text-decoration:none;color:var(--danger);border-color:var(--danger-soft)">Log out</a>
         </div>`;

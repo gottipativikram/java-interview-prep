@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Practice Compilers · Java Interview Prep</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=IBM+Plex+Sans:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  :root {
+    --bg: #f5f7fa; --surface: #ffffff; --surface-2: #f0f4f8; --ink: #1d2733; --muted: #5b6876; --line: #dfe5ec;
+    --brand: #1f4e79; --accent: #e07b1f; --danger: #c62828; --danger-soft: #fbe3e3;
+    --ok: #1b6e35; --ok-soft: #e3f5e9; --warn: #925400; --warn-soft: #fff4df;
+    --code-bg: #121c26; --code-ink: #e6edf3;
+    --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    --f-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+    --bg: #0e141b; --surface: #151d27; --surface-2: #1b2532; --ink: #e3e9f0; --muted: #97a3b1; --line: #283444;
+    --brand: #7fb2e5; --accent: #f0954a; --danger: #ff8a80; --danger-soft: #3a1c1c;
+    --ok: #7ee09b; --ok-soft: #173321; --warn: #ffd180; --warn-soft: #352710;
+    --code-bg: #0b1118;
+    color-scheme: dark; } }
+  :root[data-theme="dark"] {
+    --bg: #0e141b; --surface: #151d27; --surface-2: #1b2532; --ink: #e3e9f0; --muted: #97a3b1; --line: #283444;
+    --brand: #7fb2e5; --accent: #f0954a; --danger: #ff8a80; --danger-soft: #3a1c1c;
+    --ok: #7ee09b; --ok-soft: #173321; --warn: #ffd180; --warn-soft: #352710;
+    --code-bg: #0b1118;
+    color-scheme: dark;
+  }
+  :root[data-theme="dark"] .btn.primary,
+  :root[data-theme="dark"] .lang-tab.active { color: #0e141b; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { overflow-x: clip; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--f-body); }
+
+  header.top {
+    position: sticky; top: 0; z-index: 30; min-height: 60px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+  .brand b { display: block; font: 700 15.5px var(--f-display); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand small { display: block; color: var(--muted); font-size: 12px; }
+  .logo { width: 34px; height: 34px; border-radius: 9px; background: var(--accent); color: #fff;
+          display: grid; place-items: center; font: 800 17px var(--f-display); flex: none; }
+  .nav { margin-left: auto; display: flex; align-items: center; gap: 8px; flex: none; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 9px;
+         border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none;
+         font: inherit; font-size: 13.5px; cursor: pointer; white-space: nowrap; }
+  .btn:hover:not(:disabled) { border-color: var(--brand); }
+  .btn:disabled { opacity: .6; cursor: wait; }
+  .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 600; }
+  .btn.run { background: linear-gradient(135deg, #1b6e35, #0f766e); border-color: transparent; color: #fff; font-weight: 600; }
+  .btn.sm { height: 32px; padding: 0 11px; font-size: 12.5px; border-radius: 8px; }
+
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 16px 16px 36px; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 14px;
+  }
+  .lang-tabs { display: flex; gap: 6px; overflow-x: auto; max-width: 100%; scrollbar-width: none; padding: 2px 0; }
+  .lang-tab {
+    height: 36px; padding: 0 13px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); font: 600 13px var(--f-body); cursor: pointer; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 6px; flex: none;
+  }
+  .lang-tab:hover { border-color: var(--brand); }
+  .lang-tab.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  select {
+    height: 36px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface);
+    color: var(--ink); padding: 0 10px; font: 13px var(--f-body); max-width: 260px;
+  }
+
+  .ide {
+    display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; align-items: stretch;
+  }
+  .pane {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    overflow: hidden; display: flex; flex-direction: column; min-width: 0;
+  }
+  .pane-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--surface-2);
+  }
+  .pane-title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13.5px; }
+  .file-pill {
+    font: 600 12px var(--f-mono); padding: 2px 8px; border-radius: 6px;
+    background: var(--surface); border: 1px solid var(--line); color: var(--brand);
+  }
+  .pane-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+  textarea#codeEditor {
+    width: 100%; min-height: 410px; flex: 1; resize: vertical; border: 0; outline: none;
+    background: var(--code-bg); color: var(--code-ink); padding: 14px 16px;
+    font: 14px/1.55 var(--f-mono); tab-size: 4;
+    -webkit-user-select: text !important; user-select: text !important;
+  }
+  .stdin-box {
+    border-top: 1px solid var(--line); padding: 10px 14px; background: var(--surface-2);
+  }
+  .stdin-box label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
+  textarea#stdinInput {
+    width: 100%; height: 64px; resize: vertical; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--surface); color: var(--ink); padding: 7px 10px; font: 13px/1.4 var(--f-mono);
+    -webkit-user-select: text !important; user-select: text !important;
+  }
+
+  .status-pill {
+    font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line); color: var(--muted);
+  }
+  .status-pill.ok { background: var(--ok-soft); border-color: transparent; color: var(--ok); }
+  .status-pill.err { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+  .status-pill.run { background: var(--warn-soft); border-color: transparent; color: var(--warn); }
+
+  .out-body {
+    flex: 1; min-height: 410px; max-height: 560px; overflow: auto;
+    padding: 14px; background: var(--code-bg); color: var(--code-ink);
+    font: 13.5px/1.55 var(--f-mono);
+  }
+  .out-body pre { margin: 0; white-space: pre-wrap; word-break: break-word; font: inherit; }
+  .out-err { color: #fca5a5; margin-top: 8px; padding: 10px 12px; border-radius: 8px; background: rgba(127, 29, 29, 0.35); border: 1px solid rgba(252, 165, 165, 0.25); }
+  .out-empty { color: #8b949e; font-family: var(--f-body); font-size: 13.5px; }
+
+  .sql-wrap { overflow-x: auto; margin-bottom: 12px; background: var(--surface); color: var(--ink); border-radius: 9px; padding: 8px; }
+  .sql-meta { font: 600 12px var(--f-body); color: var(--muted); margin-bottom: 6px; }
+  table.sql-tbl { width: 100%; border-collapse: collapse; font: 12.5px var(--f-mono); }
+  table.sql-tbl th, table.sql-tbl td { border: 1px solid var(--line); padding: 5px 8px; text-align: left; }
+  table.sql-tbl th { background: var(--surface-2); color: var(--brand); }
+
+  .schema-bar {
+    padding: 10px 14px; border-top: 1px solid var(--line); background: var(--surface-2);
+    font-size: 12px; color: var(--muted); line-height: 1.5;
+  }
+  .schema-bar code { font-family: var(--f-mono); color: var(--ink); background: var(--surface); padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line); }
+
+  iframe#htmlFrame {
+    width: 100%; height: 320px; border: 0; border-radius: 8px; background: #fff; display: block;
+  }
+  .html-console {
+    margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: rgba(255,255,255,0.06);
+    font: 12.5px/1.45 var(--f-mono); max-height: 140px; overflow: auto;
+  }
+  .tip-note { margin-top: 10px; font-size: 12px; color: var(--muted); }
+
+  #userProfileMenu { max-width: calc(100vw - 24px); }
+  @media (max-width: 900px) {
+    .ide { grid-template-columns: 1fr; }
+    textarea#codeEditor { min-height: 290px; }
+    .out-body { min-height: 240px; max-height: 420px; }
+  }
+  @media (max-width: 720px) {
+    header.top { min-height: 54px; padding: 8px 12px; gap: 6px; }
+    .brand small { display: none; }
+    .btn { padding: 6px 10px; font-size: 12.5px; }
+    #profWrap { position: static !important; }
+    #userProfileMenu { right: 12px !important; left: auto !important; top: calc(100% + 4px) !important; width: min(280px, calc(100vw - 24px)) !important; }
+    .wrap { padding: 12px 10px 32px; }
+    .controls { width: 100%; }
+    select { flex: 1; max-width: none; font-size: 16px; }
+    textarea#codeEditor, textarea#stdinInput { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">J</span>
+    <div>
+      <b>Practice Compilers</b>
+      <small id="meta">Java, JavaScript, SQL, Python &amp; HTML/CSS</small>
+    </div>
+  </div>
+  <div class="nav">
+    <button id="themeBtn" type="button" hidden>◐</button>
+    <a class="btn" href="/modules.html">Modules</a>
+    <div id="profWrap" style="position:relative;flex:none">
+      <button class="btn" id="userProfileBtn" type="button" style="display:inline-flex;align-items:center;gap:7px;padding:4px 10px 4px 5px" hidden></button>
+      <div id="userProfileMenu" style="position:absolute;right:0;top:calc(100% + 8px);width:265px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;box-shadow:0 14px 36px rgba(0,0,0,.22);z-index:9999;font-size:13px;line-height:1.5" hidden></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="lang-tabs" id="langTabs" role="tablist" aria-label="Compiler languages">
+      <button type="button" class="lang-tab active" data-lang="java">Java</button>
+      <button type="button" class="lang-tab" data-lang="javascript">JavaScript</button>
+      <button type="button" class="lang-tab" data-lang="sql">SQL (SQLite)</button>
+      <button type="button" class="lang-tab" data-lang="python">Python 3</button>
+      <button type="button" class="lang-tab" data-lang="html">HTML / CSS / JS</button>
+    </div>
+    <div class="controls">
+      <select id="presetSelect" aria-label="Load practice preset"></select>
+      <button type="button" class="btn sm" id="resetBtn">Reset</button>
+      <button type="button" class="btn sm run" id="runBtn">▶ Run Code</button>
+    </div>
+  </div>
+
+  <div class="ide">
+    <section class="pane">
+      <div class="pane-head">
+        <div class="pane-title">
+          <span>Editor</span>
+          <span class="file-pill" id="fileLabel">Main.java</span>
+        </div>
+        <div class="pane-actions">
+          <span style="font-size:12px;color:var(--muted)">Ctrl+Enter to run</span>
+        </div>
+      </div>
+      <textarea id="codeEditor" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Code editor"></textarea>
+      <div class="stdin-box" id="stdinWrap">
+        <label for="stdinInput">Program Input (stdin — optional)</label>
+        <textarea id="stdinInput" spellcheck="false" placeholder="Optional standard input lines for Scanner / input()..."></textarea>
+      </div>
+      <div class="schema-bar" id="sqlSchemaBar" hidden>
+        <strong>Preloaded Interview DB Tables:</strong>
+        <code>Employees(id, name, salary, dept_id, manager_id)</code> ·
+        <code>Departments(id, name, location)</code> ·
+        <code>Orders(id, emp_id, amount, order_date)</code>
+      </div>
+    </section>
+
+    <section class="pane">
+      <div class="pane-head">
+        <div class="pane-title">
+          <span id="outTitle">Output</span>
+          <span class="status-pill" id="statusPill">Ready</span>
+          <span style="font-size:12px;color:var(--muted)" id="runtimeMeta"></span>
+        </div>
+        <div class="pane-actions">
+          <button type="button" class="btn sm" id="clearOutBtn">Clear</button>
+        </div>
+      </div>
+      <div class="out-body" id="outBody">
+        <div class="out-empty">Click <strong>▶ Run Code</strong> (or press <strong>Ctrl+Enter</strong>) to compile and execute.</div>
+      </div>
+    </section>
+  </div>
+  <div class="tip-note" id="langHint"></div>
+</div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  try {
+    const saved = localStorage.getItem('jip:theme');
+    if (saved) root.dataset.theme = JSON.parse(saved);
+  } catch {}
+  document.getElementById('themeBtn').addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('jip:theme', JSON.stringify(root.dataset.theme)); } catch {}
+  });
+
+  function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  // Auth & Profile header
+  fetch('/api/me', { credentials: 'same-origin' })
+    .then(r => {
+      if (r.status === 401 || r.status === 403) {
+        location.replace('/login.html?next=' + encodeURIComponent('/compiler.html'));
+        return null;
+      }
+      return r.json();
+    })
+    .then(data => {
+      if (!data || !data.user) return;
+      const { user, modules } = data;
+      const allowed = new Set(user.allowedModules || []);
+      const unlockedCount = (modules || []).filter(m => allowed.has(m.id)).length;
+      const photo = user.lastLoginPhoto || user.facePhoto;
+      const initial = esc((user.username || 'U')[0].toUpperCase());
+      const profWrap = document.getElementById('profWrap');
+      const profBtn = document.getElementById('userProfileBtn');
+      const profMenu = document.getElementById('userProfileMenu');
+      const fbSm = `<span style="width:24px;height:24px;border-radius:6px;background:var(--brand);color:#fff;display:inline-grid;place-items:center;font-weight:700;font-size:12px;flex:none">${initial}</span>`;
+      const fbLg = `<span style="width:44px;height:44px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;flex:none">${initial}</span>`;
+      const hdrAv = photo
+        ? `<img src="${esc(photo)}" alt="" style="width:24px;height:24px;border-radius:6px;object-fit:cover;flex:none;border:1px solid var(--line)" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-grid'">${fbSm.replace('inline-grid', 'none')}`
+        : fbSm;
+      const menuAv = photo
+        ? `<img src="${esc(photo)}" alt="" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;border:1px solid var(--line)" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">${fbLg.replace('display:grid', 'display:none')}`
+        : fbLg;
+      profBtn.innerHTML = hdrAv + `<span style="white-space:nowrap">${esc(user.username)}</span>`;
+      profBtn.hidden = false;
+      const isDarkNow = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      profMenu.innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px">
+          ${menuAv}
+          <div><div style="font-weight:700;font-size:14px">${esc(user.username)}</div>
+          <div style="font-size:12px;opacity:.75">${esc(user.role)} · ${esc(user.status)}</div></div>
+        </div>
+        <div style="display:grid;gap:4px;font-size:12.5px">
+          <div>Modules: <b>${unlockedCount} / ${(modules || []).length}</b></div>
+          <div>Active sessions: <b>${user.activeSessionsCount || 1} / ${user.sessionLimit || 1}</b></div>
+          <div>Face lock: <b>${user.faceEnrolled ? 'Verified' : (user.faceRequired ? 'Required' : 'Optional')}</b></div>
+          <div>Downloads: <b>${(user.role === 'admin' || user.allowDownloads) ? 'Allowed' : 'Restricted'}</b></div>
+          <div>Session left: <b id="userProfileTimer">—</b></div>
+        </div>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);display:grid;gap:6px">
+          <button type="button" id="profileThemeBtn" class="btn" style="width:100%;justify-content:center">${isDarkNow() ? '☀ Light Mode' : '◐ Dark Mode'}</button>
+          ${(user.role === 'admin' || allowed.has('FULL')) ? '<a href="/index.html" class="btn" style="width:100%;justify-content:center;text-decoration:none">Study Guide</a>' : ''}
+          ${user.role === 'admin' ? '<a href="/admin.html" class="btn" style="width:100%;justify-content:center;text-decoration:none">Admin Panel</a>' : ''}
+          <a href="/api/logout" class="btn" style="width:100%;justify-content:center;text-decoration:none;color:var(--danger)">Log out</a>
+        </div>`;
+      const pThemeBtn = document.getElementById('profileThemeBtn');
+      if (pThemeBtn) {
+        pThemeBtn.onclick = e => {
+          e.stopPropagation();
+          document.getElementById('themeBtn').click();
+          pThemeBtn.textContent = isDarkNow() ? '☀ Light Mode' : '◐ Dark Mode';
+        };
+      }
+      profBtn.onclick = e => { e.stopPropagation(); profMenu.hidden = !profMenu.hidden; };
+      document.addEventListener('click', e => { if (!profWrap.contains(e.target)) profMenu.hidden = true; });
+      if (data.sessionExpiresAt) {
+        const tick = () => {
+          const sec = Math.max(0, Math.floor(data.sessionExpiresAt - Date.now() / 1000));
+          const el = document.getElementById('userProfileTimer');
+          if (el) el.textContent = `${Math.floor(sec / 60)}m ${String(sec % 60).padStart(2, '0')}s`;
+        };
+        tick();
+        setInterval(tick, 1000);
+      }
+      if (user.role !== 'admin') {
+        document.addEventListener('keydown', e => {
+          const k = (e.key || '').toLowerCase();
+          if (k === 'f12' || ((e.ctrlKey || e.metaKey) && ['s', 'p', 'u'].includes(k)) || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(k))) {
+            e.preventDefault();
+          }
+        });
+      }
+    }).catch(() => {});
+
+  const PRESETS = {
+    java: [
+      {
+        name: 'First Non-Repeating Char & Stream Map Sort',
+        stdin: '',
+        code: `import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+public class Main {
+    public static void main(String[] args) {
+        String s = "total";
+        Character firstUnique = s.chars()
+            .mapToObj(c -> (char) c)
+            .collect(Collectors.groupingBy(Function.identity(), LinkedHashMap::new, Collectors.counting()))
+            .entrySet().stream()
+            .filter(e -> e.getValue() == 1)
+            .map(Map.Entry::getKey)
+            .findFirst()
+            .orElse(null);
+
+        System.out.println("First non-repeating in '" + s + "': " + firstUnique);
+
+        Map<Integer, String> scores = Map.of(1, "Charlie", 2, "Alice", 3, "Bob");
+        scores.entrySet().stream()
+            .sorted(Map.Entry.comparingByValue())
+            .forEach(e -> System.out.println(e.getKey() + " -> " + e.getValue()));
+    }
+}`,
+      },
+      {
+        name: 'Word Permutations (Oracle: GOD)',
+        stdin: '',
+        code: `import java.util.*;
+
+public class Main {
+    static void permute(char[] arr, int idx, List<String> out) {
+        if (idx == arr.length) {
+            out.add(new String(arr));
+            return;
+        }
+        for (int i = idx; i < arr.length; i++) {
+            swap(arr, idx, i);
+            permute(arr, idx + 1, out);
+            swap(arr, idx, i);
+        }
+    }
+
+    static void swap(char[] a, int i, int j) {
+        char t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+
+    public static void main(String[] args) {
+        List<String> res = new ArrayList<>();
+        permute("GOD".toCharArray(), 0, res);
+        System.out.println(res);
+    }
+}`,
+      },
+      {
+        name: 'Stock Max Profit & Super Digit (Attra)',
+        stdin: '',
+        code: `public class Main {
+    static int maxProfit(int[] prices) {
+        int profit = 0;
+        for (int i = 1; i < prices.length; i++) {
+            if (prices[i] > prices[i - 1]) profit += prices[i] - prices[i - 1];
+        }
+        return profit;
+    }
+
+    static int superDigit(String n, int k) {
+        long sum = 0;
+        for (char c : n.toCharArray()) sum += c - '0';
+        sum *= k;
+        return (sum == 0) ? 0 : (int) (1 + (sum - 1) % 9);
+    }
+
+    public static void main(String[] args) {
+        int[] prices = {80, 70, 90, 110, 80, 100, 120, 110, 100, 110};
+        System.out.println("Max Profit: " + maxProfit(prices));
+        System.out.println("Super Digit (148, k=3): " + superDigit("148", 3));
+    }
+}`,
+      },
+      {
+        name: 'Stdin Scanner Practice',
+        stdin: 'Vikram\n5',
+        code: `import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        String name = sc.hasNextLine() ? sc.nextLine() : "Guest";
+        int n = sc.hasNextInt() ? sc.nextInt() : 5;
+        System.out.println("Hello, " + name + "! First " + n + " squares:");
+        for (int i = 1; i <= n; i++) {
+            System.out.print((i * i) + (i < n ? ", " : "\\n"));
+        }
+    }
+}`,
+      },
+    ],
+    javascript: [
+      {
+        name: 'Event Loop & Closures Check',
+        stdin: '',
+        code: `// Interview practice: closures, array grouping & async order
+const items = [
+  { dept: 'Java', score: 92 },
+  { dept: 'SQL', score: 88 },
+  { dept: 'Java', score: 96 },
+];
+
+const grouped = items.reduce((acc, cur) => {
+  (acc[cur.dept] ||= []).push(cur.score);
+  return acc;
+}, {});
+console.log('Grouped:', grouped);
+
+console.log('1: sync start');
+Promise.resolve().then(() => console.log('2: microtask'));
+console.log('3: sync end');`,
+      },
+      {
+        name: 'First Unique & Palindrome Check',
+        stdin: '',
+        code: `function canFormPalindrome(str) {
+  const odd = new Set();
+  for (const ch of str) {
+    if (odd.has(ch)) odd.delete(ch);
+    else odd.add(ch);
+  }
+  return odd.size <= 1;
+}
+
+console.log('bbccddssrrtte ->', canFormPalindrome('bbccddssrrtte'));
+console.log('hello ->', canFormPalindrome('hello'));`,
+      },
+    ],
+    sql: [
+      {
+        name: 'Manager Salary < Employee Salary (Zen & Art)',
+        stdin: '',
+        code: `-- Employees(id, name, salary, dept_id, manager_id)
+SELECT
+  e.id AS emp_id,
+  e.name AS employee,
+  e.salary AS emp_salary,
+  m.name AS manager,
+  m.salary AS manager_salary
+FROM Employees e
+JOIN Employees m ON e.manager_id = m.id
+WHERE e.salary > m.salary
+ORDER BY e.salary DESC;`,
+      },
+      {
+        name: '2nd Highest & Rank per Department (Window Function)',
+        stdin: '',
+        code: `WITH Ranked AS (
+  SELECT
+    e.name,
+    d.name AS department,
+    e.salary,
+    DENSE_RANK() OVER (PARTITION BY e.dept_id ORDER BY e.salary DESC) AS rnk
+  FROM Employees e
+  JOIN Departments d ON e.dept_id = d.id
+)
+SELECT department, name, salary, rnk
+FROM Ranked
+WHERE rnk <= 2
+ORDER BY department, rnk;`,
+      },
+      {
+        name: 'Department Revenue & Running Total',
+        stdin: '',
+        code: `SELECT
+  o.order_date,
+  e.name AS sales_rep,
+  o.amount,
+  SUM(o.amount) OVER (ORDER BY o.order_date, o.id) AS running_total
+FROM Orders o
+JOIN Employees e ON o.emp_id = e.id
+ORDER BY o.order_date, o.id;`,
+      },
+    ],
+    python: [
+      {
+        name: 'Word Frequency & Two Sum',
+        stdin: '',
+        code: `from collections import Counter
+
+def two_sum(nums, target):
+    seen = {}
+    for i, x in enumerate(nums):
+        if target - x in seen:
+            return [seen[target - x], i]
+        seen[x] = i
+    return []
+
+print("Two sum [2, 7, 11, 15], 9 ->", two_sum([2, 7, 11, 15], 9))
+words = "java spring sql java docker spring java".split()
+print("Top words:", Counter(words).most_common(3))`,
+      },
+      {
+        name: 'Queue Using Two Stacks',
+        stdin: '',
+        code: `class MyQueue:
+    def __init__(self):
+        self.s_in = []
+        self.s_out = []
+
+    def push(self, x):
+        self.s_in.append(x)
+
+    def pop(self):
+        if not self.s_out:
+            while self.s_in:
+                self.s_out.append(self.s_in.pop())
+        return self.s_out.pop() if self.s_out else None
+
+q = MyQueue()
+for v in [10, 20, 30]:
+    q.push(v)
+print("Popped:", q.pop(), q.pop(), q.pop())`,
+      },
+    ],
+    html: [
+      {
+        name: 'Interactive Counter & Flex Layout',
+        stdin: '',
+        code: `<!doctype html>
+<html>
+<head>
+<style>
+  body { font-family: system-ui, sans-serif; padding: 18px; background: #f8fafc; color: #0f172a; }
+  .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; max-width: 340px; }
+  button { background: #2563eb; color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h3 style="margin-top:0">Live UI Sandbox</h3>
+    <p>Count: <strong id="cnt">0</strong></p>
+    <button id="inc">Increment</button>
+  </div>
+  <script>
+    let n = 0;
+    document.getElementById('inc').onclick = () => {
+      n++;
+      document.getElementById('cnt').textContent = n;
+      console.log('Clicked, count =', n);
+    };
+  <\/script>
+</body>
+</html>`,
+      },
+    ],
+  };
+
+  const LANG_META = {
+    java: { file: 'Main.java', showStdin: true, showSchema: false, hint: 'Java compiles with local JDK (on localhost) or JDK 21 Cloud Executor (on Vercel).' },
+    javascript: { file: 'script.js', showStdin: false, showSchema: false, hint: 'JavaScript executes instantaneously in an isolated browser sandbox.' },
+    sql: { file: 'query.sql', showStdin: false, showSchema: true, hint: 'SQL runs locally in your browser using SQLite WebAssembly with preloaded interview tables.' },
+    python: { file: 'main.py', showStdin: true, showSchema: false, hint: 'Python 3 runs directly in your browser via Pyodide WebAssembly.' },
+    html: { file: 'index.html', showStdin: false, showSchema: false, hint: 'HTML / CSS / JS renders live inside a sandboxed preview frame with console capture.' },
+  };
+
+  const editor = document.getElementById('codeEditor');
+  const stdinEl = document.getElementById('stdinInput');
+  const stdinWrap = document.getElementById('stdinWrap');
+  const sqlSchemaBar = document.getElementById('sqlSchemaBar');
+  const fileLabel = document.getElementById('fileLabel');
+  const presetSelect = document.getElementById('presetSelect');
+  const statusPill = document.getElementById('statusPill');
+  const runtimeMeta = document.getElementById('runtimeMeta');
+  const outTitle = document.getElementById('outTitle');
+  const outBody = document.getElementById('outBody');
+  const langHint = document.getElementById('langHint');
+  const runBtn = document.getElementById('runBtn');
+
+  let currentLang = 'java';
+  let sqlReadyPromise = null;
+  let pyodidePromise = null;
+
+  function setStatus(text, kind = '') {
+    statusPill.textContent = text;
+    statusPill.className = 'status-pill' + (kind ? ' ' + kind : '');
+  }
+
+  function loadPresetsForLang(lang) {
+    const list = PRESETS[lang] || [];
+    presetSelect.innerHTML = list.map((p, i) => `<option value="${i}">${esc(p.name)}</option>`).join('');
+  }
+
+  function applyPreset(idx = 0) {
+    const list = PRESETS[currentLang] || [];
+    const item = list[idx] || list[0];
+    if (!item) return;
+    editor.value = item.code;
+    stdinEl.value = item.stdin || '';
+  }
+
+  function selectLanguage(lang, loadDefaultCode = true) {
+    if (!LANG_META[lang]) lang = 'java';
+    currentLang = lang;
+    document.querySelectorAll('.lang-tab').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === lang);
+    });
+    const meta = LANG_META[lang];
+    fileLabel.textContent = meta.file;
+    stdinWrap.hidden = !meta.showStdin;
+    sqlSchemaBar.hidden = !meta.showSchema;
+    outTitle.textContent = lang === 'html' ? 'Preview & Console' : 'Output';
+    langHint.textContent = meta.hint;
+    loadPresetsForLang(lang);
+    if (loadDefaultCode) applyPreset(0);
+    setStatus('Ready');
+    runtimeMeta.textContent = '';
+  }
+
+  document.getElementById('langTabs').addEventListener('click', e => {
+    const btn = e.target.closest('.lang-tab[data-lang]');
+    if (!btn) return;
+    selectLanguage(btn.dataset.lang, true);
+  });
+
+  presetSelect.addEventListener('change', () => applyPreset(Number(presetSelect.value) || 0));
+  document.getElementById('resetBtn').addEventListener('click', () => applyPreset(Number(presetSelect.value) || 0));
+  document.getElementById('clearOutBtn').addEventListener('click', () => {
+    outBody.innerHTML = '<div class="out-empty">Output cleared.</div>';
+    setStatus('Ready');
+    runtimeMeta.textContent = '';
+  });
+
+  // Tab indentation & Ctrl+Enter run
+  editor.addEventListener('keydown', e => {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const s = editor.selectionStart;
+      const end = editor.selectionEnd;
+      editor.value = editor.value.slice(0, s) + '    ' + editor.value.slice(end);
+      editor.selectionStart = editor.selectionEnd = s + 4;
+    } else if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      runCode();
+    }
+  });
+
+  function loadScriptOnce(src, globalName) {
+    return new Promise((resolve, reject) => {
+      if (globalName && window[globalName]) return resolve(window[globalName]);
+      const sc = document.createElement('script');
+      sc.src = src;
+      sc.async = true;
+      sc.onload = () => resolve(globalName ? window[globalName] : true);
+      sc.onerror = () => reject(new Error(`Failed to load runtime from ${src}`));
+      document.head.appendChild(sc);
+    });
+  }
+
+  function renderTextOutput({ stdout = '', stderr = '', compileError = '' }) {
+    let html = '';
+    if (stdout) html += `<pre>${esc(stdout)}</pre>`;
+    if (compileError) html += `<div class="out-err"><strong>Compile Error:</strong><pre style="margin-top:6px">${esc(compileError)}</pre></div>`;
+    if (stderr) html += `<div class="out-err"><strong>Stderr:</strong><pre style="margin-top:6px">${esc(stderr)}</pre></div>`;
+    if (!html) html = '<div class="out-empty">(Program finished with no output)</div>';
+    outBody.innerHTML = html;
+  }
+
+  async function runJava(code, stdin) {
+    const res = await fetch('/api/compile', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ language: 'java', code, stdin }),
+    });
+    if (res.status === 401) {
+      location.replace('/login.html?next=/compiler.html');
+      return;
+    }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || `Server error (${res.status})`);
+    }
+    runtimeMeta.textContent = `${data.runtime || 'Java'} · ${data.execTimeMs || 0} ms`;
+    if (!data.compiled) setStatus('Compile Error', 'err');
+    else if (data.exitCode !== 0) setStatus(`Exit ${data.exitCode}`, 'err');
+    else setStatus('Success', 'ok');
+    renderTextOutput(data);
+  }
+
+  async function runJavaScript(code) {
+    const t0 = performance.now();
+    const workerSrc = `
+      self.onmessage = async (ev) => {
+        const logs = [];
+        const fmt = (v) => {
+          if (typeof v === 'string') return v;
+          try { return JSON.stringify(v); } catch { return String(v); }
+        };
+        const console = {
+          log: (...a) => logs.push(a.map(fmt).join(' ')),
+          info: (...a) => logs.push(a.map(fmt).join(' ')),
+          warn: (...a) => logs.push('[warn] ' + a.map(fmt).join(' ')),
+          error: (...a) => logs.push('[error] ' + a.map(fmt).join(' ')),
+        };
+        try {
+          const fn = new Function('console', '"use strict";\\n' + ev.data);
+          const ret = await fn(console);
+          if (ret !== undefined) logs.push('=> ' + fmt(ret));
+          self.postMessage({ ok: true, stdout: logs.join('\\n') });
+        } catch (err) {
+          self.postMessage({ ok: false, stdout: logs.join('\\n'), stderr: err && err.stack ? err.stack : String(err) });
+        }
+      };
+    `;
+    const blobUrl = URL.createObjectURL(new Blob([workerSrc], { type: 'application/javascript' }));
+    const res = await new Promise((resolve) => {
+      const worker = new Worker(blobUrl);
+      const timer = setTimeout(() => {
+        worker.terminate();
+        resolve({ ok: false, stdout: '', stderr: 'Execution timed out after 4s.' });
+      }, 4000);
+      worker.onmessage = (ev) => { clearTimeout(timer); worker.terminate(); resolve(ev.data); };
+      worker.onerror = (err) => { clearTimeout(timer); worker.terminate(); resolve({ ok: false, stdout: '', stderr: err.message }); };
+      worker.postMessage(code);
+    });
+    URL.revokeObjectURL(blobUrl);
+    // Allow microtasks from Promises inside sync snippet a short tick if awaited? Wait: async wrapper works via async IIFE if top-level code uses await
+    const ms = Math.round(performance.now() - t0);
+    runtimeMeta.textContent = `Browser Sandbox · ${ms} ms`;
+    setStatus(res.ok ? 'Success' : 'Runtime Error', res.ok ? 'ok' : 'err');
+    renderTextOutput(res);
+  }
+
+  async function ensureSqlDb() {
+    if (!sqlReadyPromise) {
+      sqlReadyPromise = (async () => {
+        setStatus('Loading SQLite…', 'run');
+        await loadScriptOnce('https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/sql-wasm.js', 'initSqlJs');
+        const SQL = await window.initSqlJs({
+          locateFile: f => `https://cdn.jsdelivr.net/npm/sql.js@1.10.3/dist/${f}`,
+        });
+        const db = new SQL.Database();
+        db.run(`
+          CREATE TABLE Departments (id INTEGER PRIMARY KEY, name TEXT, location TEXT);
+          INSERT INTO Departments VALUES (1, 'Engineering', 'Bengaluru'), (2, 'Platform', 'Hyderabad'), (3, 'Sales', 'Pune');
+          CREATE TABLE Employees (id INTEGER PRIMARY KEY, name TEXT, salary INTEGER, dept_id INTEGER, manager_id INTEGER);
+          INSERT INTO Employees VALUES
+            (1, 'Arjun', 140000, 1, NULL),
+            (2, 'Priya', 155000, 1, 1),
+            (3, 'Rahul', 120000, 1, 1),
+            (4, 'Sneha', 165000, 2, 1),
+            (5, 'Kiran', 165000, 2, 4),
+            (6, 'Meera', 95000, 3, NULL),
+            (7, 'Vikram', 110000, 3, 6);
+          CREATE TABLE Orders (id INTEGER PRIMARY KEY, emp_id INTEGER, amount INTEGER, order_date TEXT);
+          INSERT INTO Orders VALUES
+            (101, 6, 4500, '2026-01-05'),
+            (102, 7, 7200, '2026-01-08'),
+            (103, 7, 3800, '2026-01-12'),
+            (104, 6, 6100, '2026-01-18');
+        `);
+        return db;
+      })().catch(err => { sqlReadyPromise = null; throw err; });
+    }
+    return sqlReadyPromise;
+  }
+
+  async function runSql(code) {
+    const db = await ensureSqlDb();
+    const t0 = performance.now();
+    const results = db.exec(code);
+    const ms = Math.round(performance.now() - t0);
+    runtimeMeta.textContent = `SQLite WASM · ${ms} ms`;
+    setStatus('Success', 'ok');
+    if (!results.length) {
+      outBody.innerHTML = `<div class="out-empty">Query executed cleanly (${db.getRowsModified()} rows affected).</div>`;
+      return;
+    }
+    outBody.innerHTML = results.map((res, i) => `
+      <div class="sql-wrap">
+        <div class="sql-meta">Result ${i + 1} · ${res.values.length} row(s)</div>
+        <table class="sql-tbl">
+          <thead><tr>${res.columns.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+          <tbody>${res.values.map(row => `<tr>${row.map(v => `<td>${esc(v === null ? 'NULL' : v)}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>
+      </div>
+    `).join('');
+  }
+
+  async function ensurePyodide() {
+    if (!pyodidePromise) {
+      pyodidePromise = (async () => {
+        setStatus('Loading Python (~10 MB first run)…', 'run');
+        await loadScriptOnce('https://cdn.jsdelivr.net/pyodide/v0.26.2/full/pyodide.js', 'loadPyodide');
+        return await window.loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.26.2/full/' });
+      })().catch(err => { pyodidePromise = null; throw err; });
+    }
+    return pyodidePromise;
+  }
+
+  async function runPython(code, stdin) {
+    const py = await ensurePyodide();
+    const t0 = performance.now();
+    let stdout = '';
+    let stderr = '';
+    const stdinLines = String(stdin || '').split(/\r?\n/);
+    let lineIdx = 0;
+    py.setStdin({ stdin: () => (lineIdx < stdinLines.length ? stdinLines[lineIdx++] : undefined) });
+    py.setStdout({ batched: s => { stdout += s + '\n'; } });
+    py.setStderr({ batched: s => { stderr += s + '\n'; } });
+    try {
+      await py.runPythonAsync(code);
+      setStatus('Success', 'ok');
+    } catch (err) {
+      stderr += (err && err.message ? err.message : String(err));
+      setStatus('Runtime Error', 'err');
+    }
+    runtimeMeta.textContent = `Pyodide WASM · ${Math.round(performance.now() - t0)} ms`;
+    renderTextOutput({ stdout, stderr });
+  }
+
+  function runHtml(code) {
+    const t0 = performance.now();
+    const bridge = `<script>
+      (function(){
+        const send = (lvl, args) => parent.postMessage({ __jipHtmlLog: true, lvl, text: Array.from(args).map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' ') }, '*');
+        ['log','warn','error'].forEach(k => { const orig = console[k]; console[k] = function(){ send(k, arguments); orig && orig.apply(console, arguments); }; });
+        window.onerror = (msg, src, line) => send('error', [msg + ' (line ' + line + ')']);
+      })();
+    <\/script>`;
+    const doc = /<head/i.test(code) ? code.replace(/<head([^>]*)>/i, `<head$1>${bridge}`) : `${bridge}${code}`;
+    outBody.innerHTML = `<iframe id="htmlFrame" sandbox="allow-scripts" title="HTML Preview"></iframe><div class="html-console" id="htmlConsole"><span style="color:#8b949e">Console ready…</span></div>`;
+    document.getElementById('htmlFrame').srcdoc = doc;
+    setStatus('Rendered', 'ok');
+    runtimeMeta.textContent = `Live Preview · ${Math.round(performance.now() - t0)} ms`;
+  }
+
+  window.addEventListener('message', ev => {
+    if (!ev.data || !ev.data.__jipHtmlLog) return;
+    const box = document.getElementById('htmlConsole');
+    if (!box) return;
+    if (box.firstElementChild && box.firstElementChild.textContent === 'Console ready…') box.innerHTML = '';
+    const line = document.createElement('div');
+    line.style.color = ev.data.lvl === 'error' ? '#fca5a5' : (ev.data.lvl === 'warn' ? '#fcd34d' : '#e6edf3');
+    line.textContent = `[${ev.data.lvl}] ${ev.data.text}`;
+    box.appendChild(line);
+  });
+
+  async function runCode() {
+    const code = editor.value;
+    const stdin = stdinEl.value;
+    if (!code.trim()) {
+      setStatus('Empty', 'err');
+      outBody.innerHTML = '<div class="out-empty">Write or select code to run.</div>';
+      return;
+    }
+    runBtn.disabled = true;
+    setStatus('Running…', 'run');
+    runtimeMeta.textContent = '';
+    try {
+      if (currentLang === 'java') await runJava(code, stdin);
+      else if (currentLang === 'javascript') await runJavaScript(code);
+      else if (currentLang === 'sql') await runSql(code);
+      else if (currentLang === 'python') await runPython(code, stdin);
+      else if (currentLang === 'html') runHtml(code);
+    } catch (err) {
+      setStatus('Error', 'err');
+      renderTextOutput({ stderr: err && err.message ? err.message : String(err) });
+    } finally {
+      runBtn.disabled = false;
+    }
+  }
+
+  runBtn.addEventListener('click', runCode);
+
+  // Check URL params / seed from "Try in Compiler"
+  const params = new URLSearchParams(location.search);
+  let seeded = false;
+  if (params.get('seed') === '1') {
+    try {
+      const raw = localStorage.getItem('jip:compilerSeed');
+      if (raw) {
+        const seed = JSON.parse(raw);
+        if (seed && seed.code) {
+          selectLanguage(seed.lang || 'java', false);
+          editor.value = seed.code;
+          seeded = true;
+          if (seed.title) langHint.textContent = `Loaded snippet: ${seed.title} · ${LANG_META[currentLang].hint}`;
+        }
+      }
+    } catch {}
+  }
+  if (!seeded) {
+    selectLanguage(params.get('lang') || 'java', true);
+  }
+})();
+</script>
+</body>
+</html>
