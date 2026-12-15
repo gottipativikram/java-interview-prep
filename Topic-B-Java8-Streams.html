@@ -189,6 +189,7 @@ dialog#player::backdrop{background:rgba(5,12,20,.72)}
 }
 @media (max-width:640px){
   .brand div{display:none}
+  .top #installBtn{display:none!important}
 }
 @media (max-width:560px){
   .top{gap:5px;padding:7px 10px}
@@ -228,7 +229,7 @@ dialog#player::backdrop{background:rgba(5,12,20,.72)}
 .viz-inlabel { font-size: 12px; color: var(--muted); }
 .viz-in { font: 13px var(--f-mono, monospace); height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 0 8px; width: min(260px, 100%); }
 .viz-head .btn, .viz-ctrl .btn { padding: 4px 11px; font-size: 13px; }
-.viz-stage { min-height: 190px; display: flex; align-items: flex-end; justify-content: center; overflow-x: auto; padding: 6px 0; }
+.viz-stage { min-height: 190px; display: flex; align-items: flex-end; justify-content: safe center; overflow-x: auto; padding: 6px 0; }
 .viz-bars { display: flex; gap: 6px; align-items: flex-end; height: 180px; }
 .viz-bars.chars { height: auto; align-items: flex-start; }
 .viz-col { display: flex; flex-direction: column; align-items: center; width: 40px; height: 100%; justify-content: flex-end; }
@@ -5566,7 +5567,9 @@ TreeNode lcaTree(TreeNode root, TreeNode p, TreeNode q) {
           '</div>' +
           '<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line,#dfe5ec);display:flex;gap:8px">' +
             '<a href="/modules.html" class="btn" style="flex:1;justify-content:center;text-decoration:none">My Modules</a>' +
+            (deferred ? '<button type="button" id="menuInstallBtn" class="btn" style="flex:1;justify-content:center">Install</button>' : '') +
           '</div>';
+        var mInst = document.getElementById('menuInstallBtn'); if (mInst) { mInst.onclick = function(){ if (!deferred) return; deferred.prompt(); deferred.userChoice.finally(function(){ deferred = null; var b = document.getElementById('installBtn'); if (b) b.hidden = true; mInst.remove(); }); }; }
         if (expSec) {
           if (profTimerId) clearInterval(profTimerId);
           var tick = function(){
